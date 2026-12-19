@@ -39,7 +39,7 @@ header{position:sticky;top:0;z-index:50;background:var(--hijau-tua);color:var(--
 .jenama .nama{font-weight:700;font-size:1.05rem;line-height:1.15;white-space:nowrap}
 .jenama .nama small{display:block;font-weight:400;font-size:.72rem;color:#cfe3d9;letter-spacing:.3px}
 nav ul{display:flex;list-style:none;gap:4px}
-nav a{display:block;padding:8px 12px;border-radius:8px;font-size:.92rem;color:#dcebe3;transition:.2s}
+nav a{display:block;white-space:nowrap;padding:8px 10px;border-radius:8px;font-size:.9rem;color:#dcebe3;transition:.2s}
 nav a:hover,nav a.aktif{background:rgba(255,255,255,.1);color:var(--putih)}
 .btn-log{background:var(--emas);color:var(--hijau-tua)!important;font-weight:700}
 .btn-log:hover{background:#a3d44f!important}
@@ -133,7 +133,9 @@ section{padding:64px 0}
 .maklumat-baris .ikon-kecil{flex:none;width:40px;height:40px;border-radius:10px;background:var(--hijau-cair);display:grid;place-items:center}
 .maklumat-baris b{display:block;color:var(--hijau-tua);font-size:.92rem}
 .maklumat-baris span{font-size:.9rem;color:var(--teks-lembut)}
-.peta-ruang{border-radius:var(--jejari);overflow:hidden;min-height:260px;border:1px solid var(--garis);background:linear-gradient(135deg,var(--hijau-cair),#fff);display:grid;place-items:center;text-align:center;padding:20px}
+.peta-ruang{border-radius:var(--jejari);overflow:hidden;min-height:340px;border:1px solid var(--garis);background:linear-gradient(135deg,var(--hijau-cair),#fff);position:relative}
+.peta-ruang iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.peta-pautan{position:absolute;left:12px;bottom:12px;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:9px 14px;font-size:.88rem}
 .peta-ruang p{color:var(--teks-lembut);font-size:.9rem;margin:8px 0 14px}
 
 /* Pengaki */
@@ -192,14 +194,16 @@ footer a:hover{color:#fff}
 .carta-jk .tier{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;position:relative;padding-top:22px;width:100%}
 .carta-jk .tier:first-child{padding-top:0}
 .carta-jk .tier:not(:first-child)::before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:2px solid var(--garis)}
-.carta-jk .kotak{background:#fff;border:1px solid var(--garis);border-top:4px solid var(--hijau);border-radius:12px;padding:10px 14px;text-align:center;min-width:170px;max-width:230px;flex:1 1 170px;box-shadow:0 3px 10px rgba(7,59,41,.07)}
+.carta-jk .kotak{background:#fff;border:1px solid var(--garis);border-top:4px solid var(--hijau);border-radius:12px;padding:10px 14px;text-align:center;min-width:170px;max-width:270px;flex:1 1 170px;box-shadow:0 3px 10px rgba(7,59,41,.07)}
 .carta-jk .kotak small{display:block;color:var(--hijau);font-weight:700;font-size:.74rem;letter-spacing:.6px;text-transform:uppercase}
 .carta-jk .kotak b{display:block;color:var(--hijau-tua);font-size:1rem;margin-top:2px}
 .carta-jk .kotak.utama{background:linear-gradient(135deg,var(--hijau-tua),var(--hijau));border-top-color:var(--emas)}
 .carta-jk .kotak.utama small{color:#cdeaa0}.carta-jk .kotak.utama b{color:#fff;font-size:1.1rem}
 .carta-jk .kotak.kedua{border-top-color:var(--emas)}
-.carta-jk .lajur{display:flex;flex-direction:column;gap:10px;align-items:center;flex:1 1 200px;max-width:240px}
-.carta-jk .lajur .kotak{width:100%;max-width:none;flex:none;min-width:0}
+.carta-jk .tier{align-items:stretch}
+.carta-jk .kotak{display:flex;flex-direction:column;justify-content:center;min-height:78px}
+.carta-jk .lajur{display:flex;flex-direction:column;gap:10px;align-items:stretch;flex:1 1 200px;max-width:270px}
+.carta-jk .lajur .kotak{width:100%;max-width:none;flex:1 1 auto;min-width:0}
 .carta-jk .lajur .kotak.kecil{background:var(--hijau-cair);border-top-width:3px}
 .penceramah{font-weight:800;font-size:1.12rem;color:var(--hijau);margin:2px 0}
 .kad-minggu{border:1px solid var(--garis);border-top:4px solid var(--emas);border-radius:10px;padding:10px 12px;background:var(--hijau-cair)}
@@ -408,11 +412,8 @@ footer a:hover{color:#fff}
           <div class="maklumat-baris"><div class="ikon-kecil">🕐</div><div><b>Waktu Pejabat AJK</b><span id="hbWaktu">Akan dikemas kini oleh AJK</span></div></div>
         </div>
         <div class="peta-ruang">
-          <div>
-            <div style="font-size:2.4rem">🗺️</div>
-            <p>Lihat lokasi surau di Google Maps.</p>
-            <a class="btn btn-hijau" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Surau+Al-Insyirah+Bandar+Bukit+Tinggi+2+Klang">Buka Peta</a>
-          </div>
+          <iframe title="Lokasi Surau Al-Insyirah" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Surau+Al-Insyirah+Bandar+Bukit+Tinggi+2+Klang&hl=ms&z=16&output=embed"></iframe>
+          <a class="btn btn-hijau peta-pautan" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Surau+Al-Insyirah+Bandar+Bukit+Tinggi+2+Klang">📍 Buka di Google Maps</a>
         </div>
       </div>
     </div>
