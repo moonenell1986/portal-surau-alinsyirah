@@ -103,6 +103,7 @@ section{padding:64px 0}
 
 /* Pengumuman & Aktiviti */
 .dua-lajur{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.dua-lajur.dua-sama{grid-template-columns:1fr 1fr}
 .panel{background:var(--putih);border-radius:var(--jejari);box-shadow:var(--bayang);padding:24px;border:1px solid var(--garis)}
 .panel h3{color:var(--hijau);font-size:1.15rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .item-pengumuman{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--garis)}
@@ -155,7 +156,7 @@ footer a:hover{color:#fff}
   .grid-stat{grid-template-columns:repeat(2,1fr)}
   .langkah{grid-template-columns:repeat(2,1fr);row-gap:30px}
   .hero .bekas{grid-template-columns:1fr}
-  .dua-lajur,.grid-hubungi{grid-template-columns:1fr}
+  .dua-lajur,.dua-lajur.dua-sama,.grid-hubungi{grid-template-columns:1fr}
 }
 @media (max-width:860px){
   .hamburger{display:block}
@@ -165,6 +166,10 @@ footer a:hover{color:#fff}
   nav a{padding:12px}
 }
 @media (max-width:560px){
+  .grid-minggu{grid-template-columns:1fr 1fr;gap:8px}
+  .kad-minggu{padding:9px 10px}
+  .kad-minggu b{font-size:.98rem}
+  .panel{padding:18px 14px}
   .hero h1{font-size:1.85rem}
   .grid-modul,.grid-stat,.langkah{grid-template-columns:1fr}
   .grid-pengaki{grid-template-columns:1fr}
@@ -177,6 +182,7 @@ footer a:hover{color:#fff}
 .baris-semak{display:flex;gap:8px;flex-wrap:wrap}
 .baris-semak input{flex:1 1 150px;min-width:0;padding:11px 12px;border-radius:9px;border:0;font:inherit;font-size:.92rem}
 .baris-semak .btn{padding:10px 20px}
+.panel{min-width:0}
 .grid-minggu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
 .kad-minggu{border:1px solid var(--garis);border-top:4px solid var(--emas);border-radius:10px;padding:10px 12px;background:var(--hijau-cair)}
 .kad-minggu small{display:block;color:var(--teks-lembut);font-size:.75rem}
@@ -310,7 +316,7 @@ footer a:hover{color:#fff}
         <h2>Pengumuman &amp; Aktiviti Surau</h2>
         <p>Maklumat terkini daripada AJK surau.</p>
       </div>
-      <div class="dua-lajur" style="grid-template-columns:1fr 1fr">
+      <div class="dua-lajur dua-sama">
         <div class="panel">
           <h3>📢 Pengumuman</h3>
           <div id="senaraiPengumuman"><p class="nota-kecil">Memuatkan...</p></div>
@@ -331,7 +337,7 @@ footer a:hover{color:#fff}
         <h2>Jawatankuasa &amp; Kutipan</h2>
         <p>Maklumat dikemas kini oleh AJK surau.</p>
       </div>
-      <div class="dua-lajur" style="grid-template-columns:1fr 1fr">
+      <div class="dua-lajur dua-sama">
         <div class="panel">
           <h3>🧑‍🤝‍🧑 Jawatankuasa <span class="lencana" id="sesiJk" style="display:none"></span></h3>
           <ul class="jadual-aktiviti" id="senaraiJk"><li><span>Memuatkan...</span></li></ul>
@@ -547,9 +553,9 @@ footer a:hover{color:#fff}
           if(new Date(th, bl, h).getDay() !== 5) continue;
           n++; var tar = k+'-'+('0'+h).slice(-2), nilai = peta[tar] || 0; dipakai[tar]=1; jum += nilai;
           var c=document.createElement('div'); c.className='kad-minggu';
-          var s1=document.createElement('small'); s1.textContent='Minggu '+n+' · '+tm(tar);
+          var s1=document.createElement('small'); s1.textContent='Minggu '+n; s1.style.fontWeight='700'; var s1b=document.createElement('small'); s1b.textContent=tm(tar);
           var b1=document.createElement('b'); b1.textContent=rm(nilai);
-          c.appendChild(s1); c.appendChild(b1); kt.appendChild(c);
+          c.appendChild(s1); c.appendChild(s1b); c.appendChild(b1); kt.appendChild(c);
         }
         var lain = 0; Object.keys(peta).forEach(function(t){ if(t.slice(0,7)===k && !dipakai[t]) lain += peta[t]; });
         if(lain > 0){ jum += lain; var c2=document.createElement('div'); c2.className='kad-minggu'; var s2=document.createElement('small'); s2.textContent='Tarikh lain'; var b2=document.createElement('b'); b2.textContent=rm(lain); c2.appendChild(s2); c2.appendChild(b2); kt.appendChild(c2); }
