@@ -152,6 +152,7 @@ section{padding:64px 0}
 .maklumat-baris b{display:block;color:var(--hijau-tua);font-size:.92rem}
 .maklumat-baris span{font-size:.9rem;color:var(--teks-lembut)}
 .item-pengumuman .tarikh-kotak{align-self:flex-start}
+.item-pengumuman .foto-p{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--hijau);box-shadow:0 3px 10px rgba(6,80,75,.2);margin-left:auto;align-self:center}
 .poster-kecil{display:block;max-width:100%;max-height:340px;margin-top:10px;border-radius:12px;border:1px solid var(--garis);box-shadow:0 4px 14px rgba(6,80,75,.15);cursor:zoom-in}
 .lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:12px}
 .lightbox img{max-width:100%;max-height:82vh;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
@@ -673,12 +674,23 @@ footer a:hover{color:#fff}
               im.src=g.data; im.style.display=''; im.addEventListener('click', function(){ bukaPoster(g.data, x.tajuk); });
             });
           }
-          it.appendChild(k); it.appendChild(d); b.appendChild(it);
+          it.appendChild(k); it.appendChild(d);
+          if(x.foto_kunci){ var fp=document.createElement('img'); fp.className='foto-p'; fp.alt=x.penceramah||'Penceramah'; fp.setAttribute('data-k', x.foto_kunci); fp.style.display='none'; it.appendChild(fp); }
+          b.appendChild(it);
         });
       }
       var a = r.data || [];
       var pgm=a.filter(function(x){return x.jenis==='pengumuman';}); lukis('senaraiPengumuman', pgm, ''); document.getElementById('panelPengumuman').style.display = pgm.length ? '' : 'none';
       lukis('senaraiCeramah', a.filter(function(x){return x.jenis!=='pengumuman';}), 'Tiada ceramah atau aktiviti dijadualkan.');
+      if(document.querySelector('img.foto-p')){
+        kl.rpc('foto_penceramah_awam').then(function(f){
+          var m = f.data; if(f.error || !m || typeof m!=='object') return;
+          document.querySelectorAll('img.foto-p').forEach(function(im){
+            var v = m[im.getAttribute('data-k')];
+            if(typeof v==='string' && /^data:image\/(jpeg|png|webp);base64,/.test(v)){ im.src=v; im.style.display=''; }
+          });
+        });
+      }
     });
     kl.rpc('infaq_awam').then(function(r){
       var d = r.data; if(r.error || !d) return;

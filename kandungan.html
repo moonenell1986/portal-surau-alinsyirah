@@ -181,6 +181,19 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
         <p class="lembut" style="margin-top:8px">Tidak melibatkan pengumuman biasa. Hanya ceramah dan aktiviti.</p>
       </div>
       <div class="kad">
+        <h2>Foto penceramah</h2>
+        <p class="lembut">Foto kecil dipaparkan pada kad Ceramah &amp; Aktiviti di laman utama. Foto dipadankan dengan <b>nama penceramah</b>, jadi sekali muat naik terpakai untuk semua ceramah penceramah itu. Nama mesti sama seperti yang ditulis pada ceramah.</p>
+        <form id="fFoto" autocomplete="off">
+          <div class="baris">
+            <div><label for="fNama">Nama penceramah</label><input id="fNama" maxlength="120" list="dlPenceramah" placeholder="Contoh: Ustaz Aufa" required><datalist id="dlPenceramah"></datalist></div>
+            <div><label for="fFail">Gambar (potret)</label><input id="fFail" type="file" accept="image/png,image/jpeg,image/webp" required></div>
+          </div>
+          <img id="fPrev" alt="Pratonton foto" style="display:none;width:84px;height:84px;object-fit:cover;border-radius:50%;border:3px solid var(--hijau);margin:6px 0">
+          <button class="btn utama" type="submit" id="btnFoto">Simpan foto</button>
+        </form>
+        <div id="senaraiFoto" style="margin-top:12px"></div>
+      </div>
+      <div class="kad">
         <h2 id="pTajuk">Tambah pengumuman / ceramah</h2>
         <form id="fP" autocomplete="off">
           <div class="baris">
@@ -638,6 +651,65 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
     var r = await klien.from('tetapan_surau').select('nilai').eq('kunci','paparan_ceramah').maybeSingle();
     $('pMod').value = (r.data && r.data.nilai) || 'sebulan';
   }
+  // ---- Foto penceramah ----
+  var fBaru = null;
+  function potongSegiempat(fail){
+    return new Promise(function(ok, gagal){
+      var u = URL.createObjectURL(fail), im = new Image();
+      im.onload = function(){
+        var S = Math.min(320, im.naturalWidth, im.naturalHeight), sz = Math.min(im.naturalWidth, im.naturalHeight);
+        var sx = (im.naturalWidth - sz)/2, sy = Math.max(0, (im.naturalHeight - sz)/3);
+        var c = document.createElement('canvas'); c.width = c.height = S;
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,S,S); g.drawImage(im, sx, sy, sz, sz, 0, 0, S, S);
+        URL.revokeObjectURL(u);
+        var q = 0.85, d = c.toDataURL('image/jpeg', q);
+        while(d.length > 120000 && q > 0.4){ q -= 0.08; d = c.toDataURL('image/jpeg', q); }
+        ok(d);
+      };
+      im.onerror = function(){ URL.revokeObjectURL(u); gagal(new Error('Fail bukan gambar yang sah.')); };
+      im.src = u;
+    });
+  }
+  $('fFail').addEventListener('change', async function(){
+    fBaru = null; $('fPrev').style.display = 'none';
+    var f = this.files[0]; if(!f) return;
+    if(f.size > 15*1024*1024){ mesej('ralat','Gambar terlalu besar (maksimum 15 MB).'); this.value=''; return; }
+    try{ fBaru = await potongSegiempat(f); $('fPrev').src = fBaru; $('fPrev').style.display = ''; }
+    catch(e){ mesej('ralat', e.message); this.value=''; }
+  });
+  async function muatFoto(){
+    var r = await klien.from('penceramah_foto').select('kunci,nama,gambar').order('nama');
+    var b = $('senaraiFoto'); b.textContent='';
+    var dl = $('dlPenceramah'); dl.textContent=''; var s = {};
+    (pData||[]).forEach(function(x){ if(x.penceramah && !s[x.penceramah.trim()]){ s[x.penceramah.trim()]=1; var o=document.createElement('option'); o.value=x.penceramah.trim(); dl.appendChild(o); } });
+    if(r.error){ b.appendChild(el('p','lembut','Gagal membaca.'+butiran(r.error))); return; }
+    if(!(r.data||[]).length){ b.appendChild(el('p','lembut','Belum ada foto penceramah.')); return; }
+    r.data.forEach(function(x){
+      var d = el('div','item'), kiri = document.createElement('div'); kiri.style.cssText='display:flex;align-items:center;gap:12px';
+      var im = document.createElement('img'); im.src = x.gambar; im.alt = x.nama; im.style.cssText='width:52px;height:52px;object-fit:cover;border-radius:50%;border:2px solid var(--hijau)';
+      kiri.appendChild(im); kiri.appendChild(el('b',null,x.nama)); d.appendChild(kiri);
+      var a = el('div','aks'), bp = el('button',null,'Buang'); bp.type='button';
+      bp.addEventListener('click', async function(){
+        if(!confirm('Buang foto '+x.nama+'?')) return;
+        var r2 = await klien.from('penceramah_foto').delete().eq('kunci', x.kunci);
+        if(r2.error){ mesej('ralat','Gagal membuang.'+butiran(r2.error)); return; }
+        mesej('ok','Foto dibuang.'); muatFoto();
+      });
+      a.appendChild(bp); d.appendChild(a); b.appendChild(d);
+    });
+  }
+  $('fFoto').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var nama = $('fNama').value.trim();
+    if(nama.length<2){ mesej('ralat','Nama terlalu pendek.'); return; }
+    if(!fBaru){ mesej('ralat','Sila pilih gambar.'); return; }
+    $('btnFoto').disabled = true;
+    var r = await klien.from('penceramah_foto').upsert({nama:nama, gambar:fBaru},{onConflict:'kunci'});
+    $('btnFoto').disabled = false;
+    if(r.error){ mesej('ralat','Gagal menyimpan.'+butiran(r.error)); return; }
+    mesej('ok','Foto '+nama+' disimpan.'); $('fFoto').reset(); fBaru=null; $('fPrev').style.display='none'; muatFoto();
+  });
+
   $('btnPBatal').addEventListener('click', resetP);
   $('fP').addEventListener('submit', async function(e){
     e.preventDefault();
@@ -742,7 +814,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
     sel.value = zon; if(sel.value!==zon) sel.value='SGR03';
     $('zonSemasa').textContent = 'Zon paparan semasa: '+sel.value;
     $('bulan').value = bulanSemasa();
-    if(bolehTab.indexOf('solat')>=0) await muatDB(); if(bolehTab.indexOf('jawatankuasa')>=0) await muatJ(); if(bolehTab.indexOf('kutipan')>=0) await muatK(); if(bolehTab.indexOf('pengumuman')>=0) await muatP(); await muatMod();
+    if(bolehTab.indexOf('solat')>=0) await muatDB(); if(bolehTab.indexOf('jawatankuasa')>=0) await muatJ(); if(bolehTab.indexOf('kutipan')>=0) await muatK(); if(bolehTab.indexOf('pengumuman')>=0) await muatP(); await muatFoto(); await muatMod();
   }
   muat();
 })();
