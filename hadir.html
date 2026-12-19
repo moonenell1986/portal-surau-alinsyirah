@@ -14,7 +14,8 @@ body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;back
 .kad{background:#fff;border-top:6px solid var(--emas);border-radius:16px;padding:28px 22px;width:100%;max-width:440px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 h1{font-size:1.25rem;color:var(--hijau)}
 .kecil{color:var(--lembut);font-size:.9rem;margin-top:4px}
-.ikon{font-size:3rem;margin:10px 0}
+.ikon{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;margin:10px auto}
+.ikon svg{width:44px;height:44px}
 .btn{display:inline-block;margin-top:18px;padding:13px 22px;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
 .btn.hijau{background:var(--hijau);color:#fff}
 .ok h1{color:#00695f}.ralat h1{color:var(--merah)}
@@ -29,9 +30,10 @@ h1{font-size:1.25rem;color:var(--hijau)}
 (function(){
   var cfg = window.SURAU_CONFIG || {};
   var kad = document.getElementById('kad');
+  var IK={"⚠️": {"w": "#b86e00", "b": "#fff3d6", "s": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5l9.5 16.5h-19z\"/><path d=\"M12 10v4.5M12 17.2v.01\"/></svg>"}, "❓": {"w": "#00857b", "b": "#e6f5f3", "s": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.4-1.1.9-1.1 1.8M12 17v.01\"/></svg>"}, "🔐": {"w": "#00857b", "b": "#e6f5f3", "s": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4.5\" y=\"10.5\" width=\"15\" height=\"10\" rx=\"2.5\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/></svg>"}, "❌": {"w": "#a12a2a", "b": "#fbeaea", "s": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>"}, "✅": {"w": "#2e7d32", "b": "#e3f4e4", "s": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.3l2.8 2.8L16 9.5\"/></svg>"}};
   function papar(ikon,tajuk,teks,pautan){
     kad.textContent='';
-    var i=document.createElement('div'); i.className='ikon'; i.textContent=ikon; kad.appendChild(i);
+    var i=document.createElement('div'); i.className='ikon'; var d=IK[ikon]; if(d){ i.innerHTML=d.s; i.style.color=d.w; i.style.background=d.b; } kad.appendChild(i);
     var h=document.createElement('h1'); h.textContent=tajuk; kad.appendChild(h);
     if(teks){ var p=document.createElement('p'); p.className='kecil'; p.textContent=teks; kad.appendChild(p); }
     (pautan||[]).forEach(function(l){ var a=document.createElement('a'); a.className='btn '+(l[2]||''); a.href=l[1]; a.textContent=l[0]; a.style.marginRight='6px'; kad.appendChild(a); });

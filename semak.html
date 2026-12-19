@@ -24,6 +24,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--garis);bord
 input:focus,select:focus,textarea:focus{outline:2px solid var(--emas);border-color:var(--emas)}
 .bantu{font-size:.78rem;color:var(--lembut);margin-top:3px}
 .semak{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:.88rem}.semak input{width:auto;margin-top:4px}
+.btn svg{width:18px;height:18px;vertical-align:-3px;margin-right:4px}
 .btn{display:inline-block;margin-top:18px;padding:13px 22px;border:0;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
 .btn:hover{background:#a3d44f}.btn:disabled{opacity:.6;cursor:wait}
 .btn.hijau{background:var(--hijau);color:#fff}.btn.garis{background:#fff;color:var(--hijau);border:1px solid var(--hijau)}
@@ -55,7 +56,7 @@ dl.maklumat dt{color:var(--lembut)}dl.maklumat dd{font-weight:600;word-break:bre
     <form id="fCari" novalidate>
       <label for="cCari">No. kad pengenalan atau No. telefon</label>
       <input id="cCari" type="text" maxlength="20" autocomplete="off" placeholder="Contoh: 900101015555 atau 0123456789" inputmode="text">
-      <button class="btn" type="submit" id="btnCari">🔍 Cari</button>
+      <button class="btn" type="submit" id="btnCari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg> Cari</button>
     </form>
     <div id="hasilCari" style="margin-top:14px"></div>
     <div id="pautSahkan" class="sembunyi" style="margin-top:14px">
