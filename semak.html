@@ -50,12 +50,22 @@ dl.maklumat dt{color:var(--lembut)}dl.maklumat dd{font-weight:600;word-break:bre
 </header>
 <main>
   <div id="pMasuk" class="kad">
-    <h1>Semak Status Pendaftaran</h1>
-    <p class="lembut" style="margin-top:6px">Tidak perlu log masuk. Masukkan No. MyKad (atau pasport) dan No. telefon yang anda berikan semasa mendaftar.</p>
-    <form id="fSemak" novalidate>
+    <h1>Semak Status Ahli</h1>
+    <p class="lembut" style="margin-top:6px">Tidak perlu log masuk. Taip <b>No. kad pengenalan</b> atau <b>No. telefon</b> anda.</p>
+    <form id="fCari" novalidate>
+      <label for="cCari">No. kad pengenalan atau No. telefon</label>
+      <input id="cCari" type="text" maxlength="20" autocomplete="off" placeholder="Contoh: 900101015555 atau 0123456789" inputmode="text">
+      <button class="btn" type="submit" id="btnCari">🔍 Cari</button>
+    </form>
+    <div id="hasilCari" style="margin-top:14px"></div>
+    <div id="pautSahkan" class="sembunyi" style="margin-top:14px">
+      <p class="lembut">Mahu melihat maklumat penuh, memohon pembetulan atau keluar daripada senarai ahli? Sahkan identiti anda dengan kedua-dua nombor.</p>
+      <button class="btn hijau" type="button" id="btnBukaSahkan">Sahkan identiti &amp; urus maklumat</button>
+    </div>
+    <form id="fSemak" class="sembunyi" novalidate style="margin-top:14px;border-top:1px solid #d5e8e5;padding-top:12px">
       <label for="sIc">No. MyKad / pasport</label><input id="sIc" type="text" maxlength="20" autocomplete="off" placeholder="12 digit tanpa sengkang">
       <label for="sTel">No. telefon berdaftar</label><input id="sTel" type="tel" maxlength="20" autocomplete="tel" placeholder="0123456789">
-      <button class="btn" type="submit" id="btnSemak">Semak</button>
+      <button class="btn" type="submit" id="btnSemak">Sahkan &amp; buka</button>
     </form>
   </div>
 
@@ -199,6 +209,32 @@ dl.maklumat dt{color:var(--lembut)}dl.maklumat dd{font-weight:600;word-break:bre
     $('pMasuk').classList.add('sembunyi'); $('pHasil').classList.remove('sembunyi');
     window.scrollTo({top:0,behavior:'smooth'});
   }
+
+  var STAT_MOHON = { draf:'Draf', dihantar:'Permohonan diterima, menunggu semakan AJK', dalam_semakan:'Sedang disemak AJK', perlu_pembetulan:'Perlu pembetulan (hubungi AJK)', diluluskan:'Diluluskan', ditolak:'Ditolak' };
+  $('fCari').addEventListener('submit', async function(e){
+    e.preventDefault(); kosong();
+    var v=$('cCari').value.trim(), h=$('hasilCari'); h.textContent='';
+    if(!v){ mesej('ralat','Sila isi No. kad pengenalan atau No. telefon.'); return; }
+    var b=$('btnCari'); b.disabled=true;
+    var r=await klien.rpc('semak_ringkas_awam',{p_kunci:v});
+    b.disabled=false;
+    if(r.error){ mesej('ralat',ralat(r.error)); return; }
+    $('pautSahkan').classList.remove('sembunyi');
+    if(!r.data || !r.data.ditemui){
+      var t=el('div','Tiada rekod dijumpai. Semak nombor yang ditaip. Jika anda belum mendaftar, sila daftar sebagai ahli kariah; jika sudah mendaftar tetapi tidak dijumpai, hubungi AJK surau.','catatan');
+      h.appendChild(t); return;
+    }
+    r.data.hasil.forEach(function(x){
+      var i=el('div',null,'item');
+      var tj=el('b',x.nama); i.appendChild(tj);
+      var lc=el('span',AHLI[x.status_keahlian]||x.status_keahlian,'lencana '+(x.status_keahlian==='aktif'?'lulus':(x.status_keahlian==='menunggu'?'':'tolak')));
+      lc.style.marginLeft='8px'; i.appendChild(lc);
+      i.appendChild(el('div','No. ahli: '+(x.no_ahli||'belum diberikan'),'lembut'));
+      if(x.status_permohonan) i.appendChild(el('div','Permohonan: '+(STAT_MOHON[x.status_permohonan]||x.status_permohonan),'lembut'));
+      h.appendChild(i);
+    });
+  });
+  $('btnBukaSahkan').addEventListener('click', function(){ $('fSemak').classList.remove('sembunyi'); $('btnBukaSahkan').classList.add('sembunyi'); $('sIc').focus(); });
 
   (function(){ try{ if(location.search.indexOf('auto=1')<0) return; var v=JSON.parse(sessionStorage.getItem('semak_pra')||'null'); sessionStorage.removeItem('semak_pra'); if(v){ setTimeout(function(){ $('sIc').value=v.ic||''; $('sTel').value=v.tel||''; $('fSemak').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})); },0); } }catch(e){} })();
   $('fSemak').addEventListener('submit', async function(e){
