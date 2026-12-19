@@ -251,8 +251,7 @@ footer a:hover{color:#fff}
 .carta-jk .kotak{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#fff;border:1px solid var(--garis);border-top:4px solid var(--hijau);border-radius:13px;padding:12px 14px;min-height:84px;box-shadow:0 3px 10px rgba(7,59,41,.07)}
 .carta-jk .kotak small{display:block;color:var(--hijau);font-weight:700;font-size:.72rem;letter-spacing:.7px;text-transform:uppercase;line-height:1.25}
 .carta-jk .kotak b{display:block;color:var(--hijau-tua);font-size:.98rem;line-height:1.3;margin-top:4px;overflow-wrap:anywhere}
-.carta-jk .kotak.utama{background:linear-gradient(135deg,var(--hijau-tua),var(--hijau));border-top-color:var(--emas);min-height:96px}
-.carta-jk .kotak.utama small{color:#cdeaa0}.carta-jk .kotak.utama b{color:#fff;font-size:1.12rem}
+.carta-jk .kotak.utama{min-height:96px}
 .carta-jk .kotak.kedua{border-top-color:var(--emas)}
 .carta-jk .kotak.kecil{background:var(--hijau-cair);border-top-width:3px;min-height:72px}
 .carta-jk .kotak.kosong{background:#fafcfb;border-style:dashed;border-top:1.5px dashed #b9cfcb;box-shadow:none}
@@ -261,7 +260,6 @@ footer a:hover{color:#fff}
 .carta-jk.ada-foto .kotak .teks{min-width:0;flex:1}
 .carta-jk .avatar{flex:none;width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--hijau);background:var(--hijau-cair);display:grid;place-items:center;color:#9cc9c4}
 .carta-jk .avatar svg{width:30px;height:30px}
-.carta-jk .kotak.utama .avatar{border-color:var(--emas);background:#0a6e66;color:var(--emas)}
 .carta-jk.ada-foto .lajur{width:272px}
 .carta-jk.ada-foto .g-pimpinan .lajur{width:min(340px,100%)}
 .carta-kepala{width:100%;height:0;padding-bottom:17.13%;background-position:top center;background-size:100% auto;background-repeat:no-repeat;border-radius:10px 10px 0 0}
@@ -694,7 +692,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
           br.forEach(function(col,ci){
             var cx=x0+ci*(BW+GX)+BW/2;
             col.forEach(function(o,k){
-              var by=y+k*(BH+GY), bx=cx-BW/2, kls=o.kls||'', kosong=/kosong/.test(kls), utama=/utama/.test(kls), kedua=/kedua/.test(kls), kecil=/kecil/.test(kls);
+              var by=y+k*(BH+GY), bx=cx-BW/2, kls=o.kls||'', kosong=/kosong/.test(kls), utama=false, kedua=/kedua/.test(kls), kecil=/kecil/.test(kls);
               var fill = utama?'#06504b' : kosong?'#f7fafa' : kecil?'#e6f5f3' : '#fff';
               g.save(); if(!kosong){ g.shadowColor='rgba(6,80,75,.20)'; g.shadowBlur=16; g.shadowOffsetY=5; }
               rr(bx,by,BW,BH,22); g.fillStyle=fill; g.fill(); g.restore();

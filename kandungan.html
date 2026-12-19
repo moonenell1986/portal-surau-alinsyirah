@@ -155,6 +155,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
       <div id="kRekod" class="sembunyi">
       <div class="kad">
         <h2 id="kTajuk">Tambah kutipan</h2>
+        <p class="lembut" style="margin-bottom:8px">Kutipan yang direkod dan <b>diluluskan</b> dalam modul <a href="kewangan.html">Kewangan</a> sudah terpapar terus di laman utama. Gunakan borang ini hanya untuk rekod lama sebelum kewangan digunakan (jika tarikh sama sudah ada dalam Kewangan, rekod manual ini diabaikan).</p>
         <form id="fK" autocomplete="off">
           <div class="baris">
             <div><label for="kJenis">Jenis</label><select id="kJenis"><option value="jumaat">Kutipan Jumaat</option><option value="hari_raya">Kutipan Hari Raya</option></select></div>
@@ -487,7 +488,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
           br.forEach(function(col,ci){
             var cx=x0+ci*(BW+GX)+BW/2;
             col.forEach(function(o,k){
-              var by=y+k*(BH+GY), bx=cx-BW/2, kls=o.kls||'', kosong=/kosong/.test(kls), utama=/utama/.test(kls), kedua=/kedua/.test(kls), kecil=/kecil/.test(kls);
+              var by=y+k*(BH+GY), bx=cx-BW/2, kls=o.kls||'', kosong=/kosong/.test(kls), utama=false, kedua=/kedua/.test(kls), kecil=/kecil/.test(kls);
               var fill = utama?'#06504b' : kosong?'#f7fafa' : kecil?'#e6f5f3' : '#fff';
               g.save(); if(!kosong){ g.shadowColor='rgba(6,80,75,.20)'; g.shadowBlur=16; g.shadowOffsetY=5; }
               rr(bx,by,BW,BH,22); g.fillStyle=fill; g.fill(); g.restore();

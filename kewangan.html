@@ -250,12 +250,14 @@ table.jadual tr.jum td{font-weight:800;background:#f7fbfa}
       </div>
       <div class="kad">
         <h2>Kategori terimaan dan bayaran</h2>
+        <p class="lembut">Terimaan yang <b>diluluskan</b> dalam kategori bertanda "Papar" terus dipaparkan di bahagian Kutipan laman utama (jumlah sahaja; butiran dan nama pembayar tidak dipaparkan). Tidak perlu lagi dimasukkan di modul Kutipan.</p>
         <div id="senKat"></div>
         <h3>Tambah kategori</h3>
         <form id="fKat" autocomplete="off" novalidate>
           <div class="baris">
             <div><label for="kJenis">Jenis</label><select id="kJenis"><option value="terimaan">Terimaan</option><option value="bayaran">Bayaran</option></select></div>
             <div><label for="kNama">Nama kategori</label><input id="kNama" maxlength="80"></div>
+            <div><label for="kPapar">Papar di laman utama sebagai (terimaan sahaja)</label><select id="kPapar"><option value="">Tidak dipaparkan</option><option value="jumaat">Kutipan Jumaat</option><option value="hari_raya">Kutipan Hari Raya</option></select></div>
           </div>
           <button class="btn utama" type="submit">Tambah kategori</button>
         </form>
@@ -740,7 +742,7 @@ table.jadual tr.jum td{font-weight:800;background:#f7fbfa}
     ['terimaan','bayaran'].forEach(function(j){
       sk.appendChild(el('h3',null,JNS[j]));
       KAT.filter(function(k){ return k.jenis===j; }).forEach(function(k){
-        var d = el('div','t'), atas = el('div','atas'); atas.appendChild(el('span',null,k.nama+(k.aktif?'':' (tidak aktif)')));
+        var d = el('div','t'), atas = el('div','atas'); var nm = el('span',null,k.nama+(k.aktif?'':' (tidak aktif)')); if(k.kutipan_jenis) nm.appendChild(el('span','lencana',k.kutipan_jenis==='jumaat'?'Papar: Kutipan Jumaat':'Papar: Kutipan Hari Raya')); atas.appendChild(nm);
         var b = el('button','btn kecil',k.aktif?'Nyahaktif':'Aktifkan'); b.type='button';
         b.addEventListener('click', async function(){ var r = await klien.from('kew_kategori').update({aktif:!k.aktif}).eq('id',k.id); if(r.error){ mesej('ralat','Gagal.'+butiran(r.error)); return; } MUAT.akaun(); });
         atas.appendChild(b); d.appendChild(atas); sk.appendChild(d);
@@ -759,7 +761,7 @@ table.jadual tr.jum td{font-weight:800;background:#f7fbfa}
   });
   $('fKat').addEventListener('submit', async function(e){
     e.preventDefault(); var n = $('kNama').value.trim(); if(n.length<2){ mesej('ralat','Sila isi nama kategori.'); return; }
-    var r = await klien.from('kew_kategori').insert({jenis:$('kJenis').value,nama:n}); if(r.error){ mesej('ralat',ralat(r.error)); return; }
+    var r = await klien.from('kew_kategori').insert({jenis:$('kJenis').value,nama:n,kutipan_jenis:($('kJenis').value==='terimaan' && $('kPapar').value)||null}); if(r.error){ mesej('ralat',ralat(r.error)); return; }
     $('kNama').value=''; mesej('ok','Kategori ditambah.'); MUAT.akaun();
   });
 
