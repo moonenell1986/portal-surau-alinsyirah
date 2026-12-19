@@ -218,14 +218,15 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
   }
 
   // ---- Cari nama AJK daripada Carta Organisasi ----
-  var senaraiJk = [];
+  var senaraiJk = [], cJkId = null;
   async function muatNamaJk(){
-    var r = await klien.from('jawatankuasa').select('nama,jawatan,no_telefon').order('urutan'); if(r.error) return;
+    var r = await klien.from('jawatankuasa').select('id,nama,jawatan,no_telefon').order('urutan'); if(r.error) return;
     senaraiJk = r.data||[]; var dl = $('dlAjk'); dl.textContent='';
     senaraiJk.forEach(function(x){ var o=document.createElement('option'); o.value=x.nama; o.label=x.jawatan; dl.appendChild(o); });
   }
   $('cNama').addEventListener('input', function(){
     var v = this.value.trim().toLowerCase(), x = senaraiJk.filter(function(y){ return y.nama.toLowerCase()===v; })[0];
+    cJkId = x ? x.id : null;
     if(!x) return;
     var j = /^\s*pengerusi\s*$/i.test(x.jawatan) ? 'pengerusi' : (/^\s*bendahari\s*$/i.test(x.jawatan) ? 'bendahari' : 'biasa');
     $('cJawatan').value = j; tetapCiptaAkses();
@@ -267,6 +268,23 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
         mesej('ok','ID pengguna dikemas kini.'); muatAjk();
       });
       d.appendChild(bid);
+      if(x.peranan==='ajk' || x.peranan==='super_admin'){
+        var bk = el('button',null,x.nama_carta?('Kaitan carta: '+x.nama_carta):'Kaitkan nama carta'); bk.type='button';
+        bk.addEventListener('click', function(){
+          var ada = d.querySelector('.panel-kait'); if(ada){ ada.remove(); return; }
+          var p = el('div','aks panel-kait'), sel = document.createElement('select'); sel.style.maxWidth='320px';
+          var o0 = document.createElement('option'); o0.value=''; o0.textContent='(tiada kaitan)'; sel.appendChild(o0);
+          senaraiJk.forEach(function(y){ var o=document.createElement('option'); o.value=y.id; o.textContent=y.nama+' ('+y.jawatan+')'; sel.appendChild(o); });
+          sel.value = x.jawatankuasa_id || '';
+          var sv = el('button',null,'Simpan'); sv.type='button';
+          sv.addEventListener('click', async function(){
+            var r4 = await klien.rpc('pautkan_jawatankuasa',{p_user:x.id,p_jawatankuasa:sel.value||null});
+            if(r4.error){ mesej('ralat',r4.error.message||'Gagal.'); return; } mesej('ok','Kaitan dikemas kini.'); muatAjk();
+          });
+          p.appendChild(sel); p.appendChild(sv); d.appendChild(p);
+        });
+        d.appendChild(bk);
+      }
       if(x.peranan==='ajk'){
         var ak = el('div','aks'), b = el('button',null,'Buang AJK'); b.type='button';
         b.addEventListener('click', async function(){
@@ -352,6 +370,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     // Terap akses yang dipilih kepada akaun baharu (cari id melalui e-mel)
     var sl = await klien.rpc('senarai_ajk'), baru = sl.data && (sl.data.aktif||[]).filter(function(a){ return (a.emel||'').toLowerCase()===(emel||(idp+'@ajk.surau.invalid')); })[0];
     if(!baru){ mesej('ralat','Akaun dicipta tetapi akses belum ditetapkan. Sila tetapkan di Senarai AJK → Edit akses.'); return; }
+    if(cJkId){ await klien.rpc('pautkan_jawatankuasa',{p_user:baru.id,p_jawatankuasa:cJkId}); cJkId=null; }
     var gagal = 0;
     for(var kn in tick){ var q = await klien.rpc('tetapkan_kebenaran_pengguna',{p_user_id:baru.id, p_kunci:kn, p_nilai:tick[kn]}); if(q.error) gagal++; }
     if(gagal) mesej('ralat','Akaun dicipta tetapi '+gagal+' akses gagal ditetapkan. Semak di Edit akses.'); else mesej('ok','Akaun AJK dicipta dan akses ditetapkan. Salin kata laluan di bawah.');

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesyuarat Saya | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png">
+<meta name="robots" content="noindex">
+<style>
+:root{--hijau-tua:#06504b;--hijau:#00857b;--hijau-cair:#e6f5f3;--emas:#8dc63f;--emas-cair:#eaf5d6;--latar:#f4f9f8;--teks:#1b2b24;--lembut:#5a6b63;--garis:#d5e8e5;--merah:#a12a2a;--merah-cair:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
+.bar{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
+.bar a{color:#dcebe3;font-size:.88rem;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px}
+main{max-width:900px;margin:0 auto;padding:20px 16px 56px}
+.kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:20px 18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
+h1{font-size:1.3rem;color:var(--hijau)}h2{font-size:1.1rem;color:var(--hijau);margin-bottom:6px}h4{color:var(--hijau);margin:12px 0 4px;font-size:.95rem}
+.lembut{color:var(--lembut);font-size:.9rem}
+.btn{display:inline-block;margin-top:12px;padding:11px 18px;border:0;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.sek{font:inherit;font-size:.82rem;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid var(--garis);background:#fff;cursor:pointer;margin:10px 8px 0 0}
+.sek.utama{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.item{border:1px solid var(--garis);border-radius:12px;padding:13px 15px;margin-top:10px;background:#fff}
+.item .t{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;font-weight:700;color:var(--hijau-tua)}
+.lencana{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.78rem;font-weight:700;background:var(--emas-cair);color:#4d6b14}
+.lencana.h{background:#d7f0ec;color:#00695f}.lencana.x{background:var(--merah-cair);color:var(--merah)}.lencana.s{background:#e3e8e5;color:#4a5a52}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}.stat div{flex:1 1 140px;background:var(--hijau-cair);border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:1.5rem;color:var(--hijau-tua)}.stat span{font-size:.8rem;color:var(--lembut)}
+.tp{white-space:pre-wrap;background:#fafcfb;border:1px solid var(--garis);border-radius:10px;padding:12px;font-size:.92rem;margin-top:4px}
+.amaran{background:var(--emas-cair);color:#3f5a10;border-radius:10px;padding:10px 12px;font-size:.88rem;margin-top:10px}
+.sembunyi{display:none}#cetak{display:none}
+@media print{body>*:not(#cetak){display:none!important}#cetak{display:block!important;font-size:11.5pt;color:#000}#cetak h1{color:#000;font-size:15pt;text-align:center;margin:8px 0}#cetak h2{color:#000;font-size:12pt;margin:14px 0 4px}#cetak .tp{white-space:pre-wrap;border:0;background:#fff;padding:0}@page{size:A4;margin:16mm}}
+</style>
+</head>
+<body>
+<header><div class="bar"><b>Mesyuarat Saya<small id="hNama">Panggilan, kehadiran dan minit</small></b><div style="display:flex;gap:8px;flex-wrap:wrap"><a href="panel.html">&larr; Panel</a><a href="index.html">Laman utama</a></div></div></header>
+<main>
+  <div id="pMuat" class="kad"><p class="lembut">Memuatkan...</p></div>
+  <div id="pLog" class="kad sembunyi"><h1>Sila log masuk dahulu</h1><a class="btn" href="log-masuk.html">Log masuk</a></div>
+  <div id="pTolak" class="kad sembunyi"><h1>Akses dihadkan</h1><p class="lembut" style="margin-top:6px">Halaman ini untuk AJK sahaja.</p></div>
+  <div id="pApp" class="sembunyi">
+    <div class="kad" id="kRingkas"></div>
+    <div class="kad"><h2>Panggilan mesyuarat</h2><div id="senAkan"></div></div>
+    <div class="kad"><h2>Kehadiran dan minit</h2><div id="senLepas"></div></div>
+  </div>
+</main>
+<div id="cetak"></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var cfg=window.SURAU_CONFIG||{}, $=function(i){ return document.getElementById(i); };
+  function paparan(id){ ['pMuat','pLog','pTolak','pApp'].forEach(function(b){ $(b).classList.toggle('sembunyi', b!==id); }); }
+  function el(tag,txt,cls){ var e=document.createElement(tag); if(txt!=null) e.textContent=txt; if(cls) e.className=cls; return e; }
+  function butiran(e){ return e ? ' ['+[e.code,(e.message||'').slice(0,140)].filter(Boolean).join(' | ')+']' : ''; }
+  if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
+  var klien=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+  var HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'], BLN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+  function kl(t){ var p={}; new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date(t)).forEach(function(x){ p[x.type]=x.value; }); var d=new Date(Date.UTC(+p.year,+p.month-1,+p.day)); return {hari:HARI[d.getUTCDay()],d:+p.day,b:BLN[+p.month-1],y:+p.year,j:+p.hour%24,m:+p.minute}; }
+  function masa(x){ var j=x.j, h=j%12===0?12:j%12, w=j<12?'pagi':(j<15?'tengah hari':(j<19?'petang':'malam')); return h+'.'+('0'+x.m).slice(-2)+' '+w; }
+  function tarikh(t){ var x=kl(t); return x.hari+', '+x.d+' '+x.b+' '+x.y; }
+  function teksHebahan(m){
+    var x=kl(m.tarikh_mula), t='HEBAHAN MESYUARAT\n'+m.tajuk+'\n\nHari/Tarikh: '+tarikh(m.tarikh_mula)+'\nMasa: '+masa(x)+'\nTempat: '+(m.lokasi||'Surau Al-Insyirah')+'\n';
+    if(m.agenda) t+='\nAgenda:\n'+m.agenda+'\n'; return t+'\nKehadiran semua AJK amat dituntut.';
+  }
+
+  async function muat(){
+    var ss=(await klien.auth.getSession()).data.session; if(!ss){ paparan('pLog'); return; }
+    var pf=await klien.from('profiles').select('peranan,nama_paparan').eq('id',ss.user.id).maybeSingle();
+    if(!pf.data || (pf.data.peranan!=='ajk' && pf.data.peranan!=='super_admin')){ paparan('pTolak'); return; }
+    var r=await klien.rpc('mesyuarat_saya');
+    if(r.error){ $('pMuat').textContent='Gagal membaca.'+butiran(r.error); paparan('pMuat'); return; }
+    paparan('pApp'); lukis(r.data);
+  }
+
+  function lukis(d){
+    var k=$('kRingkas'); k.textContent='';
+    k.appendChild(el('h2', d.pautan ? (d.nama+' · '+d.jawatan) : 'Kehadiran saya'));
+    if(d.pautan){
+      var j=d.ringkasan.jumlah, h=d.ringkasan.hadir, s=el('div',null,'stat');
+      [[h,'Mesyuarat dihadiri'],[j,'Jumlah mesyuarat selesai'],[j? Math.round(h*100/j)+'%':'-','Kadar kehadiran']].forEach(function(x){ var c=el('div'); c.appendChild(el('b',String(x[0]))); c.appendChild(el('span',x[1])); s.appendChild(c); });
+      k.appendChild(s);
+    } else k.appendChild(el('div','Akaun anda belum dikaitkan dengan nama dalam Carta Organisasi, jadi kehadiran anda belum dapat dipaparkan. Minta Super Admin kaitkan di Tetapan → Senarai AJK. Panggilan dan minit tetap boleh dilihat di bawah.','amaran'));
+
+    var a=$('senAkan'); a.textContent='';
+    if(!d.akan_datang.length) a.appendChild(el('p','Tiada mesyuarat akan datang.','lembut'));
+    d.akan_datang.forEach(function(m){
+      var c=el('div',null,'item'), t=el('div',null,'t'); t.appendChild(el('span',m.tajuk));
+      if(m.status==='sedang_berlangsung') t.appendChild(el('span','Sedang berlangsung','lencana h'));
+      c.appendChild(t);
+      c.appendChild(el('p',tarikh(m.tarikh_mula)+' · '+masa(kl(m.tarikh_mula))+' · '+(m.lokasi||'Surau Al-Insyirah'),'lembut'));
+      if(m.agenda){ c.appendChild(el('h4','Agenda')); c.appendChild(el('div',m.agenda,'tp')); }
+      if(m.saya_hadir===true) c.appendChild(el('p','Kehadiran anda telah direkod.','lembut'));
+      var b=el('button','Salin hebahan','sek'); b.type='button'; b.addEventListener('click',function(){ (navigator.clipboard?navigator.clipboard.writeText(teksHebahan(m)):Promise.reject()).then(function(){ b.textContent='Disalin'; },function(){ b.textContent='Salin gagal'; }); }); c.appendChild(b);
+      a.appendChild(c);
+    });
+
+    var l=$('senLepas'); l.textContent='';
+    if(!d.lepas.length) l.appendChild(el('p','Belum ada mesyuarat terdahulu.','lembut'));
+    d.lepas.forEach(function(m){
+      var c=el('div',null,'item'), t=el('div',null,'t'); t.appendChild(el('span',m.tajuk));
+      var kanan=el('span'); 
+      if(m.hadir===true) kanan.appendChild(el('span','Hadir','lencana h')); else if(m.hadir===false && m.status==='selesai') kanan.appendChild(el('span','Tidak hadir','lencana x')); else if(m.status!=='selesai') kanan.appendChild(el('span','Belum selesai','lencana s'));
+      t.appendChild(kanan); c.appendChild(t);
+      c.appendChild(el('p',tarikh(m.tarikh_mula)+' · '+(m.lokasi||'-'),'lembut'));
+      var kot=el('div');
+      if(m.ada_minit){
+        var b=el('button','Lihat minit','sek utama'); b.type='button';
+        b.addEventListener('click', async function(){
+          if(kot.firstChild){ kot.textContent=''; b.textContent='Lihat minit'; return; }
+          var r=await klien.rpc('minit_saya',{p_mesyuarat:m.id}); if(r.error){ kot.appendChild(el('p','Gagal membaca.'+butiran(r.error),'lembut')); return; }
+          paparMinit(r.data,kot); b.textContent='Tutup minit';
+        });
+        c.appendChild(b);
+      } else c.appendChild(el('p','Minit belum tersedia.','lembut'));
+      c.appendChild(kot); l.appendChild(c);
+    });
+  }
+
+  function paparMinit(n,kot){
+    if(!n.wujud){ kot.appendChild(el('p','Minit belum tersedia.','lembut')); return; }
+    kot.appendChild(el('h4','Hadir ('+n.hadir.length+')')); kot.appendChild(el('p',n.hadir.map(function(x){ return x.nama; }).join(', ')||'-','lembut'));
+    kot.appendChild(el('h4','Minit')); kot.appendChild(el('div',n.kandungan,'tp'));
+    if(n.tindakan_susulan){ kot.appendChild(el('h4','Tindakan susulan')); kot.appendChild(el('div',n.tindakan_susulan,'tp')); }
+    kot.appendChild(el('p',n.disahkan?'Minit telah disahkan pada '+tarikh(n.tarikh_sah)+'.':'Minit masih draf (belum disahkan).','lembut'));
+    var p=el('button','Cetak / simpan PDF','sek'); p.type='button'; p.addEventListener('click',function(){ cetak(n); }); kot.appendChild(p);
+  }
+  function cetak(n){
+    var c=$('cetak'); c.textContent='';
+    var kep=el('div'); kep.style.cssText='display:flex;align-items:center;gap:14px;border-bottom:2px solid #000;padding-bottom:8px';
+    var im=document.createElement('img'); im.src='logo.png'; im.alt=''; im.style.height='60px'; kep.appendChild(im);
+    var kk=el('div'); var a1=el('div','SURAU AL-INSYIRAH'); a1.style.cssText='font-weight:800;font-size:15pt'; kk.appendChild(a1); var a2=el('div','Jalan Batu Nilam 34, Bandar Bukit Tinggi 2, 41200 Klang, Selangor'); a2.style.fontSize='9.5pt'; kk.appendChild(a2); kep.appendChild(kk); c.appendChild(kep);
+    c.appendChild(el('h1','MINIT MESYUARAT'));
+    c.appendChild(el('p',n.tajuk+' · '+tarikh(n.tarikh_mula)+' · '+masa(kl(n.tarikh_mula))+' · '+(n.lokasi||'Surau Al-Insyirah')));
+    c.appendChild(el('h2','Hadir ('+n.hadir.length+')')); c.appendChild(el('p',n.hadir.map(function(x){ return x.nama+' ('+x.jawatan+')'; }).join(', ')||'-'));
+    c.appendChild(el('h2','Perbincangan dan keputusan')); c.appendChild(el('div',n.kandungan,'tp'));
+    if(n.tindakan_susulan){ c.appendChild(el('h2','Tindakan susulan')); c.appendChild(el('div',n.tindakan_susulan,'tp')); }
+    c.appendChild(el('p',n.disahkan?'Minit disahkan.':'Status: DRAF (belum disahkan).'));
+    var bersih=function(){ c.textContent=''; window.removeEventListener('afterprint',bersih); }; window.addEventListener('afterprint',bersih);
+    setTimeout(function(){ window.print(); },150);
+  }
+  muat();
+})();
+</script>
+</body>
+</html>
