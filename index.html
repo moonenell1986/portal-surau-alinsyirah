@@ -53,7 +53,21 @@ nav a:hover,nav a.aktif{background:rgba(255,255,255,.1);color:var(--putih)}
 .hero h1{font-size:2.5rem;line-height:1.15;margin-bottom:16px}
 .hero h1 span{color:var(--emas)}
 .hero p.lead{color:#d6e8df;font-size:1.05rem;max-width:560px;margin-bottom:28px}
-.butang-baris{display:flex;flex-wrap:wrap;gap:12px}
+.butang-baris{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px}
+.btn-hero{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;color:#fff;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);backdrop-filter:blur(4px);transition:.2s;min-width:0}
+.btn-hero:hover{transform:translateY(-2px);background:rgba(255,255,255,.18);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.btn-hero .h-ik{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.16)}
+.btn-hero .h-ik svg{width:24px;height:24px}
+.btn-hero .h-tek{flex:1;min-width:0;font-weight:700;font-size:.95rem;line-height:1.2}
+.btn-hero small{display:block;font-weight:400;font-size:.74rem;opacity:.85;margin-top:2px}
+.btn-hero .h-sip{font-size:1.5rem;opacity:.7;flex:none}
+.btn-hero.h-daftar{background:var(--emas);border-color:var(--emas);color:var(--hijau-tua)}
+.btn-hero.h-daftar:hover{background:#a3d44f}
+.btn-hero.h-daftar .h-ik{background:rgba(6,80,75,.14)}
+.btn-hero.h-infaq{background:#fff;border-color:#fff;color:var(--hijau-tua)}
+.btn-hero.h-infaq:hover{background:#f1faf8}
+.btn-hero.h-infaq .h-ik{background:#fde8ee;color:#d6336c}
+@media (max-width:860px){.butang-baris{grid-template-columns:1fr;max-width:460px}.btn-hero{padding:14px 16px}}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:.97rem;border:2px solid transparent;cursor:pointer;transition:.2s;font-family:inherit}
 .btn-emas{background:var(--emas);color:var(--hijau-tua)}
 .btn-emas:hover{background:#a3d44f;transform:translateY(-1px)}
@@ -257,10 +271,10 @@ footer a:hover{color:#fff}
         <h1>Selamat Datang ke <span>Portal Surau Al-Insyirah</span></h1>
         <p class="lead">Platform digital untuk pendaftaran ahli kariah, pengemaskinian maklumat, semakan permohonan dan pengurusan aktiviti surau Bandar Bukit Tinggi 2, Klang.</p>
         <div class="butang-baris">
-          <a class="btn btn-emas" href="daftar.html">📝 Daftar Ahli Kariah</a>
-          <a class="btn btn-garis" href="semak.html">🔍 Semak Status Ahli</a>
-          <a class="btn btn-garis" href="infaq.html">💚 Infaq</a>
-          </div>
+          <a class="btn-hero h-daftar" href="daftar.html"><span class="h-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.8"/><path d="M3 20c0-3.8 3.1-6.2 7-6.2"/><path d="M18 14v6M15 17h6"/></svg></span><span class="h-tek">Daftar Ahli Kariah<small>Pendaftaran ahli baharu</small></span><span class="h-sip">›</span></a>
+          <a class="btn-hero h-semak" href="semak.html"><span class="h-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11l1.8 1.8L13.7 9.4"/></svg></span><span class="h-tek">Semak Status Ahli<small>Guna no. ID atau no. telefon</small></span><span class="h-sip">›</span></a>
+          <a class="btn-hero h-infaq" href="infaq.html"><span class="h-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.6c0 5.6-7.5 10.2-7.5 10.2z"/></svg></span><span class="h-tek">Tekan sini untuk Infaq<small>Sumbangan melalui kod QR</small></span><span class="h-sip">›</span></a>
+        </div>
         
       </div>
 
