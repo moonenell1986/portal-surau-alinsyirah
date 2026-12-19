@@ -438,9 +438,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
     if(ajk.length) G.push({gaya:'ajk', label:'Ahli Jawatankuasa', baris:[ajk.map(function(x){ return [it(x,'')]; })]});
     return G;
   }
-  function simpanCarta(){
-    var a = (jData||[]).filter(function(x){ return x.papar; });
-    if(!a.length){ alert('Tiada ahli jawatankuasa yang dipaparkan.'); return; }
+  function binaCanvasCarta(a, logoSrc, cb){
     var G = kumpulCarta(a);
     var W=2480, PAD=110, BH=210, GY=28, GX=40, LG=36, GG=80, LBL=110, MAXC=4;
     function lebar(g){ return g.gaya==='pimpinan' ? 760 : 540; }
@@ -512,9 +510,16 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
         y += GG;
       });
       teks('Portal Surau Al-Insyirah',W/2,H-90,W-2*PAD,'500 36px sans-serif','#7a9a96');
-      cv.toBlob(function(b){ var u=document.createElement('a'); u.href=URL.createObjectURL(b); u.download='Carta-Organisasi-Surau-Al-Insyirah-2027-2031.png'; document.body.appendChild(u); u.click(); setTimeout(function(){ URL.revokeObjectURL(u.href); u.remove(); },1500); },'image/png');
+      cb(cv);
     }
-    var Lg=new Image(); Lg.onload=function(){ lukis(Lg); }; Lg.onerror=function(){ lukis(null); }; Lg.src=LOGO_SURAU;
+    var Lg=new Image(); Lg.onload=function(){ lukis(Lg); }; Lg.onerror=function(){ lukis(null); }; Lg.src=logoSrc;
+  }
+  function simpanCarta(){
+    var a = (jData||[]).filter(function(x){ return x.papar; });
+    if(!a.length){ alert('Tiada ahli jawatankuasa yang dipaparkan.'); return; }
+    binaCanvasCarta(a, LOGO_SURAU, function(cv){
+      cv.toBlob(function(b){ var u=document.createElement('a'); u.href=URL.createObjectURL(b); u.download='Carta-Organisasi-Surau-Al-Insyirah-2027-2031.png'; document.body.appendChild(u); u.click(); setTimeout(function(){ URL.revokeObjectURL(u.href); u.remove(); },1500); },'image/png');
+    });
   }
   document.addEventListener('DOMContentLoaded',function(){ var bt=document.getElementById('btnSimpanCarta'); if(bt) bt.addEventListener('click', simpanCarta); });
   function resetJ(){ jEdit=null; $('fJ').reset(); $('jUrutan').value=100; $('jTajuk').textContent='Tambah ahli jawatankuasa'; $('btnJBatal').classList.add('sembunyi'); }

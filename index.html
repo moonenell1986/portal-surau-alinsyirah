@@ -156,6 +156,19 @@ section{padding:64px 0}
 .item-pengumuman .foto-p{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--hijau);box-shadow:0 3px 10px rgba(6,80,75,.2);margin-left:auto;align-self:center}
 .poster-kecil{display:block;max-width:100%;max-height:340px;margin-top:10px;border-radius:12px;border:1px solid var(--garis);box-shadow:0 4px 14px rgba(6,80,75,.15);cursor:zoom-in}
 .lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:12px}
+
+.carta-mobil{display:none}
+@media (max-width:700px){
+  #cartaJk.ada-gambar{display:none!important}
+  .carta-mobil{display:block}
+  .carta-mobil .pratonton{position:relative;border:1px solid var(--garis);border-radius:14px;overflow:hidden;max-height:380px;background:#fff;cursor:zoom-in;padding:0;width:100%;display:block}
+  .carta-mobil .pratonton img{width:100%;display:block}
+  .carta-mobil .pratonton::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,#fff)}
+  .carta-mobil .btn-carta{margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--hijau-tua),var(--hijau));color:#fff;border:0;border-radius:12px;padding:13px;font:700 .98rem inherit;font-family:inherit;cursor:pointer}
+}
+.lightbox .lb-skrol{max-width:100%;max-height:78vh;overflow:auto;border-radius:10px;background:#fff;-webkit-overflow-scrolling:touch}
+.lightbox .lb-skrol img{max-width:none;max-height:none;width:100%;display:block;border-radius:0;box-shadow:none;cursor:zoom-in}
+.lightbox .lb-skrol.zum img{width:260%;cursor:zoom-out}
 .lightbox img{max-width:100%;max-height:82vh;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .lb-tutup{position:absolute;top:10px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--hijau-tua);font-size:1.7rem;line-height:1;cursor:pointer}
 .lb-muat{background:var(--emas);color:var(--hijau-tua);font-weight:700;padding:10px 18px;border-radius:10px}
@@ -420,6 +433,7 @@ footer a:hover{color:#fff}
           <h3 style="justify-content:center;text-align:center;margin-bottom:4px">Carta Organisasi Surau Al-Insyirah Bandar Bukit Tinggi 2 Klang Selangor</h3>
           <p style="text-align:center;font-weight:800;color:var(--hijau);font-size:1.05rem;margin:0 0 22px;letter-spacing:.5px">Sesi 2027-2031</p>
           <div class="carta-jk" id="cartaJk"><p class="nota-kecil" style="text-align:center">Memuatkan...</p></div>
+          <div class="carta-mobil" id="cartaMobil"></div>
         </div>
       </div>
     </div>
@@ -627,6 +641,82 @@ footer a:hover{color:#fff}
     if(ajk.length) G.push({gaya:'ajk', label:'Ahli Jawatankuasa', baris:[ajk.map(function(x){ return [it(x,'')]; })]});
     return G;
   }
+  function binaCanvasCarta(a, logoSrc, cb){
+    var G = kumpulCarta(a);
+    var W=2480, PAD=110, BH=210, GY=28, GX=40, LG=36, GG=80, LBL=110, MAXC=4;
+    function lebar(g){ return g.gaya==='pimpinan' ? 760 : 540; }
+    // pecah lajur kepada baris maksimum 4 lajur
+    G.forEach(function(g){ var out=[]; g.baris.forEach(function(br){ for(var i=0;i<br.length;i+=MAXC) out.push(br.slice(i,i+MAXC)); }); g.baris2=out; });
+    function tgBaris(br){ var h=1; br.forEach(function(c){ h=Math.max(h,c.length); }); return h*BH+(h-1)*GY; }
+    function tgGroup(g){ var h = g.label?LBL:0; g.baris2.forEach(function(br,i){ h+=tgBaris(br)+(i?LG:0); }); return h; }
+    var cv=document.createElement('canvas'), g=cv.getContext('2d');
+    function rr(x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+    function saiz(font){ return parseInt(font.match(/(\d+)px/)[1],10); }
+    function bungkus(t, maxw, font, maks){
+      var sz=saiz(font);
+      while(true){
+        g.font=font.replace(/\d+px/,sz+'px');
+        var w=String(t).split(/\s+/), br=[], cur='';
+        w.forEach(function(k){ var u=cur?cur+' '+k:k; if(g.measureText(u).width<=maxw||!cur) cur=u; else { br.push(cur); cur=k; } });
+        if(cur) br.push(cur);
+        var ok = br.length<=maks && br.every(function(s){ return g.measureText(s).width<=maxw; });
+        if(ok||sz<=22) return {baris:br, sz:sz};
+        sz-=2;
+      }
+    }
+    function teks(t,cx,cy,maxw,font,warna){ var sz=saiz(font); g.fillStyle=warna; g.textAlign='center'; while(true){ g.font=font.replace(/\d+px/,sz+'px'); if(g.measureText(t).width<=maxw||sz<=18)break; sz-=2; } g.fillText(t,cx,cy); }
+    var TOP = 640;
+    var H = TOP; G.forEach(function(gr,i){ H += tgGroup(gr) + (i<G.length-1?GG:0); }); H = Math.max(3508, H+260);
+    cv.width=W; cv.height=H;
+    function lukis(logo){
+      g.fillStyle='#fff'; g.fillRect(0,0,W,H);
+      g.fillStyle='#06504b'; g.fillRect(0,0,W,40); g.fillStyle='#8dc63f'; g.fillRect(0,40,W,12);
+      var ty=130;
+      if(logo){ var lw=210, lh=lw*logo.naturalHeight/logo.naturalWidth; g.drawImage(logo,W/2-lw/2,90,lw,lh); ty=90+lh+80; }
+      teks('CARTA ORGANISASI',W/2,ty,W-2*PAD,'800 84px sans-serif','#06504b');
+      teks('SURAU AL-INSYIRAH',W/2,ty+90,W-2*PAD,'800 84px sans-serif','#00857b');
+      teks('Bandar Bukit Tinggi 2, Klang, Selangor',W/2,ty+160,W-2*PAD,'500 46px sans-serif','#333');
+      teks('Sesi 2027-2031',W/2,ty+225,W-2*PAD,'700 58px sans-serif','#06504b');
+      var y=Math.max(TOP,ty+300);
+      G.forEach(function(gr,gi){
+        var BW=lebar(gr), yMula=y;
+        if(gi>0){ g.fillStyle='#b9d7d2'; g.fillRect(W/2-2,y-GG,4,GG); }
+        if(gr.label){
+          g.font='800 38px sans-serif'; var tw=g.measureText(gr.label.toUpperCase()).width+110, ph=66;
+          var pf = gr.gaya==='pegawai'?'#eaf5d6':(gr.gaya==='ajk'?'#eef3f2':'#e6f5f3'), pc = gr.gaya==='pegawai'?'#4d7a12':(gr.gaya==='ajk'?'#4b6b67':'#06504b');
+          rr(W/2-tw/2,y+10,tw,ph,33); g.fillStyle=pf; g.fill(); g.lineWidth=2; g.strokeStyle='#d5e8e5'; g.stroke();
+          g.fillStyle=pc; g.textAlign='center'; g.fillText(gr.label.toUpperCase(),W/2,y+10+ph/2+13);
+          y += LBL;
+        }
+        gr.baris2.forEach(function(br,bi){
+          if(bi>0) y+=LG;
+          var n=br.length, tw=n*BW+(n-1)*GX, x0=(W-tw)/2;
+          br.forEach(function(col,ci){
+            var cx=x0+ci*(BW+GX)+BW/2;
+            col.forEach(function(o,k){
+              var by=y+k*(BH+GY), bx=cx-BW/2, kls=o.kls||'', kosong=/kosong/.test(kls), utama=/utama/.test(kls), kedua=/kedua/.test(kls), kecil=/kecil/.test(kls);
+              var fill = utama?'#06504b' : kosong?'#f7fafa' : (kedua||gr.gaya==='pegawai')?'#eaf5d6' : kecil?'#e6f5f3' : gr.gaya==='ajk'?'#f4f9f8':'#fff';
+              g.save(); if(!kosong){ g.shadowColor='rgba(6,80,75,.20)'; g.shadowBlur=18; g.shadowOffsetY=6; }
+              rr(bx,by,BW,BH,24); g.fillStyle=fill; g.fill(); g.restore();
+              rr(bx,by,BW,BH,24); g.lineWidth=3; g.strokeStyle = kosong?'#b9cfcb':'#d5e8e5'; if(kosong) g.setLineDash([16,10]); g.stroke(); g.setLineDash([]);
+              if(!kosong){ g.fillStyle = (utama||kedua)?'#8dc63f' : gr.gaya==='ajk'?'#9dbfba' : '#00857b'; g.fillRect(bx+24,by,BW-48,10); }
+              teks(String(o.x.jawatan).toUpperCase(),cx,by+54,BW-40,'700 32px sans-serif', utama?'#cdeaa0' : gr.gaya==='pegawai'?'#4d7a12' : kosong?'#7a9a96':'#00857b');
+              var nm = bungkus(o.x.nama, BW-56, (kosong?'italic 600 ':'800 ')+'46px sans-serif', 2);
+              g.font=(kosong?'italic 600 ':'800 ')+nm.sz+'px sans-serif'; g.fillStyle = utama?'#fff' : kosong?'#7a9a96':'#06504b'; g.textAlign='center';
+              var lh=nm.sz*1.22, tot=nm.baris.length*lh, y0=by+54+ (BH-54-tot)/2 + nm.sz*0.95;
+              nm.baris.forEach(function(s,si){ g.fillText(s,cx,y0+si*lh); });
+              if(k>0){ g.fillStyle='#b9d7d2'; g.fillRect(cx-2,by-GY,4,GY); }
+            });
+          });
+          y += tgBaris(br);
+        });
+        y += GG;
+      });
+      teks('Portal Surau Al-Insyirah',W/2,H-90,W-2*PAD,'500 36px sans-serif','#7a9a96');
+      cb(cv);
+    }
+    var Lg=new Image(); Lg.onload=function(){ lukis(Lg); }; Lg.onerror=function(){ lukis(null); }; Lg.src=logoSrc;
+  }
     function lukisCarta(a){
       var b = document.getElementById('cartaJk'); b.textContent='';
       if(!a.length){ var p=document.createElement('p'); p.className='nota-kecil'; p.style.textAlign='center'; p.textContent='Belum dikemas kini.'; b.appendChild(p); return; }
@@ -650,9 +740,37 @@ footer a:hover{color:#fff}
         b.appendChild(s);
       });
     }
+
+    function cartaMobil(a){
+      var b=document.getElementById('cartaMobil'); if(!b||!a.length||!window.matchMedia('(max-width:700px)').matches) return;
+      var logo=document.querySelector('#komuniti img'); if(!logo) return;
+      binaCanvasCarta(a, logo.src, function(cv){
+        var url=cv.toDataURL('image/jpeg',0.82);
+        var pt=document.createElement('button'); pt.type='button'; pt.className='pratonton'; pt.setAttribute('aria-label','Buka carta organisasi');
+        var im=document.createElement('img'); im.src=url; im.alt='Carta Organisasi Surau Al-Insyirah'; pt.appendChild(im);
+        var bt=document.createElement('button'); bt.type='button'; bt.className='btn-carta';
+        bt.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>Lihat carta penuh</span>';
+        function buka(){
+          var o=document.createElement('div'); o.className='lightbox'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','Carta Organisasi');
+          var sk=document.createElement('div'); sk.className='lb-skrol'; var i2=document.createElement('img'); i2.src=url; i2.alt='Carta Organisasi'; sk.appendChild(i2);
+          i2.addEventListener('click',function(){ sk.classList.toggle('zum'); });
+          var t=document.createElement('button'); t.type='button'; t.className='lb-tutup'; t.setAttribute('aria-label','Tutup'); t.textContent='×';
+          var m=document.createElement('a'); m.className='lb-muat'; m.href=cv.toDataURL('image/png'); m.download='Carta-Organisasi-Surau-Al-Insyirah.png'; m.textContent='⬇ Simpan gambar';
+          var n=document.createElement('p'); n.className='nota-kecil'; n.style.color='#d6e8df'; n.style.margin='0'; n.textContent='Ketik gambar untuk zum masuk/keluar';
+          function tutup(){ o.remove(); document.removeEventListener('keydown',kd); }
+          function kd(e){ if(e.key==='Escape') tutup(); }
+          o.addEventListener('click',function(e){ if(e.target===o) tutup(); }); t.addEventListener('click',tutup); document.addEventListener('keydown',kd);
+          o.appendChild(sk); o.appendChild(n); o.appendChild(t); o.appendChild(m); document.body.appendChild(o);
+        }
+        pt.addEventListener('click',buka); bt.addEventListener('click',buka);
+        b.textContent=''; b.appendChild(pt); b.appendChild(bt);
+        document.getElementById('cartaJk').classList.add('ada-gambar');
+      });
+    }
     kl.rpc('jawatankuasa_awam').then(function(r){
       var a = r.data || [];
       lukisCarta(a);
+      cartaMobil(a);
     });
     kl.rpc('kutipan_awam').then(function(r){
       var d = r.data || {jumaat:[],hari_raya:[],jumlah_jumaat_tahun:0,tahun:''};
