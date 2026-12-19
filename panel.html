@@ -71,12 +71,14 @@ h2{font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--le
     <div class="grid">
       <a href="kandungan.html#solat"><div class="ik">🕌</div><b>Waktu Solat</b><span>Pilih zon dan kemas kini waktu</span></a>
       <a href="kandungan.html#jawatankuasa"><div class="ik">🧑‍🤝‍🧑</div><b>Jawatankuasa</b><span>Pengerusi, setiausaha, imam dan lain-lain</span></a>
+      <a href="kandungan.html#pengumuman"><div class="ik">📢</div><b>Pengumuman &amp; Ceramah</b><span>Tambah pengumuman, ceramah dan aktiviti</span></a>
       <a href="kandungan.html#kutipan"><div class="ik">💰</div><b>Kutipan Jumaat &amp; Hari Raya</b><span>Senarai untuk dipaparkan kepada orang ramai</span></a>
     </div>
 
     <h2>Aktiviti &amp; sistem</h2>
     <div class="grid">
       <a href="mesyuarat.html"><div class="ik">🗓️</div><b>Mesyuarat &amp; Kehadiran</b><span>Jana kod QR kehadiran</span></a>
+      <a href="tetapan.html" id="lTetapan" class="sembunyi"><div class="ik">⚙️</div><b>Tetapan</b><span>Lantik AJK, QR &amp; akaun infaq (Super Admin)</span></a>
       <a href="superadmin.html" id="lSuper" class="sembunyi"><div class="ik">🛡️</div><b>Super Admin</b><span>Peranan pengguna dan log audit</span></a>
       <a href="index.html"><div class="ik">🏠</div><b>Laman Utama</b><span>Lihat paparan orang ramai</span></a>
     </div>
@@ -104,7 +106,7 @@ h2{font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--le
     $('hPengguna').textContent = (per==='super_admin'?'Super Admin':'AJK') + ' · ' + (s.user.email||'');
     $('sNama').textContent = (pf.data && pf.data.nama_paparan) || 'AJK';
     $('sPeranan').textContent = per==='super_admin' ? 'Anda log masuk sebagai Super Admin.' : 'Anda log masuk sebagai AJK.';
-    if(per==='super_admin'){ $('lImport').classList.remove('sembunyi'); $('lSuper').classList.remove('sembunyi'); }
+    if(per==='super_admin'){ $('lImport').classList.remove('sembunyi'); $('lSuper').classList.remove('sembunyi'); $('lTetapan').classList.remove('sembunyi'); }
     paparan('pPanel');
     $('n1').textContent = await kira(klien.from('permohonan').select('id',{count:'exact',head:true}).in('status',['dihantar','dalam_semakan']));
     $('n2').textContent = await kira(klien.from('permintaan_ahli').select('id',{count:'exact',head:true}).eq('status','menunggu'));

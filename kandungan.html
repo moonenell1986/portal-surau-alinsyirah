@@ -50,7 +50,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
 <body>
 <header>
   <div class="bar">
-    <b>Kandungan Laman Utama<small id="hPengguna">Waktu solat · Jawatankuasa · Kutipan</small></b>
+    <b>Kandungan Laman Utama<small id="hPengguna">Waktu solat · Jawatankuasa · Kutipan · Pengumuman</small></b>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <a href="panel.html">← Panel</a>
       <a href="index.html">Laman utama</a>
@@ -68,6 +68,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
       <button type="button" data-t="solat" class="aktif">🕌 Waktu Solat</button>
       <button type="button" data-t="jawatankuasa">🧑‍🤝‍🧑 Jawatankuasa</button>
       <button type="button" data-t="kutipan">💰 Kutipan</button>
+      <button type="button" data-t="pengumuman">📢 Pengumuman</button>
     </div>
 
     <!-- WAKTU SOLAT -->
@@ -143,6 +144,29 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
         <div id="senaraiK"><p class="lembut">Memuatkan...</p></div>
       </div>
     </section>
+
+    <!-- PENGUMUMAN -->
+    <section id="t-pengumuman" class="sembunyi">
+      <div class="kad">
+        <h2 id="pTajuk">Tambah pengumuman / ceramah</h2>
+        <form id="fP" autocomplete="off">
+          <div class="baris">
+            <div><label for="pJenis">Jenis</label><select id="pJenis"><option value="ceramah">Ceramah</option><option value="aktiviti">Aktiviti</option><option value="pengumuman">Pengumuman</option></select></div>
+            <div><label for="pTajukIn">Tajuk</label><input id="pTajukIn" maxlength="150" required></div>
+            <div><label for="pTarikh">Tarikh (kosong = tiada tarikh)</label><input id="pTarikh" type="date"></div>
+            <div><label for="pMasa">Masa</label><input id="pMasa" maxlength="40" placeholder="Lepas Maghrib / 8.30 malam"></div>
+            <div><label for="pPenceramah">Penceramah</label><input id="pPenceramah" maxlength="120"></div>
+            <div><label for="pTempat">Tempat</label><input id="pTempat" maxlength="120" placeholder="Surau Al-Insyirah"></div>
+            <div><label for="pPapar">Papar di laman utama</label><select id="pPapar"><option value="1">Ya</option><option value="0">Tidak</option></select></div>
+          </div>
+          <label for="pIsi">Butiran (pilihan)</label><textarea id="pIsi" maxlength="1000"></textarea>
+          <button class="btn utama" type="submit" id="btnP">Simpan</button>
+          <button class="btn sembunyi" type="button" id="btnPBatal">Batal edit</button>
+        </form>
+        <p class="lembut" style="margin-top:8px">Pengumuman dengan tarikh akan hilang dari laman utama selepas tarikh itu berlalu.</p>
+      </div>
+      <div class="kad"><h2>Senarai</h2><div id="senaraiP"><p class="lembut">Memuatkan...</p></div></div>
+    </section>
   </div>
 </main>
 <script src="config.js"></script>
@@ -186,7 +210,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
 
   // ---- Tab ----
   function tab(t){
-    ['solat','jawatankuasa','kutipan'].forEach(function(x){ $('t-'+x).classList.toggle('sembunyi', x!==t); });
+    ['solat','jawatankuasa','kutipan','pengumuman'].forEach(function(x){ $('t-'+x).classList.toggle('sembunyi', x!==t); });
     document.querySelectorAll('#tab button').forEach(function(b){ b.classList.toggle('aktif', b.getAttribute('data-t')===t); });
   }
   document.querySelectorAll('#tab button').forEach(function(b){ b.addEventListener('click', function(){ var t=b.getAttribute('data-t'); history.replaceState(null,'','#'+t); tab(t); }); });
@@ -417,6 +441,47 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     mesej('ok', kEdit?'Dikemas kini.':'Ditambah.'); resetK(); muatK();
   });
 
+  // ---- Pengumuman ----
+  var pEdit = null, pData = [];
+  var JENIS = {ceramah:'Ceramah',aktiviti:'Aktiviti',pengumuman:'Pengumuman'};
+  function resetP(){ pEdit=null; $('fP').reset(); $('pTajuk').textContent='Tambah pengumuman / ceramah'; $('btnPBatal').classList.add('sembunyi'); }
+  async function muatP(){
+    var r = await klien.from('pengumuman').select('*').order('tarikh',{ascending:false,nullsFirst:true}).limit(200);
+    var b = $('senaraiP'); b.textContent='';
+    if(r.error){ b.appendChild(el('p','lembut','Gagal membaca.'+butiran(r.error))); return; }
+    pData = r.data||[];
+    if(!pData.length){ b.appendChild(el('p','lembut','Belum ada pengumuman.')); return; }
+    pData.forEach(function(x){
+      var d = el('div','item'), kiri = document.createElement('div');
+      var h = el('b',null,x.tajuk+' '); h.appendChild(el('span','lencana',JENIS[x.jenis])); kiri.appendChild(h);
+      kiri.appendChild(el('small',null,[x.tarikh?tarMY(x.tarikh):'Tiada tarikh', x.masa, x.penceramah, x.tempat, x.papar?'Dipaparkan':'Tidak dipaparkan'].filter(Boolean).join(' · ')));
+      d.appendChild(kiri);
+      var a = el('div','aks'), be = el('button',null,'Edit'), bp = el('button',null,'Padam'); be.type=bp.type='button';
+      be.addEventListener('click', function(){
+        pEdit=x.id; $('pJenis').value=x.jenis; $('pTajukIn').value=x.tajuk; $('pTarikh').value=x.tarikh||''; $('pMasa').value=x.masa||''; $('pPenceramah').value=x.penceramah||''; $('pTempat').value=x.tempat||''; $('pIsi').value=x.isi||''; $('pPapar').value=x.papar?'1':'0';
+        $('pTajuk').textContent='Edit pengumuman'; $('btnPBatal').classList.remove('sembunyi'); window.scrollTo({top:0,behavior:'smooth'});
+      });
+      bp.addEventListener('click', async function(){
+        if(!confirm('Padam "'+x.tajuk+'"?')) return;
+        var r2 = await klien.from('pengumuman').delete().eq('id', x.id);
+        if(r2.error){ mesej('ralat','Gagal memadam.'+butiran(r2.error)); return; }
+        mesej('ok','Dipadam.'); muatP();
+      });
+      a.appendChild(be); a.appendChild(bp); d.appendChild(a); b.appendChild(d);
+    });
+  }
+  $('btnPBatal').addEventListener('click', resetP);
+  $('fP').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var o = { jenis:$('pJenis').value, tajuk:$('pTajukIn').value.trim(), tarikh:$('pTarikh').value||null, masa:$('pMasa').value.trim()||null, penceramah:$('pPenceramah').value.trim()||null, tempat:$('pTempat').value.trim()||null, isi:$('pIsi').value.trim()||null, papar:$('pPapar').value==='1' };
+    if(o.tajuk.length<3){ mesej('ralat','Tajuk terlalu pendek.'); return; }
+    $('btnP').disabled = true;
+    var r = pEdit ? await klien.from('pengumuman').update(o).eq('id', pEdit) : await klien.from('pengumuman').insert(o);
+    $('btnP').disabled = false;
+    if(r.error){ mesej('ralat','Gagal menyimpan.'+butiran(r.error)); return; }
+    mesej('ok', pEdit?'Dikemas kini.':'Ditambah.'); resetP(); muatP();
+  });
+
   // ---- Mula ----
   async function muat(){
     var s = (await klien.auth.getSession()).data.session;
@@ -426,13 +491,13 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     if(per!=='ajk' && per!=='super_admin'){ paparan('pTolak'); return; }
     $('hPengguna').textContent = (per==='super_admin'?'Super Admin':'AJK')+' · '+(s.user.email||'');
     paparan('pApp');
-    var h = (location.hash||'').slice(1); if(['solat','jawatankuasa','kutipan'].indexOf(h)>=0) tab(h);
+    var h = (location.hash||'').slice(1); if(['solat','jawatankuasa','kutipan','pengumuman'].indexOf(h)>=0) tab(h);
     var z = await klien.from('tetapan_surau').select('nilai').eq('kunci','zon_solat').maybeSingle();
     var zon = (z.data && z.data.nilai) || 'SGR03';
     sel.value = zon; if(sel.value!==zon) sel.value='SGR03';
     $('zonSemasa').textContent = 'Zon paparan semasa: '+sel.value;
     $('bulan').value = bulanSemasa();
-    await muatDB(); await muatJ(); await muatK();
+    await muatDB(); await muatJ(); await muatK(); await muatP();
   }
   muat();
 })();

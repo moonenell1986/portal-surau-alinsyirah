@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infaq | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png">
+
+<style>
+:root{--hijau-tua:#06504b;--hijau:#00857b;--hijau-cair:#e6f5f3;--emas:#8dc63f;--emas-cair:#eaf5d6;--latar:#f4f9f8;--teks:#1b2b24;--lembut:#5a6b63;--garis:#d5e8e5;--merah:#a12a2a;--merah-cair:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
+.bar{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
+.bar a,.bar button{color:#dcebe3;font:inherit;font-size:.88rem;text-decoration:none;background:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px;cursor:pointer}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 56px}
+.kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:20px 18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
+h1{font-size:1.25rem;color:var(--hijau)}h2{font-size:1.05rem;color:var(--hijau-tua);margin-bottom:6px}
+.lembut{color:var(--lembut);font-size:.88rem}
+.tab{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab button{font:inherit;font-size:.9rem;padding:9px 16px;border-radius:20px;border:1px solid var(--garis);background:#fff;cursor:pointer}
+.tab button.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--lembut);margin:10px 0 4px}
+input,select,textarea{font:inherit;font-size:.92rem;width:100%;padding:9px 10px;border:1px solid var(--garis);border-radius:9px;background:#fff;color:var(--teks)}
+textarea{min-height:90px}
+.baris{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
+.btn{font:inherit;font-size:.88rem;font-weight:600;padding:9px 16px;border-radius:9px;border:1px solid var(--garis);background:#fff;cursor:pointer;margin:12px 8px 0 0}
+.btn.utama{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.btn.bahaya{color:var(--merah);border-color:#e6bcbc}
+.btn:disabled{opacity:.5;cursor:wait}
+.mesej{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
+.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}
+.mesej.ok{display:block;background:#d7f0ec;color:#00695f}
+.mesej.info{display:block;background:var(--emas-cair);color:#3f5a10}
+.jadual{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border-bottom:1px solid var(--garis);padding:5px 6px;text-align:left;white-space:nowrap}
+th{color:var(--lembut);font-weight:600}
+td input{padding:5px 6px;font-size:.85rem;min-width:92px}
+.item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid var(--garis);border-radius:10px;padding:11px 13px;margin-top:8px}
+.item b{color:var(--hijau-tua)}.item small{display:block;color:var(--lembut)}
+.item .aks button{font:inherit;font-size:.8rem;padding:6px 11px;border-radius:8px;border:1px solid var(--garis);background:#fff;cursor:pointer;margin-left:6px}
+.lencana{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.72rem;font-weight:700;background:var(--emas-cair);color:#4d6b14}
+.jumlah{font-weight:700;color:var(--hijau)}
+.btn-link{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font-weight:700;text-decoration:none}
+.sembunyi{display:none}
+.qr-prev{max-width:220px;border:1px solid var(--garis);border-radius:10px;margin-top:8px;display:block}
+.qr{max-width:280px;width:100%;margin:12px auto;display:block;border:1px solid var(--garis);border-radius:12px;background:#fff}
+.akaun{background:var(--hijau-cair);border-radius:12px;padding:14px;margin-top:12px;text-align:center}
+.akaun b{display:block;font-size:1.5rem;color:var(--hijau-tua);letter-spacing:1px;word-break:break-all}
+.pusat{text-align:center}
+.logo{height:64px;width:auto;background:#fff;border-radius:10px;padding:3px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><b style="display:flex;align-items:center;gap:10px"><img class="logo" src="logo.png" alt="Logo Surau Al-Insyirah"><span>Infaq<small>Surau Al-Insyirah, Bandar Bukit Tinggi 2, Klang</small></span></b>
+  <div><a href="index.html">← Laman utama</a></div></div>
+</header>
+<main style="max-width:560px">
+  <div class="kad pusat">
+    <h1>Infaq &amp; Sumbangan</h1>
+    <p class="lembut" style="margin-top:6px">Terima kasih atas sumbangan anda untuk membantu pengurusan dan aktiviti surau. Semoga Allah membalas kebaikan anda.</p>
+    <div id="isi"><p class="lembut" style="margin-top:14px">Memuatkan...</p></div>
+  </div>
+  <p class="lembut" style="text-align:center">Sila sahkan nama penerima pada aplikasi bank anda sebelum menghantar.</p>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var cfg = window.SURAU_CONFIG || {}, isi = document.getElementById('isi');
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+  function kosong(t){ isi.textContent=''; isi.appendChild(el('p','lembut',t)); }
+  if(!cfg.SUPABASE_URL || !window.supabase){ kosong('Sambungan tidak tersedia.'); return; }
+  var kl = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {auth:{persistSession:false,autoRefreshToken:false}});
+  kl.rpc('infaq_awam').then(function(r){
+    var d = r.data;
+    if(r.error || !d){ kosong('Maklumat infaq tidak dapat dimuatkan.'); return; }
+    if(!d.qr && !d.no_akaun){ kosong('Maklumat infaq belum dikemas kini oleh AJK.'); return; }
+    isi.textContent='';
+    if(d.qr && /^data:image\/(png|jpeg);base64,/.test(d.qr)){ var i=el('img','qr'); i.alt='Kod QR infaq Surau Al-Insyirah'; i.src=d.qr; isi.appendChild(i); isi.appendChild(el('p','lembut','Imbas dengan aplikasi perbankan atau e-dompet anda.')); }
+    if(d.no_akaun){
+      var a = el('div','akaun'); a.appendChild(el('small',null,d.bank||'No. akaun')); a.appendChild(el('b',null,d.no_akaun));
+      if(d.nama_akaun) a.appendChild(el('div','lembut',d.nama_akaun));
+      var b = el('button','btn','Salin no. akaun'); b.type='button';
+      b.addEventListener('click', function(){ if(navigator.clipboard){ navigator.clipboard.writeText(d.no_akaun).then(function(){ b.textContent='Disalin ✓'; }); } });
+      a.appendChild(b); isi.appendChild(a);
+    }
+    if(d.catatan) isi.appendChild(el('p','lembut',d.catatan));
+  }).catch(function(){ kosong('Maklumat infaq tidak dapat dimuatkan.'); });
+})();
+</script>
+</body>
+</html>
