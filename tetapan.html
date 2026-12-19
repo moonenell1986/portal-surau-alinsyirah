@@ -89,8 +89,9 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
       <p class="lembut">Isi maklumat AJK. Sistem mencipta akaun log masuk dan menggunakan <b>kata laluan sementara</b> yang anda tetapkan di bawah (atau tekan Jana). Serahkan e-mel dan kata laluan itu kepada AJK; dia akan diminta menukar kata laluan itu semasa log masuk pertama, dan boleh mengemas kini profilnya di <b>Akaun Saya</b>.</p>
       <form id="fCipta" autocomplete="off" novalidate>
         <div class="baris">
-          <div><label for="cNama">Nama AJK</label><input id="cNama" maxlength="100" placeholder="Nama penuh"></div>
-          <div><label for="cEmel">E-mel (ID log masuk)</label><input id="cEmel" type="email" maxlength="120" inputmode="email" placeholder="nama@contoh.com"></div>
+          <div><label for="cNama">Nama AJK (taip untuk cari dalam Carta Organisasi)</label><input id="cNama" maxlength="100" placeholder="Taip nama atau pilih daripada senarai" list="dlAjk" autocomplete="off"><datalist id="dlAjk"></datalist></div>
+          <div><label for="cEmel">E-mel (pilihan jika ada ID)</label><input id="cEmel" type="email" maxlength="120" inputmode="email" placeholder="nama@contoh.com"></div>
+          <div><label for="cId">ID pengguna (pilihan jika ada e-mel)</label><input id="cId" maxlength="30" autocapitalize="none" spellcheck="false" placeholder="contoh: bendahari1"><p class="lembut" style="margin-top:4px">Isi <b>sekurang-kurangnya satu</b>: e-mel atau ID. Jika kedua-duanya diisi, AJK boleh log masuk dengan mana-mana. ID: 3-30 aksara: huruf kecil, nombor, titik, sengkang, garis bawah.</p></div>
           <div><label for="cTel">No. telefon (pilihan)</label><input id="cTel" maxlength="20" inputmode="tel" placeholder="0123456789"></div>
           <div><label for="cPass">Kata laluan sementara</label><input id="cPass" type="text" maxlength="72" autocomplete="off" placeholder="Sekurang-kurangnya 8 aksara, huruf dan nombor"><button type="button" class="btn" id="btnJana" style="margin-top:8px">Jana kata laluan</button></div>
         </div>
@@ -216,6 +217,22 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     p.appendChild(rs);
   }
 
+  // ---- Cari nama AJK daripada Carta Organisasi ----
+  var senaraiJk = [];
+  async function muatNamaJk(){
+    var r = await klien.from('jawatankuasa').select('nama,jawatan,no_telefon').order('urutan'); if(r.error) return;
+    senaraiJk = r.data||[]; var dl = $('dlAjk'); dl.textContent='';
+    senaraiJk.forEach(function(x){ var o=document.createElement('option'); o.value=x.nama; o.label=x.jawatan; dl.appendChild(o); });
+  }
+  $('cNama').addEventListener('input', function(){
+    var v = this.value.trim().toLowerCase(), x = senaraiJk.filter(function(y){ return y.nama.toLowerCase()===v; })[0];
+    if(!x) return;
+    var j = /^\s*pengerusi\s*$/i.test(x.jawatan) ? 'pengerusi' : (/^\s*bendahari\s*$/i.test(x.jawatan) ? 'bendahari' : 'biasa');
+    $('cJawatan').value = j; tetapCiptaAkses();
+    if(!$('cTel').value && x.no_telefon) $('cTel').value = x.no_telefon;
+  });
+  muatNamaJk();
+
   // ---- Pilihan akses pada borang Cipta akaun ----
   var cKb = [];
   async function muatCiptaAkses(){
@@ -241,7 +258,15 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     (r.data.aktif||[]).forEach(function(x){
       var d = el('div','item'), k = document.createElement('div');
       var h = el('b',null,(x.nama||'(tiada nama)')+' '); h.appendChild(el('span','lencana',x.peranan==='super_admin'?'Super Admin':'AJK')); k.appendChild(h);
-      k.appendChild(el('small',null,x.emel||'')); d.appendChild(k);
+      k.appendChild(el('small',null,(/\.invalid$/.test(x.emel||'')?'tiada e-mel':(x.emel||''))+(x.id_pengguna?' · ID: '+x.id_pengguna:' · belum ada ID'))); d.appendChild(k);
+      var bid = el('button',null,'Tetapkan ID'); bid.type='button';
+      bid.addEventListener('click', async function(){
+        var v = prompt('ID pengguna untuk '+(x.nama||x.emel)+' (3-30 aksara, huruf kecil/nombor/./-/_). Kosongkan untuk buang ID:', x.id_pengguna||''); if(v===null) return;
+        var r3 = await klien.rpc('tetapkan_id_pengguna',{p_user_id:x.id,p_id:v});
+        if(r3.error){ mesej('ralat',(r3.error.message||'Gagal.')); return; }
+        mesej('ok','ID pengguna dikemas kini.'); muatAjk();
+      });
+      d.appendChild(bid);
       if(x.peranan==='ajk'){
         var ak = el('div','aks'), b = el('button',null,'Buang AJK'); b.type='button';
         b.addEventListener('click', async function(){
@@ -279,11 +304,12 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
   function paparKataLaluan(h, tajuk){
     var b = $('hasilCipta'); b.textContent=''; b.classList.remove('sembunyi');
     b.appendChild(el('b',null,tajuk));
-    b.appendChild(el('small',null,'E-mel (ID log masuk):')); b.appendChild(el('code',null,h.emel));
+    if(h.emel){ b.appendChild(el('small',null,'E-mel:')); b.appendChild(el('code',null,h.emel)); }
+    if(h.id_pengguna){ b.appendChild(el('small',null,'ID pengguna:')); b.appendChild(el('code',null,h.id_pengguna)); }
     b.appendChild(el('small',null,'Kata laluan sementara:')); b.appendChild(el('code',null,h.kata_laluan));
-    var s = el('button','btn','Salin e-mel & kata laluan'); s.type='button';
+    var s = el('button','btn','Salin maklumat log masuk'); s.type='button';
     s.addEventListener('click', function(){
-      var t = 'Log masuk portal Surau Al-Insyirah\nE-mel: '+h.emel+'\nKata laluan sementara: '+h.kata_laluan+'\nSila tukar kata laluan selepas log masuk.';
+      var t = 'Log masuk portal Surau Al-Insyirah'+(h.emel?'\nE-mel: '+h.emel:'')+(h.id_pengguna?'\nID pengguna: '+h.id_pengguna+(h.emel?' (boleh digunakan sebagai ganti e-mel)':''):'')+'\nKata laluan sementara: '+h.kata_laluan+'\nSila tukar kata laluan selepas log masuk.';
       (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ s.textContent='Disalin'; }, function(){ s.textContent='Salin gagal, salin secara manual'; });
     });
     b.appendChild(s);
@@ -311,17 +337,20 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     e.preventDefault();
     var nama=$('cNama').value.trim(), emel=$('cEmel').value.trim().toLowerCase(), tel=$('cTel').value.trim();
     if(nama.length<3){ mesej('ralat','Sila isi nama AJK (sekurang-kurangnya 3 huruf).'); return; }
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emel)){ mesej('ralat','E-mel tidak sah.'); return; }
+    var idp = $('cId').value.trim().toLowerCase();
+    if(!emel && !idp){ mesej('ralat','Isi e-mel atau ID pengguna (sekurang-kurangnya satu).'); return; }
+    if(emel && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emel)){ mesej('ralat','E-mel tidak sah.'); return; }
+    if(idp && !/^[a-z0-9][a-z0-9._-]{2,29}$/.test(idp)){ mesej('ralat','ID mesti 3-30 aksara: huruf kecil, nombor, titik, sengkang atau garis bawah (tiada ruang atau @).'); return; }
     if(tel && !/^[0-9+ -]{8,20}$/.test(tel)){ mesej('ralat','No. telefon tidak sah.'); return; }
     var kl = $('cPass').value;
     if(!kl){ mesej('ralat','Sila isi kata laluan sementara, atau tekan Jana kata laluan.'); return; }
     if(kl.length<8 || !/[A-Za-z]/.test(kl) || !/\d/.test(kl)){ mesej('ralat','Kata laluan mesti sekurang-kurangnya 8 aksara dengan huruf dan nombor.'); return; }
     var tick = {}; document.querySelectorAll('#cKebenaran input').forEach(function(c){ tick[c.dataset.kunci] = c.checked; });
-    var h = await panggilAkaun({tindakan:'cipta', nama:nama, emel:emel, telefon:tel, kata_laluan:kl}, $('btnCipta'));
+    var h = await panggilAkaun({tindakan:'cipta', nama:nama, emel:emel, telefon:tel, kata_laluan:kl, id_pengguna:$('cId').value.trim().toLowerCase()}, $('btnCipta'));
     if(!h) return;
     $('fCipta').reset(); tetapCiptaAkses();
     // Terap akses yang dipilih kepada akaun baharu (cari id melalui e-mel)
-    var sl = await klien.rpc('senarai_ajk'), baru = sl.data && (sl.data.aktif||[]).filter(function(a){ return (a.emel||'').toLowerCase()===emel; })[0];
+    var sl = await klien.rpc('senarai_ajk'), baru = sl.data && (sl.data.aktif||[]).filter(function(a){ return (a.emel||'').toLowerCase()===(emel||(idp+'@ajk.surau.invalid')); })[0];
     if(!baru){ mesej('ralat','Akaun dicipta tetapi akses belum ditetapkan. Sila tetapkan di Senarai AJK → Edit akses.'); return; }
     var gagal = 0;
     for(var kn in tick){ var q = await klien.rpc('tetapkan_kebenaran_pengguna',{p_user_id:baru.id, p_kunci:kn, p_nilai:tick[kn]}); if(q.error) gagal++; }
