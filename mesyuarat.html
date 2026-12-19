@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mesyuarat | Surau Al-Insyirah</title>
-<meta name="theme-color" content="#0b4d36">
+<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png">
 <meta name="robots" content="noindex">
 <style>
-:root{--hijau-tua:#073b29;--hijau:#0b4d36;--hijau-cair:#e8f3ee;--emas:#c9a227;--emas-cair:#f6edcc;--latar:#f5f8f6;--teks:#1b2b24;--lembut:#5a6b63;--garis:#dce6e0;--merah:#a12a2a;--merah-cair:#fbeaea}
+:root{--hijau-tua:#06504b;--hijau:#00857b;--hijau-cair:#e6f5f3;--emas:#8dc63f;--emas-cair:#eaf5d6;--latar:#f4f9f8;--teks:#1b2b24;--lembut:#5a6b63;--garis:#d5e8e5;--merah:#a12a2a;--merah-cair:#fbeaea}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
-.jalur{background:var(--emas-cair);color:#6b5510;font-size:.82rem;text-align:center;padding:8px 14px}
+.jalur{background:var(--emas-cair);color:#4d6b14;font-size:.82rem;text-align:center;padding:8px 14px}
 header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
 .bar{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
@@ -29,16 +29,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--emas);border-col
 .sek.utama{background:var(--hijau);color:#fff;border-color:var(--hijau)}.sek.bahaya{color:var(--merah);border-color:#e6bcbc}
 .item{border:1px solid var(--garis);border-radius:12px;padding:14px 16px;margin-top:12px;background:#fff}
 .item h3{font-size:1rem;color:var(--hijau-tua);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
-.lencana{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.78rem;font-weight:700;background:var(--emas-cair);color:#7a6112}
-.lencana.b{background:#d9f0e4;color:#0b5a38}.lencana.x{background:var(--merah-cair);color:var(--merah)}.lencana.s{background:#e3e8e5;color:#4a5a52}
+.lencana{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.78rem;font-weight:700;background:var(--emas-cair);color:#4d6b14}
+.lencana.b{background:#d7f0ec;color:#00695f}.lencana.x{background:var(--merah-cair);color:var(--merah)}.lencana.s{background:#e3e8e5;color:#4a5a52}
 .aksi{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.qr{margin-top:14px;padding:16px;border:2px dashed var(--emas);border-radius:12px;text-align:center;background:#fffdf4}
+.qr{margin-top:14px;padding:16px;border:2px dashed var(--emas);border-radius:12px;text-align:center;background:#f9fdf0}
 .qr #qrkotak{display:inline-block;padding:10px;background:#fff;border-radius:8px}
 .qr .pautan{word-break:break-all;font-size:.75rem;color:var(--lembut);margin-top:8px}
 table{border-collapse:collapse;width:100%;font-size:.86rem;margin-top:8px}
 th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--garis)}th{background:var(--hijau-cair);color:var(--hijau-tua)}
 .mesej{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
-.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}.mesej.ok{display:block;background:#d9f0e4;color:#0b5a38}
+.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}.mesej.ok{display:block;background:#d7f0ec;color:#00695f}
 .sembunyi{display:none}
 @media (max-width:620px){.grid{grid-template-columns:1fr}}
 </style>
@@ -47,7 +47,8 @@ th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--garis)}th{ba
 <header>
   <div class="bar">
     <b>Mesyuarat &amp; Kehadiran QR<small id="hPengguna">AJK dan Super Admin</small></b>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="admin.html">Dashboard AJK</a><a href="index.html">Laman utama</a></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="admin.html">Dashboard AJK</a><a href="panel.html">Panel</a>
+      <a href="index.html">Laman utama</a></div>
   </div>
 </header>
 <main>

@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portal Surau Al-Insyirah | Bandar Bukit Tinggi 2, Klang</title>
 <meta name="description" content="Portal rasmi Surau Al-Insyirah, Bandar Bukit Tinggi 2, Klang. Pendaftaran ahli kariah, pengumuman dan pengurusan surau.">
-<meta name="theme-color" content="#0b4d36">
+<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png">
 <style>
 :root{
-  --hijau-tua:#073b29;
-  --hijau:#0b4d36;
-  --hijau-sederhana:#12684a;
-  --hijau-cair:#e8f3ee;
-  --emas:#c9a227;
-  --emas-cair:#f6edcc;
+  --hijau-tua:#06504b;
+  --hijau:#00857b;
+  --hijau-sederhana:#0a9a8e;
+  --hijau-cair:#e6f5f3;
+  --emas:#8dc63f;
+  --emas-cair:#eaf5d6;
   --putih:#ffffff;
-  --latar:#f5f8f6;
+  --latar:#f4f9f8;
   --teks:#1b2b24;
   --teks-lembut:#5a6b63;
-  --garis:#dce6e0;
+  --garis:#d5e8e5;
   --bayang:0 6px 24px rgba(7,59,41,.10);
   --jejari:14px;
 }
@@ -35,13 +35,14 @@ header{position:sticky;top:0;z-index:50;background:var(--hijau-tua);color:var(--
 .bar-nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .jenama{display:flex;align-items:center;gap:12px;min-width:0}
 .jenama svg{flex:none}
+.logo-img{height:50px;width:auto;background:#fff;border-radius:10px;padding:3px;flex:none}
 .jenama .nama{font-weight:700;font-size:1.05rem;line-height:1.15;white-space:nowrap}
 .jenama .nama small{display:block;font-weight:400;font-size:.72rem;color:#cfe3d9;letter-spacing:.3px}
 nav ul{display:flex;list-style:none;gap:4px}
 nav a{display:block;padding:8px 12px;border-radius:8px;font-size:.92rem;color:#dcebe3;transition:.2s}
 nav a:hover,nav a.aktif{background:rgba(255,255,255,.1);color:var(--putih)}
 .btn-log{background:var(--emas);color:var(--hijau-tua)!important;font-weight:700}
-.btn-log:hover{background:#dab72f!important}
+.btn-log:hover{background:#a3d44f!important}
 .hamburger{display:none;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;width:42px;height:42px;border-radius:10px;font-size:1.3rem;cursor:pointer}
 
 /* Hero */
@@ -55,7 +56,7 @@ nav a:hover,nav a.aktif{background:rgba(255,255,255,.1);color:var(--putih)}
 .butang-baris{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:.97rem;border:2px solid transparent;cursor:pointer;transition:.2s;font-family:inherit}
 .btn-emas{background:var(--emas);color:var(--hijau-tua)}
-.btn-emas:hover{background:#dab72f;transform:translateY(-1px)}
+.btn-emas:hover{background:#a3d44f;transform:translateY(-1px)}
 .btn-garis{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
 .btn-garis:hover{background:rgba(255,255,255,.12)}
 .btn-hijau{background:var(--hijau);color:#fff}
@@ -82,7 +83,7 @@ nav a:hover,nav a.aktif{background:rgba(255,255,255,.1);color:var(--putih)}
 /* Seksyen */
 section{padding:64px 0}
 .tajuk-seksyen{text-align:center;max-width:680px;margin:0 auto 36px}
-.tajuk-seksyen .label{display:inline-block;color:var(--emas);font-weight:700;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.tajuk-seksyen .label{display:inline-block;color:#5f8a12;font-weight:700;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
 .tajuk-seksyen h2{color:var(--hijau);font-size:1.9rem;line-height:1.25}
 .tajuk-seksyen h2::after{content:"";display:block;width:60px;height:3px;background:var(--emas);margin:12px auto 0;border-radius:2px}
 .tajuk-seksyen p{color:var(--teks-lembut);margin-top:12px}
@@ -94,8 +95,8 @@ section{padding:64px 0}
 .kad-modul .ikon{width:48px;height:48px;border-radius:12px;background:var(--hijau);color:var(--emas);display:grid;place-items:center;font-size:1.4rem}
 .kad-modul h3{font-size:1rem;color:var(--hijau-tua)}
 .kad-modul p{font-size:.85rem;color:var(--teks-lembut);flex:1}
-.lencana{align-self:flex-start;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--emas-cair);color:#7a6112}
-.lencana.sedia{background:#d9f0e4;color:#0b5a38}
+.lencana{align-self:flex-start;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--emas-cair);color:#4d6b14}
+.lencana.sedia{background:#d7f0ec;color:#00695f}
 .kumpulan{margin:30px 0 14px;font-size:.95rem;font-weight:700;color:var(--hijau);display:flex;align-items:center;gap:10px}
 .kumpulan::after{content:"";flex:1;height:1px;background:var(--garis)}
 .kumpulan:first-of-type{margin-top:0}
@@ -171,6 +172,16 @@ footer a:hover{color:#fff}
   section{padding:48px 0}
   .tajuk-seksyen h2{font-size:1.5rem}
 }
+.bar-semak{margin-top:22px;max-width:560px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:14px}
+.bar-semak label{display:block;font-weight:600;font-size:.92rem;margin-bottom:8px;color:#fff}
+.baris-semak{display:flex;gap:8px;flex-wrap:wrap}
+.baris-semak input{flex:1 1 150px;min-width:0;padding:11px 12px;border-radius:9px;border:0;font:inherit;font-size:.92rem}
+.baris-semak .btn{padding:10px 20px}
+.grid-minggu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.kad-minggu{border:1px solid var(--garis);border-top:4px solid var(--emas);border-radius:10px;padding:10px 12px;background:var(--hijau-cair)}
+.kad-minggu small{display:block;color:var(--teks-lembut);font-size:.75rem}
+.kad-minggu b{color:var(--hijau-tua);font-size:1.05rem}
+.pilih-bulan{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--garis);font:inherit;margin-top:6px}
 </style>
 </head>
 <body>
@@ -179,21 +190,13 @@ footer a:hover{color:#fff}
 <header>
   <div class="bekas bar-nav">
     <a href="#laman-utama" class="jenama" aria-label="Portal Surau Al-Insyirah">
-      <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="30" fill="#0b4d36" stroke="#c9a227" stroke-width="3"/>
-        <path d="M18 44V32c0-8 6-12 14-12s14 4 14 12v12z" fill="#fff"/>
-        <path d="M32 12c-1.5 2-2.5 3.5-2.5 5.5a2.5 2.5 0 0 0 5 0C34.5 15.5 33.5 14 32 12z" fill="#c9a227"/>
-        <rect x="29" y="36" width="6" height="8" rx="3" fill="#0b4d36"/>
-        <rect x="12" y="26" width="4" height="18" fill="#c9a227"/>
-        <rect x="48" y="26" width="4" height="18" fill="#c9a227"/>
-      </svg>
+      <img src="logo.png" alt="Logo Surau Al-Insyirah" class="logo-img">
       <div class="nama">Surau Al-Insyirah<small>Bandar Bukit Tinggi 2, Klang</small></div>
     </a>
     <button class="hamburger" id="btnMenu" aria-label="Buka menu" aria-expanded="false">☰</button>
     <nav id="menuUtama" aria-label="Menu utama">
       <ul>
         <li><a href="#laman-utama" class="aktif">Laman Utama</a></li>
-        <li><a href="#modul">Perkhidmatan</a></li>
         <li><a href="#pengumuman">Pengumuman</a></li>
         <li><a href="#komuniti">Jawatankuasa</a></li>
         <li><a href="#proses">Cara Mendaftar</a></li>
@@ -214,8 +217,15 @@ footer a:hover{color:#fff}
         <p class="lead">Platform digital untuk pendaftaran ahli kariah, pengemaskinian maklumat, semakan permohonan dan pengurusan aktiviti surau Bandar Bukit Tinggi 2, Klang.</p>
         <div class="butang-baris">
           <a class="btn btn-emas" href="daftar.html">📝 Daftar Ahli Kariah</a>
-          <a class="btn btn-garis" href="semak.html">🔍 Semak Status Permohonan</a>
-        </div>
+          </div>
+        <form class="bar-semak" id="barSemak" autocomplete="off" aria-label="Semak status permohonan">
+          <label for="hIc">🔍 Semak status permohonan</label>
+          <div class="baris-semak">
+            <input id="hIc" type="text" maxlength="20" placeholder="No. kad pengenalan" required>
+            <input id="hTel" type="tel" maxlength="20" placeholder="No. telefon berdaftar" required>
+            <button class="btn btn-emas" type="submit">Semak</button>
+          </div>
+        </form>
       </div>
 
       <aside class="kad-solat" aria-label="Waktu solat">
@@ -238,15 +248,15 @@ footer a:hover{color:#fff}
   <!-- STATISTIK -->
   <div class="statistik">
     <div class="bekas grid-stat">
-      <div class="kad-stat"><div class="ikon-stat">👥</div><div><b data-sasaran="248">0</b><span>Ahli Kariah Berdaftar (contoh)</span></div></div>
-      <div class="kad-stat"><div class="ikon-stat">🏠</div><div><b data-sasaran="112">0</b><span>Isi Rumah (contoh)</span></div></div>
-      <div class="kad-stat"><div class="ikon-stat">⏳</div><div><b data-sasaran="9">0</b><span>Permohonan Menunggu (contoh)</span></div></div>
-      <div class="kad-stat"><div class="ikon-stat">📅</div><div><b data-sasaran="4">0</b><span>Aktiviti Bulan Ini (contoh)</span></div></div>
+      <div class="kad-stat"><div class="ikon-stat">👥</div><div><b id="stAhli">-</b><span>Ahli Kariah Aktif</span></div></div>
+      <div class="kad-stat"><div class="ikon-stat">🆕</div><div><b id="stBaru">-</b><span>Ahli Baharu Bulan Ini</span></div></div>
+      <div class="kad-stat"><div class="ikon-stat">⏳</div><div><b id="stMenunggu">-</b><span>Permohonan Menunggu</span></div></div>
+      <div class="kad-stat"><div class="ikon-stat">💰</div><div><b id="stKutipan">-</b><span>Kutipan Jumaat Tahun Ini</span></div></div>
     </div>
   </div>
 
   <!-- MODUL -->
-  <section id="modul">
+  <section id="modul" hidden style="display:none">
     <div class="bekas">
       <div class="tajuk-seksyen">
         <span class="label">Perkhidmatan Portal</span>
@@ -294,7 +304,7 @@ footer a:hover{color:#fff}
           </div>
           <div class="item-pengumuman">
             <div class="tarikh-kotak"><b>03</b><span>Jan</span></div>
-            <div><h4>Pendaftaran Ahli Kariah Baharu Dibuka (Contoh)</h4><p>Sediakan salinan MyKad dan bukti alamat sebelum mendaftar.</p></div>
+            <div><h4>Pendaftaran Ahli Kariah Baharu Dibuka (Contoh)</h4><p>Sediakan No. kad pengenalan dan No. telefon sebelum mendaftar.</p></div>
           </div>
         </div>
         <div class="panel">
@@ -315,7 +325,7 @@ footer a:hover{color:#fff}
   <section id="komuniti">
     <div class="bekas">
       <div class="tajuk-seksyen">
-        <span class="label">Pentadbiran Surau</span>
+        <span class="label">Maklumat Surau</span>
         <h2>Jawatankuasa &amp; Kutipan</h2>
         <p>Maklumat dikemas kini oleh AJK surau.</p>
       </div>
@@ -328,7 +338,9 @@ footer a:hover{color:#fff}
           <h3>💰 Kutipan</h3>
           <p class="nota-kecil" id="jumlahJumaat" style="margin:0 0 6px"></p>
           <h4 style="color:var(--hijau-tua);font-size:.95rem">Kutipan Jumaat</h4>
-          <ul class="jadual-aktiviti" id="senaraiJumaat"><li><span>Memuatkan...</span></li></ul>
+          <select class="pilih-bulan" id="pilihBulan" aria-label="Pilih bulan"></select>
+          <p class="nota-kecil" id="jumlahBulan" style="margin:8px 0 0"></p>
+          <div class="grid-minggu" id="senaraiJumaat"><span class="nota-kecil">Memuatkan...</span></div>
           <h4 style="color:var(--hijau-tua);font-size:.95rem;margin-top:14px">Kutipan Hari Raya</h4>
           <ul class="jadual-aktiviti" id="senaraiRaya"><li><span>Memuatkan...</span></li></ul>
         </div>
@@ -345,10 +357,10 @@ footer a:hover{color:#fff}
         <p>Empat langkah ringkas untuk mendaftar sebagai ahli kariah Surau Al-Insyirah.</p>
       </div>
       <div class="langkah">
-        <div><h4>Isi Borang</h4><p>Lengkapkan maklumat peribadi, pasangan dan tanggungan.</p></div>
-        <div><h4>Muat Naik Dokumen</h4><p>Lampirkan MyKad (depan &amp; belakang) dan bukti alamat.</p></div>
-        <div><h4>Semakan AJK</h4><p>AJK menyemak kelayakan dan kesahihan dokumen.</p></div>
-        <div><h4>Pengesahan</h4><p>Semak status permohonan anda melalui portal.</p></div>
+        <div><h4>Isi Borang</h4><p>Lengkapkan maklumat peribadi dan alamat. Tiada dokumen perlu dimuat naik.</p></div>
+        <div><h4>Hantar Permohonan</h4><p>Semak maklumat anda, kemudian hantar borang secara dalam talian.</p></div>
+        <div><h4>Semakan AJK</h4><p>AJK menyemak kelayakan dan kesahihan maklumat.</p></div>
+        <div><h4>Pengesahan</h4><p>Semak status dengan No. kad pengenalan dan No. telefon.</p></div>
       </div>
     </div>
   </section>
@@ -389,8 +401,7 @@ footer a:hover{color:#fff}
       <div>
         <h4>Pautan Pantas</h4>
         <ul>
-          <li><a href="#modul">Perkhidmatan</a></li>
-          <li><a href="#pengumuman">Pengumuman</a></li>
+            <li><a href="#pengumuman">Pengumuman</a></li>
         <li><a href="#komuniti">Jawatankuasa</a></li>
           <li><a href="#proses">Cara Mendaftar</a></li>
           <li><a href="#hubungi">Hubungi</a></li>
@@ -517,9 +528,38 @@ footer a:hover{color:#fff}
     });
     kl.rpc('kutipan_awam').then(function(r){
       var d = r.data || {jumaat:[],hari_raya:[],jumlah_jumaat_tahun:0,tahun:''};
-      isi('senaraiJumaat', (d.jumaat||[]).map(function(x){ return [tm(x.tarikh)+(x.tajuk?' · '+x.tajuk:''), rm(x.jumlah)]; }));
       isi('senaraiRaya', (d.hari_raya||[]).map(function(x){ return [x.tajuk+' ('+tm(x.tarikh)+')', rm(x.jumlah)]; }));
-      if(d.jumaat && d.jumaat.length) document.getElementById('jumlahJumaat').textContent = 'Jumlah kutipan Jumaat '+d.tahun+': '+rm(d.jumlah_jumaat_tahun);
+      var BLN = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+      var kump = {}, kunci = [];
+      (d.jumaat||[]).forEach(function(x){ var k = String(x.tarikh).slice(0,7); if(!kump[k]){ kump[k]=[]; kunci.push(k); } kump[k].push(x); });
+      var pb = document.getElementById('pilihBulan'), kt = document.getElementById('senaraiJumaat');
+      if(!kunci.length){ pb.style.display='none'; kt.textContent=''; var p=document.createElement('span'); p.className='nota-kecil'; p.textContent='Belum dikemas kini.'; kt.appendChild(p); return; }
+      kunci.forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=BLN[+k.slice(5)-1]+' '+k.slice(0,4); pb.appendChild(o); });
+      function lukis(){
+        var k = pb.value, baris = kump[k].slice().sort(function(a,b){ return a.tarikh<b.tarikh?-1:1; }), jum = 0;
+        kt.textContent='';
+        baris.forEach(function(x){
+          jum += +x.jumlah;
+          var c=document.createElement('div'); c.className='kad-minggu';
+          var s1=document.createElement('small'); s1.textContent='Minggu ke-'+Math.ceil(+String(x.tarikh).slice(8)/7)+' · '+tm(x.tarikh);
+          var b1=document.createElement('b'); b1.textContent=rm(x.jumlah);
+          c.appendChild(s1); c.appendChild(b1); kt.appendChild(c);
+        });
+        document.getElementById('jumlahBulan').textContent = 'Jumlah '+pb.options[pb.selectedIndex].textContent+': '+rm(jum);
+      }
+      pb.addEventListener('change', lukis); lukis();
+    });
+    kl.rpc('statistik_awam').then(function(r){
+      var d = r.data; if(r.error || !d) return;
+      document.getElementById('stAhli').textContent = d.ahli_aktif;
+      document.getElementById('stBaru').textContent = d.baru_bulan_ini;
+      document.getElementById('stMenunggu').textContent = d.menunggu;
+      document.getElementById('stKutipan').textContent = rm(d.kutipan_jumaat_tahun);
+    });
+    document.getElementById('barSemak').addEventListener('submit', function(e){
+      e.preventDefault();
+      try{ sessionStorage.setItem('semak_pra', JSON.stringify({ic:document.getElementById('hIc').value, tel:document.getElementById('hTel').value})); }catch(x){}
+      location.href = 'semak.html?auto=1';
     });
   }
 
@@ -544,7 +584,7 @@ footer a:hover{color:#fff}
 
   // Serlah pautan menu aktif
   var pautan = document.querySelectorAll('nav a[href^="#"]:not(.btn-log)');
-  var seksyen = ['laman-utama','modul','pengumuman','komuniti','proses','hubungi'].map(function(id){ return document.getElementById(id); });
+  var seksyen = ['laman-utama','pengumuman','komuniti','proses','hubungi'].map(function(id){ return document.getElementById(id); });
   window.addEventListener('scroll', function(){
     var y = window.scrollY + 120, idx = 0;
     seksyen.forEach(function(s,i){ if(s && s.offsetTop <= y) idx = i; });
