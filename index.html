@@ -200,9 +200,10 @@ footer a:hover{color:#fff}
   nav a{padding:12px}
 }
 @media (max-width:560px){
+  .carta-jk .lajur{width:calc(50% - 7px)}
+  .carta-jk .g-pimpinan .lajur{width:100%}
+  .carta-jk .kotak{padding:10px 8px}
   .grid-minggu{grid-template-columns:1fr 1fr;gap:8px}
-  .carta-jk .kotak{flex-basis:140px;min-width:140px;padding:9px 10px}
-  .carta-jk .lajur{flex-basis:150px}
   .kad-minggu{padding:9px 10px}
   .kad-minggu b{font-size:.98rem}
   .panel{padding:18px 14px}
@@ -220,23 +221,35 @@ footer a:hover{color:#fff}
 .baris-semak input{flex:1 1 150px;min-width:0;padding:11px 12px;border-radius:9px;border:0;font:inherit;font-size:.92rem}
 .baris-semak .btn{padding:10px 20px}
 .panel{min-width:0}
+.carta-jk{display:flex;flex-direction:column;align-items:center;gap:0}
+.carta-jk .seksyen{display:flex;flex-direction:column;align-items:center;width:100%;position:relative;padding-top:30px}
+.carta-jk .seksyen:first-child{padding-top:0}
+.carta-jk .seksyen:not(:first-child)::before{content:"";position:absolute;top:0;left:50%;width:2px;height:30px;margin-left:-1px;background:#b9d7d2}
+.carta-jk .label-sek{padding:6px 18px;border-radius:999px;font-weight:800;font-size:.76rem;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:16px;border:1px solid var(--garis);background:var(--hijau-cair);color:var(--hijau-tua)}
+.carta-jk .g-pegawai .label-sek{background:var(--emas-cair);color:#4d7a12;border-color:#cfe5a8}
+.carta-jk .g-biro .label-sek{background:#e2f3f1;color:var(--hijau);border-color:#b9ddd8}
+.carta-jk .g-ajk .label-sek{background:#f1f6f5;color:#4b6661}
+.carta-jk .baris-k{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:100%;position:relative}
+.carta-jk .baris-k + .baris-k{margin-top:30px}
+.carta-jk .baris-k + .baris-k::before{content:"";position:absolute;top:-30px;left:50%;width:2px;height:30px;margin-left:-1px;background:#b9d7d2}
+.carta-jk .lajur{display:flex;flex-direction:column;gap:10px;width:232px;max-width:100%}
+.carta-jk .g-pimpinan .lajur{width:min(300px,100%)}
+.carta-jk .kotak{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#fff;border:1px solid var(--garis);border-top:4px solid var(--hijau);border-radius:13px;padding:12px 14px;min-height:84px;box-shadow:0 3px 10px rgba(7,59,41,.07)}
+.carta-jk .kotak small{display:block;color:var(--hijau);font-weight:700;font-size:.72rem;letter-spacing:.7px;text-transform:uppercase;line-height:1.25}
+.carta-jk .kotak b{display:block;color:var(--hijau-tua);font-size:.98rem;line-height:1.3;margin-top:4px;overflow-wrap:anywhere}
+.carta-jk .kotak.utama{background:linear-gradient(135deg,var(--hijau-tua),var(--hijau));border-top-color:var(--emas);min-height:96px}
+.carta-jk .kotak.utama small{color:#cdeaa0}.carta-jk .kotak.utama b{color:#fff;font-size:1.12rem}
+.carta-jk .kotak.kedua{border-top-color:var(--emas);background:linear-gradient(180deg,#fff,var(--emas-cair))}
+.carta-jk .kotak.kecil{background:var(--hijau-cair);border-top-width:3px;min-height:72px}
+.carta-jk .g-pegawai .kotak{background:var(--emas-cair);border-top-color:var(--emas);border-color:#d9ebb9}
+.carta-jk .g-pegawai .kotak small{color:#4d7a12}
+.carta-jk .g-biro .kotak{border-top-color:#0a9a8e}
+.carta-jk .g-ajk .kotak{border-top-color:#9cc9c4;min-height:70px}
+.carta-jk .g-ajk .kotak small{color:#5b7a75}
+.carta-jk .kotak.kosong{background:#fafcfb;border-style:dashed;border-top-style:dashed;box-shadow:none}
+.carta-jk .kotak.kosong b{color:#8aa09b;font-weight:600;font-style:italic}
 .susun-komuniti{display:grid;gap:24px}
 .grid-minggu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
-.carta-jk{display:flex;flex-direction:column;align-items:center}
-.carta-jk .tier{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;position:relative;padding-top:22px;width:100%}
-.carta-jk .tier:first-child{padding-top:0}
-.carta-jk .tier:not(:first-child)::before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:2px solid var(--garis)}
-.carta-jk .kotak{background:#fff;border:1px solid var(--garis);border-top:4px solid var(--hijau);border-radius:12px;padding:10px 14px;text-align:center;min-width:170px;max-width:270px;flex:1 1 170px;box-shadow:0 3px 10px rgba(7,59,41,.07)}
-.carta-jk .kotak small{display:block;color:var(--hijau);font-weight:700;font-size:.74rem;letter-spacing:.6px;text-transform:uppercase}
-.carta-jk .kotak b{display:block;color:var(--hijau-tua);font-size:1rem;margin-top:2px}
-.carta-jk .kotak.utama{background:linear-gradient(135deg,var(--hijau-tua),var(--hijau));border-top-color:var(--emas)}
-.carta-jk .kotak.utama small{color:#cdeaa0}.carta-jk .kotak.utama b{color:#fff;font-size:1.1rem}
-.carta-jk .kotak.kedua{border-top-color:var(--emas)}
-.carta-jk .tier{align-items:stretch}
-.carta-jk .kotak{display:flex;flex-direction:column;justify-content:center;min-height:78px}
-.carta-jk .lajur{display:flex;flex-direction:column;gap:10px;align-items:stretch;flex:1 1 200px;max-width:270px}
-.carta-jk .lajur .kotak{width:100%;max-width:none;flex:1 1 auto;min-width:0}
-.carta-jk .lajur .kotak.kecil{background:var(--hijau-cair);border-top-width:3px}
 .penceramah{font-weight:800;font-size:1.12rem;color:var(--hijau);margin:2px 0}
 .kad-minggu{border:1px solid var(--garis);border-top:4px solid var(--emas);border-radius:10px;padding:10px 12px;background:var(--hijau-cair)}
 .kad-minggu small{display:block;color:var(--teks-lembut);font-size:.75rem}
@@ -585,33 +598,57 @@ footer a:hover{color:#fff}
       });
       nota.textContent = 'Zon '+d.zon+' (JAKIM). Rujuk e-solat.gov.my untuk waktu rasmi.';
     }).catch(function(){ document.getElementById('notaSolat').textContent='Waktu solat tidak dapat dimuatkan.'; });
+  function kumpulCarta(a){
+    var pg=[], tb=[], su=[], be=[], pegawai={}, pegOrd=[], biro={}, biroOrd=[], ajk=[];
+    function dasar(j){ return j.replace(/\s+(ii|iii|iv|v|[2-9])$/i,'').trim().toLowerCase(); }
+    function tambah(o, ord, k, x){ if(!o[k]){ o[k]=[]; ord.push(k); } o[k].push(x); }
+    a.forEach(function(x){
+      var j = String(x.jawatan||'').toLowerCase(), pen = /penolong/.test(j);
+      if(/timbalan|naib/.test(j)) tb.push(x);
+      else if(/pengerusi/.test(j)) pg.push(x);
+      else if(/setiausaha/.test(j)) su.push({x:x,pen:pen});
+      else if(/bendahari/.test(j)) be.push({x:x,pen:pen});
+      else if(/^(imam|bilal|siak)/.test(j)) tambah(pegawai, pegOrd, dasar(j), x);
+      else if(/^ajk(\s|$)/.test(j)) ajk.push(x);
+      else tambah(biro, biroOrd, dasar(j), x);
+    });
+    function it(x, kls){ return {x:x, kls: kls + (/belum ada/i.test(x.nama) ? ' kosong' : '')}; }
+    var G = [];
+    var bp = [];
+    if(pg.length) bp.push(pg.map(function(x){ return [it(x,'utama')]; }));
+    if(tb.length) bp.push(tb.map(function(x){ return [it(x,'kedua')]; }));
+    if(bp.length) G.push({gaya:'pimpinan', label:'', baris:bp});
+    var ac = [su,be].filter(function(l){ return l.length; }).map(function(l){
+      return l.filter(function(o){ return !o.pen; }).map(function(o){ return it(o.x,''); }).concat(l.filter(function(o){ return o.pen; }).map(function(o){ return it(o.x,'kecil'); }));
+    });
+    if(ac.length) G.push({gaya:'admin', label:'Setiausaha & Bendahari', baris:[ac]});
+    if(pegOrd.length) G.push({gaya:'pegawai', label:'Pegawai Surau', baris:[pegOrd.map(function(k){ return pegawai[k].map(function(x){ return it(x,''); }); })]});
+    if(biroOrd.length) G.push({gaya:'biro', label:'Biro & Wakil', baris:[biroOrd.map(function(k){ return biro[k].map(function(x){ return it(x,''); }); })]});
+    if(ajk.length) G.push({gaya:'ajk', label:'Ahli Jawatankuasa', baris:[ajk.map(function(x){ return [it(x,'')]; })]});
+    return G;
+  }
     function lukisCarta(a){
       var b = document.getElementById('cartaJk'); b.textContent='';
       if(!a.length){ var p=document.createElement('p'); p.className='nota-kecil'; p.style.textAlign='center'; p.textContent='Belum dikemas kini.'; b.appendChild(p); return; }
-      var T = {pengerusi:[], timbalan:[], setiausaha:[], bendahari:[], imam:[], lain:[]}, K = {setiausaha:[], bendahari:[]};
-      a.forEach(function(x){
-        var j = x.jawatan.toLowerCase(), pen = /penolong/.test(j);
-        if(/timbalan|naib/.test(j)) T.timbalan.push(x);
-        else if(/pengerusi/.test(j)) T.pengerusi.push(x);
-        else if(/setiausaha/.test(j)) (pen?K.setiausaha:T.setiausaha).push(x);
-        else if(/bendahari/.test(j)) (pen?K.bendahari:T.bendahari).push(x);
-        else if(/^(imam|bilal|siak)/.test(j)) T.imam.push(x);
-        else T.lain.push(x);
-      });
-      function kotak(x, kelas){ var d=document.createElement('div'); d.className='kotak '+(kelas||''); var s=document.createElement('small'); s.textContent=x.jawatan; var n=document.createElement('b'); n.textContent=x.nama; d.appendChild(s); d.appendChild(n); return d; }
-      function baris(items, kelas){ if(!items.length) return; var t=document.createElement('div'); t.className='tier'; items.forEach(function(x){ t.appendChild(kotak(x,kelas)); }); b.appendChild(t); }
-      baris(T.pengerusi,'utama'); baris(T.timbalan,'kedua');
-      if(T.setiausaha.length || T.bendahari.length || K.setiausaha.length || K.bendahari.length){
-        var t=document.createElement('div'); t.className='tier';
-        [[T.setiausaha,K.setiausaha],[T.bendahari,K.bendahari]].forEach(function(g){
-          if(!g[0].length && !g[1].length) return;
-          var l=document.createElement('div'); l.className='lajur';
-          g[0].forEach(function(x){ l.appendChild(kotak(x)); }); g[1].forEach(function(x){ l.appendChild(kotak(x,'kecil')); });
-          t.appendChild(l);
+      kumpulCarta(a).forEach(function(g){
+        var s = document.createElement('div'); s.className = 'seksyen g-'+g.gaya;
+        if(g.label){ var l = document.createElement('div'); l.className='label-sek'; l.textContent = g.label; s.appendChild(l); }
+        g.baris.forEach(function(br){
+          var r = document.createElement('div'); r.className = 'baris-k';
+          br.forEach(function(col){
+            var c = document.createElement('div'); c.className = 'lajur';
+            col.forEach(function(o){
+              var k = document.createElement('div'); k.className = 'kotak '+o.kls;
+              var t = document.createElement('small'); t.textContent = o.x.jawatan;
+              var n = document.createElement('b'); n.textContent = o.x.nama;
+              k.appendChild(t); k.appendChild(n); c.appendChild(k);
+            });
+            r.appendChild(c);
+          });
+          s.appendChild(r);
         });
-        b.appendChild(t);
-      }
-      baris(T.imam); baris(T.lain);
+        b.appendChild(s);
+      });
     }
     kl.rpc('jawatankuasa_awam').then(function(r){
       var a = r.data || [];
