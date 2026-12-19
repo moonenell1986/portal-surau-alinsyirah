@@ -59,6 +59,7 @@ input:focus{outline:2px solid var(--emas);border-color:var(--emas)}
           <div class="penuh"><label for="aNama">Nama</label><input id="aNama" maxlength="100"></div>
           <div><label for="aTel">No. telefon</label><input id="aTel" type="tel" maxlength="20" inputmode="tel" placeholder="0123456789"></div>
           <div><label for="aEmelSemasa">E-mel log masuk</label><input id="aEmelSemasa" readonly></div>
+          <div><label for="aIdp">ID pengguna (boleh juga untuk log masuk)</label><input id="aIdp" readonly placeholder="Belum ditetapkan. Minta Super Admin."></div>
         </div>
         <button class="btn" type="submit" id="btnProfil">Simpan profil</button>
       </form>
@@ -114,11 +115,11 @@ input:focus{outline:2px solid var(--emas);border-color:var(--emas)}
     var s = (await klien.auth.getSession()).data.session;
     if(!s){ paparan('pLog'); return; }
     sesi = s; $('btnKeluar').classList.remove('sembunyi');
-    var pf = await klien.from('profiles').select('nama_paparan,no_telefon,peranan').eq('id', s.user.id).maybeSingle();
+    var pf = await klien.from('profiles').select('nama_paparan,no_telefon,peranan,id_pengguna').eq('id', s.user.id).maybeSingle();
     if(!pf.data || (pf.data.peranan!=='ajk' && pf.data.peranan!=='super_admin')){ paparan('pTolak'); return; }
     $('peranan').textContent = pf.data.peranan==='super_admin' ? 'Super Admin' : 'AJK';
     $('aNama').value = pf.data.nama_paparan || ''; $('aTel').value = pf.data.no_telefon || '';
-    $('aEmelSemasa').value = s.user.email || '';
+    $('aEmelSemasa').value = s.user.email || ''; $('aIdp').value = pf.data.id_pengguna || '';
     wajib = !!(s.user.user_metadata && s.user.user_metadata.wajib_tukar);
     $('wajib').classList.toggle('sembunyi', !wajib);
     paparan('pApp');
