@@ -44,6 +44,12 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
 .lencana{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.72rem;font-weight:700;background:var(--emas-cair);color:#4d6b14}
 .jumlah{font-weight:700;color:var(--hijau)}
 .btn-link{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font-weight:700;text-decoration:none}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat div{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.25rem;color:var(--hijau)}.stat span{font-size:.78rem;color:var(--lembut)}
+.stat small{display:block;font-size:.74rem;margin-top:2px}.naik{color:#00695f}.turun{color:var(--merah)}
+svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;fill:#5a6b63}
+@media (max-width:700px){.stat{grid-template-columns:1fr 1fr}}
 .sembunyi{display:none}
 </style>
 </head>
@@ -122,6 +128,24 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
 
     <!-- KUTIPAN -->
     <section id="t-kutipan" class="sembunyi">
+      <div class="tab" id="kSub">
+        <button type="button" data-s="dash" class="aktif">📊 Dashboard</button>
+        <button type="button" data-s="rekod">📝 Rekod kutipan</button>
+      </div>
+      <div id="kDash">
+        <div class="baris" style="margin-bottom:12px"><div><label for="dTahun">Tahun</label><select id="dTahun"></select></div></div>
+        <div class="stat">
+          <div><b id="sJumaat">-</b><span>Jumlah kutipan Jumaat</span><small id="sJumaatBil"></small></div>
+          <div><b id="sPurata">-</b><span>Purata sehari Jumaat</span><small id="sTinggi"></small></div>
+          <div><b id="sBulan">-</b><span id="sBulanTajuk">Bulan ini</span><small id="sBanding"></small></div>
+          <div><b id="sRaya">-</b><span>Jumlah Hari Raya</span><small id="sRayaBil"></small></div>
+        </div>
+        <div class="kad"><h2>Kutipan Jumaat mengikut bulan</h2><div id="cBulan"></div></div>
+        <div class="kad"><h2>Kutipan Jumaat mingguan (12 Jumaat terkini)</h2><div id="cMinggu"></div></div>
+        <div class="kad"><h2>Kutipan Hari Raya mengikut tahun</h2><div id="cRaya"></div><div id="senaraiRaya" style="margin-top:10px"></div></div>
+        <p class="lembut">Termasuk semua rekod, juga yang tidak dipaparkan di laman utama.</p>
+      </div>
+      <div id="kRekod" class="sembunyi">
       <div class="kad">
         <h2 id="kTajuk">Tambah kutipan</h2>
         <form id="fK" autocomplete="off">
@@ -142,6 +166,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
         <div class="baris"><div><label for="kTapis">Papar</label><select id="kTapis"><option value="semua">Semua</option><option value="jumaat">Kutipan Jumaat</option><option value="hari_raya">Kutipan Hari Raya</option></select></div></div>
         <p class="lembut" id="kJumlahTahun" style="margin-top:8px"></p>
         <div id="senaraiK"><p class="lembut">Memuatkan...</p></div>
+      </div>
       </div>
     </section>
 
@@ -423,9 +448,9 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     });
   }
   async function muatK(){
-    var r = await klien.from('kutipan').select('*').order('tarikh',{ascending:false}).limit(500);
+    var r = await klien.from('kutipan').select('*').order('tarikh',{ascending:false}).limit(5000);
     if(r.error){ $('senaraiK').textContent='Gagal membaca.'+butiran(r.error); return; }
-    kData = r.data||[]; paparK();
+    kData = r.data||[]; paparK(); isiTahun(); lukisDash();
   }
   $('kTapis').addEventListener('change', paparK);
   $('btnKBatal').addEventListener('click', resetK);
@@ -482,6 +507,69 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     mesej('ok', pEdit?'Dikemas kini.':'Ditambah.'); resetP(); muatP();
   });
 
+  // ---- Dashboard kutipan ----
+  var BLN_D = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+  var NS_D = 'http://www.w3.org/2000/svg';
+  function rmk(n){ return n>=1000 ? (n/1000).toFixed(n>=10000?0:1)+'k' : String(Math.round(n)); }
+  function sv(tag, a, txt){ var e=document.createElementNS(NS_D,tag); for(var q in a) e.setAttribute(q,a[q]); if(txt!=null) e.textContent=txt; return e; }
+  function carta(bekas, label, nilai, warna){
+    bekas.textContent='';
+    if(!nilai.length || !nilai.some(function(v){return v>0;})){ bekas.appendChild(el('p','lembut','Tiada data.')); return; }
+    var W=640,H=240,kiri=10,bawah=34,atas=22, n=nilai.length, maks=Math.max.apply(null,nilai), lebar=(W-kiri*2)/n, bw=Math.min(40,lebar*0.62);
+    var g0=sv('svg',{viewBox:'0 0 '+W+' '+H,'class':'carta',role:'img'});
+    g0.appendChild(sv('line',{x1:kiri,x2:W-kiri,y1:H-bawah,y2:H-bawah,stroke:'#d5e8e5'}));
+    nilai.forEach(function(v,i){
+      var h = maks ? (v/maks)*(H-bawah-atas) : 0, x = kiri+i*lebar+(lebar-bw)/2, y = H-bawah-h, g = sv('g',{});
+      g.appendChild(sv('title',{},label[i]+': '+rm(v)));
+      g.appendChild(sv('rect',{x:x,y:y,width:bw,height:Math.max(h,v>0?2:0),rx:4,fill:warna}));
+      if(v>0) g.appendChild(sv('text',{x:x+bw/2,y:y-5,'text-anchor':'middle','font-size':11},rmk(v)));
+      g.appendChild(sv('text',{x:x+bw/2,y:H-bawah+16,'text-anchor':'middle','font-size':11},label[i]));
+      g0.appendChild(g);
+    });
+    bekas.appendChild(g0);
+  }
+  function jumD(arr){ return arr.reduce(function(a,x){ return a+ +x.jumlah; },0); }
+  function isiTahun(){
+    var ths = {}; kData.forEach(function(x){ ths[String(x.tarikh).slice(0,4)] = 1; });
+    var sk = new Date().getFullYear(); ths[sk]=1; var pilih = $('dTahun').value || String(sk);
+    $('dTahun').textContent='';
+    Object.keys(ths).sort().reverse().forEach(function(y){ var o=el('option',null,y); o.value=y; $('dTahun').appendChild(o); });
+    $('dTahun').value = ths[pilih] ? pilih : String(sk);
+  }
+  function lukisDash(){
+    var th = +$('dTahun').value;
+    var j = kData.filter(function(x){ return x.jenis==='jumaat' && +String(x.tarikh).slice(0,4)===th; });
+    var h = kData.filter(function(x){ return x.jenis==='hari_raya' && +String(x.tarikh).slice(0,4)===th; });
+    var tj = jumD(j);
+    $('sJumaat').textContent = rm(tj); $('sJumaatBil').textContent = j.length+' Jumaat direkod';
+    $('sPurata').textContent = j.length ? rm(tj/j.length) : '-';
+    var top = j.slice().sort(function(a,b){ return b.jumlah-a.jumlah; })[0];
+    $('sTinggi').textContent = top ? 'Tertinggi '+rm(top.jumlah) : '';
+    var now = new Date(), bi = (th===now.getFullYear()) ? now.getMonth() : 11;
+    var bln = [0,0,0,0,0,0,0,0,0,0,0,0]; j.forEach(function(x){ bln[+String(x.tarikh).slice(5,7)-1] += +x.jumlah; });
+    $('sBulanTajuk').textContent = 'Jumaat '+BLN_D[bi]+' '+th; $('sBulan').textContent = rm(bln[bi]);
+    var sb = $('sBanding'); sb.className=''; sb.textContent='';
+    if(bi>0 && bln[bi-1]>0){ var p=(bln[bi]-bln[bi-1])/bln[bi-1]*100; sb.textContent=(p>=0?'▲ ':'▼ ')+Math.abs(p).toFixed(0)+'% berbanding '+BLN_D[bi-1]; sb.className=p>=0?'naik':'turun'; }
+    $('sRaya').textContent = rm(jumD(h)); $('sRayaBil').textContent = h.length+' rekod';
+    carta($('cBulan'), BLN_D, bln, '#00857b');
+    var mg = kData.filter(function(x){ return x.jenis==='jumaat'; }).sort(function(a,b){ return a.tarikh<b.tarikh?-1:1; }).slice(-12);
+    carta($('cMinggu'), mg.map(function(x){ return String(x.tarikh).slice(8)+'/'+String(x.tarikh).slice(5,7); }), mg.map(function(x){ return +x.jumlah; }), '#8dc63f');
+    var ty = {}; kData.filter(function(x){return x.jenis==='hari_raya';}).forEach(function(x){ var y=String(x.tarikh).slice(0,4); ty[y]=(ty[y]||0)+ +x.jumlah; });
+    var ky = Object.keys(ty).sort();
+    carta($('cRaya'), ky, ky.map(function(y){return ty[y];}), '#06504b');
+    var sr = $('senaraiRaya'); sr.textContent='';
+    h.sort(function(a,b){ return a.tarikh<b.tarikh?1:-1; }).forEach(function(x){
+      var d=el('div','item'); var l=document.createElement('div'); l.appendChild(el('b',null,x.tajuk)); l.appendChild(el('small',null,tarMY(x.tarikh)));
+      d.appendChild(l); d.appendChild(el('span','jumlah',rm(x.jumlah))); sr.appendChild(d);
+    });
+  }
+  $('dTahun').addEventListener('change', lukisDash);
+  function subKutipan(s){
+    $('kDash').classList.toggle('sembunyi', s!=='dash'); $('kRekod').classList.toggle('sembunyi', s!=='rekod');
+    document.querySelectorAll('#kSub button').forEach(function(b){ b.classList.toggle('aktif', b.getAttribute('data-s')===s); });
+  }
+  document.querySelectorAll('#kSub button').forEach(function(b){ b.addEventListener('click', function(){ subKutipan(b.getAttribute('data-s')); }); });
+
   // ---- Mula ----
   async function muat(){
     var s = (await klien.auth.getSession()).data.session;
@@ -490,14 +578,24 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     var per = pf.data ? pf.data.peranan : 'pengguna';
     if(per!=='ajk' && per!=='super_admin'){ paparan('pTolak'); return; }
     $('hPengguna').textContent = (per==='super_admin'?'Super Admin':'AJK')+' · '+(s.user.email||'');
-    paparan('pApp');
-    var h = (location.hash||'').slice(1); if(['solat','jawatankuasa','kutipan','pengumuman'].indexOf(h)>=0) tab(h);
+    var kbr = await klien.rpc('kebenaran_saya'), KB = kbr.data || {};
+    var PETA = {solat:'solat', jawatankuasa:'jawatankuasa', kutipan:'kutipan', pengumuman:'pengumuman'};
+    var bolehDash = KB.dashboard_kutipan === true, bolehUrus = KB.kutipan !== false;
+    var bolehTab = Object.keys(PETA).filter(function(t){ return t==='kutipan' ? (bolehUrus || bolehDash) : KB[PETA[t]] !== false; });
+    if(!bolehDash) document.querySelector('#kSub [data-s=dash]').classList.add('sembunyi');
+    if(!bolehUrus) document.querySelector('#kSub [data-s=rekod]').classList.add('sembunyi');
+    subKutipan(bolehDash ? 'dash' : 'rekod');
+    if(!bolehDash && !bolehUrus) document.getElementById('kSub').classList.add('sembunyi');
+    document.querySelectorAll('#tab button').forEach(function(b){ if(bolehTab.indexOf(b.getAttribute('data-t'))<0) b.classList.add('sembunyi'); });
+    if(!bolehTab.length){ paparan('pTolak'); return; }
+    paparan('pApp'); tab(bolehTab[0]);
+    var h = (location.hash||'').slice(1); if(bolehTab.indexOf(h)<0) h=''; if(h) tab(h);
     var z = await klien.from('tetapan_surau').select('nilai').eq('kunci','zon_solat').maybeSingle();
     var zon = (z.data && z.data.nilai) || 'SGR03';
     sel.value = zon; if(sel.value!==zon) sel.value='SGR03';
     $('zonSemasa').textContent = 'Zon paparan semasa: '+sel.value;
     $('bulan').value = bulanSemasa();
-    await muatDB(); await muatJ(); await muatK(); await muatP();
+    if(bolehTab.indexOf('solat')>=0) await muatDB(); if(bolehTab.indexOf('jawatankuasa')>=0) await muatJ(); if(bolehTab.indexOf('kutipan')>=0) await muatK(); if(bolehTab.indexOf('pengumuman')>=0) await muatP();
   }
   muat();
 })();

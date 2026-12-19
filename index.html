@@ -182,9 +182,9 @@ footer a:hover{color:#fff}
 .kad-minggu small{display:block;color:var(--teks-lembut);font-size:.75rem}
 .kad-minggu b{color:var(--hijau-tua);font-size:1.05rem}
 .pilih-bulan{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--garis);font:inherit;margin-top:6px}
-.infaq-kad{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;border-top:5px solid var(--emas)}
-.infaq-qr{width:220px;height:220px;border:1px solid var(--garis);border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden}
-.infaq-qr img{width:100%;height:100%;object-fit:contain}
+.infaq-kad{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;border-top:5px solid var(--emas)}
+.infaq-qr{border:1px solid var(--garis);border-radius:14px;background:#fff;display:inline-block;overflow:hidden;line-height:0;padding:8px}
+.infaq-qr img{display:block;width:auto;height:auto;max-width:240px;max-height:240px}
 .infaq-kosong{font-size:4rem}
 .infaq-akaun{margin-top:10px;background:var(--hijau-cair);border-radius:10px;padding:10px 14px;display:none}
 .infaq-akaun b{display:block;font-size:1.25rem;color:var(--hijau-tua);word-break:break-all}
@@ -533,21 +533,26 @@ footer a:hover{color:#fff}
       var d = r.data || {jumaat:[],hari_raya:[],jumlah_jumaat_tahun:0,tahun:''};
       isi('senaraiRaya', (d.hari_raya||[]).map(function(x){ return [x.tajuk+' ('+tm(x.tarikh)+')', rm(x.jumlah)]; }));
       var BLN = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
-      var kump = {}, kunci = [];
-      (d.jumaat||[]).forEach(function(x){ var k = String(x.tarikh).slice(0,7); if(!kump[k]){ kump[k]=[]; kunci.push(k); } kump[k].push(x); });
-      var pb = document.getElementById('pilihBulan'), kt = document.getElementById('senaraiJumaat');
-      if(!kunci.length){ pb.style.display='none'; kt.textContent=''; var p=document.createElement('span'); p.className='nota-kecil'; p.textContent='Belum dikemas kini.'; kt.appendChild(p); return; }
-      kunci.forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=BLN[+k.slice(5)-1]+' '+k.slice(0,4); pb.appendChild(o); });
+      var peta = {}, bulanAda = {};
+      (d.jumaat||[]).forEach(function(x){ peta[x.tarikh] = (peta[x.tarikh]||0) + +x.jumlah; bulanAda[String(x.tarikh).slice(0,7)] = 1; });
+      var kt = document.getElementById('senaraiJumaat'), pb = document.getElementById('pilihBulan');
+      var kini = new Date(), kiniK = kini.getFullYear()+'-'+('0'+(kini.getMonth()+1)).slice(-2);
+      bulanAda[kiniK] = 1;
+      Object.keys(bulanAda).sort().reverse().forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=BLN[+k.slice(5)-1]+' '+k.slice(0,4); pb.appendChild(o); });
+      pb.value = kiniK;
       function lukis(){
-        var k = pb.value, baris = kump[k].slice().sort(function(a,b){ return a.tarikh<b.tarikh?-1:1; }), jum = 0;
+        var k = pb.value, th = +k.slice(0,4), bl = +k.slice(5)-1, hari = new Date(th, bl+1, 0).getDate(), n = 0, jum = 0, dipakai = {};
         kt.textContent='';
-        baris.forEach(function(x){
-          jum += +x.jumlah;
+        for(var h=1; h<=hari; h++){
+          if(new Date(th, bl, h).getDay() !== 5) continue;
+          n++; var tar = k+'-'+('0'+h).slice(-2), nilai = peta[tar] || 0; dipakai[tar]=1; jum += nilai;
           var c=document.createElement('div'); c.className='kad-minggu';
-          var s1=document.createElement('small'); s1.textContent='Minggu ke-'+Math.ceil(+String(x.tarikh).slice(8)/7)+' · '+tm(x.tarikh);
-          var b1=document.createElement('b'); b1.textContent=rm(x.jumlah);
+          var s1=document.createElement('small'); s1.textContent='Minggu '+n+' · '+tm(tar);
+          var b1=document.createElement('b'); b1.textContent=rm(nilai);
           c.appendChild(s1); c.appendChild(b1); kt.appendChild(c);
-        });
+        }
+        var lain = 0; Object.keys(peta).forEach(function(t){ if(t.slice(0,7)===k && !dipakai[t]) lain += peta[t]; });
+        if(lain > 0){ jum += lain; var c2=document.createElement('div'); c2.className='kad-minggu'; var s2=document.createElement('small'); s2.textContent='Tarikh lain'; var b2=document.createElement('b'); b2.textContent=rm(lain); c2.appendChild(s2); c2.appendChild(b2); kt.appendChild(c2); }
         document.getElementById('jumlahBulan').textContent = 'Jumlah '+pb.options[pb.selectedIndex].textContent+': '+rm(jum);
       }
       pb.addEventListener('change', lukis); lukis();

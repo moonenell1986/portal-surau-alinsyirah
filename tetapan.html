@@ -78,6 +78,25 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     </div>
 
     <div class="kad">
+      <h2>Kebenaran AJK</h2>
+      <p class="lembut">Tandakan apa yang AJK boleh buat. Perubahan berkuat kuasa serta-merta dan dikuatkuasakan di pangkalan data. Super Admin sentiasa mempunyai semua kebenaran.</p>
+      <div id="senaraiKebenaran"><p class="lembut">Memuatkan...</p></div>
+    </div>
+
+    <div class="kad">
+      <h2>Maklumat hubungan surau</h2>
+      <p class="lembut">Dipaparkan di bahagian Hubungi pada laman utama.</p>
+      <form id="fHubungi" autocomplete="off">
+        <div class="baris">
+          <div><label for="hTel">No. telefon</label><input id="hTel" maxlength="40" inputmode="tel"></div>
+          <div><label for="hEmel">E-mel</label><input id="hEmel" type="email" maxlength="120"></div>
+          <div><label for="hWaktu">Waktu pejabat AJK</label><input id="hWaktu" maxlength="150" placeholder="Contoh: Selepas solat Maghrib, Isnin hingga Khamis"></div>
+        </div>
+        <button class="btn utama" type="submit" id="btnHubungi">Simpan maklumat hubungan</button>
+      </form>
+    </div>
+
+    <div class="kad">
       <h2>Infaq: akaun dan QR surau</h2>
       <p class="lembut">Dipaparkan kepada orang awam di halaman Infaq. Semak dengan teliti kerana ini akaun penerimaan wang.</p>
       <form id="fInfaq" autocomplete="off">
@@ -150,11 +169,14 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     var h = $('hasilCari'); h.textContent='';
     if(q.length < 3) return;
     tmr = setTimeout(async function(){
-      var r = await klien.from('ahli_kariah').select('id,nama_penuh,no_ahli,emel').eq('status_keahlian','aktif').ilike('nama_penuh','%'+q.replace(/[%_,()]/g,' ')+'%').order('nama_penuh').limit(15);
+      var r = await klien.from('ahli_kariah').select('id,nama_penuh,no_ahli').eq('status_keahlian','aktif').ilike('nama_penuh','%'+q.replace(/[%_,()]/g,' ')+'%').order('nama_penuh').limit(15);
       h.textContent='';
       if(r.error){ h.appendChild(el('p','lembut','Gagal mencari.'+butiran(r.error))); return; }
       if(!r.data.length){ h.appendChild(el('p','lembut','Tiada ahli aktif dijumpai.')); return; }
+      var bt = await klien.rpc('ahli_butiran',{p_ids:r.data.map(function(x){return x.id;})}), pet = {};
+      (bt.data||[]).forEach(function(b){ pet[b.id]=b.emel; });
       r.data.forEach(function(x){
+        x.emel = pet[x.id] || null;
         var d = el('div','item'), k = document.createElement('div');
         k.appendChild(el('b',null,x.nama_penuh)); k.appendChild(el('small',null,[x.no_ahli, x.emel||'TIADA E-MEL'].filter(Boolean).join(' · '))); d.appendChild(k);
         var ak = el('div','aks'), b = el('button',null,'Lantik AJK'); b.type='button'; if(!x.emel) b.disabled = true;
@@ -190,6 +212,17 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
         var maks = 700, sk = Math.min(1, maks/Math.max(im.width, im.height));
         var c = document.createElement('canvas'); c.width = Math.round(im.width*sk); c.height = Math.round(im.height*sk);
         var g = c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+        // Potong ruang putih di sekeliling supaya QR muat tepat pada paparan
+        try{
+          var px = g.getImageData(0,0,c.width,c.height).data, x0=c.width, y0=c.height, x1=-1, y1=-1;
+          for(var yy=0; yy<c.height; yy++){ for(var xx=0; xx<c.width; xx++){ var o=(yy*c.width+xx)*4; if(px[o]<235 || px[o+1]<235 || px[o+2]<235){ if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(yy<y0)y0=yy; if(yy>y1)y1=yy; } } }
+          if(x1>x0 && y1>y0){
+            var pad = Math.round(Math.max(x1-x0, y1-y0)*0.04);
+            x0=Math.max(0,x0-pad); y0=Math.max(0,y0-pad); x1=Math.min(c.width-1,x1+pad); y1=Math.min(c.height-1,y1+pad);
+            var w2=x1-x0+1, h2=y1-y0+1, c2=document.createElement('canvas'); c2.width=w2; c2.height=h2;
+            var g2=c2.getContext('2d'); g2.fillStyle='#fff'; g2.fillRect(0,0,w2,h2); g2.drawImage(c,x0,y0,w2,h2,0,0,w2,h2); c=c2;
+          }
+        }catch(e){}
         var d = c.toDataURL('image/png');
         if(d.length > 380000) d = c.toDataURL('image/jpeg', 0.9);
         if(d.length > 380000){ mesej('ralat','Gambar terlalu besar. Cuba gambar QR yang lebih ringkas.'); return; }
@@ -224,6 +257,44 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     mesej('ok','Tetapan infaq disimpan. Semak halaman Infaq.'); muatInfaq();
   });
 
+  // ---- Kebenaran AJK ----
+  async function muatKebenaran(){
+    var r = await klien.from('kebenaran_ajk').select('kunci,tajuk,dibenarkan').order('tajuk'), b = $('senaraiKebenaran'); b.textContent='';
+    if(r.error){ b.appendChild(el('p','lembut','Gagal membaca.'+butiran(r.error))); return; }
+    var susun = ['semak_permohonan','urus_rekod','lihat_butiran','mesyuarat','solat','jawatankuasa','kutipan','dashboard_kutipan','pengumuman'];
+    r.data.sort(function(a,c){ return susun.indexOf(a.kunci)-susun.indexOf(c.kunci); }).forEach(function(x){
+      var d = el('label','item'); d.style.cursor='pointer'; d.style.margin='8px 0 0'; d.style.fontWeight='400'; d.style.color='inherit';
+      var k = document.createElement('div'); k.appendChild(el('b',null,x.tajuk));
+      if(x.kunci==='lihat_butiran') k.appendChild(el('small',null,'Disyorkan tidak ditandakan: maklumat peribadi ahli hanya untuk Super Admin.'));
+      var c = document.createElement('input'); c.type='checkbox'; c.checked = x.dibenarkan; c.style.width='22px'; c.style.height='22px';
+      c.addEventListener('change', async function(){
+        c.disabled = true;
+        var r2 = await klien.from('kebenaran_ajk').update({dibenarkan:c.checked}).eq('kunci',x.kunci).select('kunci');
+        c.disabled = false;
+        if(r2.error || !r2.data || !r2.data.length){ c.checked = !c.checked; mesej('ralat','Gagal menyimpan kebenaran.'+butiran(r2.error)); return; }
+        mesej('ok','Kebenaran dikemas kini: '+x.tajuk+' ('+(c.checked?'dibenarkan':'tidak dibenarkan')+').');
+      });
+      d.appendChild(k); d.appendChild(c); b.appendChild(d);
+    });
+  }
+
+  // ---- Maklumat hubungan ----
+  var HK = {hTel:'hubungi_telefon', hEmel:'hubungi_emel', hWaktu:'hubungi_waktu'};
+  async function muatHubungi(){
+    var r = await klien.from('tetapan_surau').select('kunci,nilai').like('kunci','hubungi_%');
+    var m = {}; (r.data||[]).forEach(function(x){ m[x.kunci]=x.nilai; });
+    Object.keys(HK).forEach(function(i){ $(i).value = m[HK[i]]||''; });
+  }
+  $('fHubungi').addEventListener('submit', async function(e){
+    e.preventDefault(); $('btnHubungi').disabled = true;
+    for(var i in HK){
+      var v = $(i).value.trim();
+      var r = v ? await klien.from('tetapan_surau').upsert({kunci:HK[i], nilai:v},{onConflict:'kunci'}) : await klien.from('tetapan_surau').delete().eq('kunci',HK[i]);
+      if(r.error){ $('btnHubungi').disabled=false; mesej('ralat','Gagal menyimpan.'+butiran(r.error)); return; }
+    }
+    $('btnHubungi').disabled = false; mesej('ok','Maklumat hubungan disimpan.');
+  });
+
   async function muat(){
     var s = (await klien.auth.getSession()).data.session;
     if(!s){ paparan('pLog'); return; }
@@ -232,7 +303,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     if(!pf.data || pf.data.peranan!=='super_admin'){ paparan('pTolak'); return; }
     $('hPengguna').textContent = 'Super Admin · '+(s.user.email||'');
     paparan('pApp');
-    await muatAjk(); await muatInfaq();
+    await muatAjk(); await muatKebenaran(); await muatHubungi(); await muatInfaq();
   }
   muat();
 })();
