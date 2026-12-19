@@ -15,6 +15,10 @@ header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas
 .bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
 .bar a,.bar button{color:#dcebe3;font:inherit;font-size:.88rem;text-decoration:none;background:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px;cursor:pointer}
 main{max-width:1000px;margin:0 auto;padding:22px 16px 56px}
+.menu-tetapan{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:0 0 12px;background:var(--latar,#f4f9f8);-webkit-overflow-scrolling:touch}
+.menu-tetapan a{flex:none;white-space:nowrap;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--garis);color:var(--hijau-tua);font-weight:700;font-size:.88rem;text-decoration:none;box-shadow:0 2px 6px rgba(7,59,41,.06)}
+.menu-tetapan a:hover,.menu-tetapan a.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.kad[id^="s-"]{scroll-margin-top:70px}
 .kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:20px 18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
 h1{font-size:1.25rem;color:var(--hijau)}h2{font-size:1.05rem;color:var(--hijau-tua);margin-bottom:6px}
 .lembut{color:var(--lembut);font-size:.88rem}
@@ -61,29 +65,32 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
   <div id="pTolak" class="kad sembunyi"><h1>Akses dihadkan</h1><p class="lembut">Tetapan ini untuk Super Admin sahaja kerana melibatkan akaun AJK dan akaun bank surau.</p><a class="btn-link" href="panel.html">Ke panel</a></div>
 
   <div id="pApp" class="sembunyi">
+    <nav class="menu-tetapan" aria-label="Menu tetapan">
+      <a href="#s-lantik">👤 Lantik AJK</a><a href="#s-senarai">📋 Senarai AJK</a><a href="#s-kebenaran">🔐 Kebenaran</a><a href="#s-hubungan">☎️ Hubungan</a><a href="#s-sosial">🌐 Media sosial</a><a href="#s-infaq">💚 Infaq</a>
+    </nav>
     <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
 
-    <div class="kad">
+    <div class="kad" id="s-lantik">
       <h2>Lantik AJK daripada senarai ahli</h2>
       <p class="lembut">Cari ahli aktif dan lantik sebagai AJK. Ahli mesti mempunyai e-mel dalam rekod. Jika ahli sudah mempunyai akaun log masuk dengan e-mel itu, dia terus menjadi AJK. Jika belum, dia menjadi AJK secara automatik apabila mendaftar akaun dengan e-mel yang sama.</p>
       <label for="cari">Cari nama ahli</label>
       <input id="cari" placeholder="Taip sekurang-kurangnya 3 huruf" maxlength="60">
       <div id="hasilCari"></div>
     </div>
-    <div class="kad">
+    <div class="kad" id="s-senarai">
       <h2>Senarai AJK semasa</h2>
       <div id="senaraiAjk"><p class="lembut">Memuatkan...</p></div>
       <h2 style="margin-top:16px">Menunggu pendaftaran akaun</h2>
       <div id="senaraiMenunggu"></div>
     </div>
 
-    <div class="kad">
+    <div class="kad" id="s-kebenaran">
       <h2>Kebenaran AJK</h2>
       <p class="lembut">Tandakan apa yang AJK boleh buat. Perubahan berkuat kuasa serta-merta dan dikuatkuasakan di pangkalan data. Super Admin sentiasa mempunyai semua kebenaran.</p>
       <div id="senaraiKebenaran"><p class="lembut">Memuatkan...</p></div>
     </div>
 
-    <div class="kad">
+    <div class="kad" id="s-hubungan">
       <h2>Maklumat hubungan surau</h2>
       <p class="lembut">Dipaparkan di bahagian Hubungi pada laman utama.</p>
       <form id="fHubungi" autocomplete="off">
@@ -96,7 +103,15 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
       </form>
     </div>
 
-    <div class="kad">
+    <div class="kad" id="s-sosial">
+      <h2>🌐 Media sosial surau</h2>
+      <p class="lembut">Masukkan pautan penuh (bermula dengan https://). Tandakan <b>Papar</b> untuk menunjukkannya di bahagian Hubungi pada laman utama. Yang tidak ditanda akan disembunyikan.</p>
+      <form id="fSosial" autocomplete="off"><div id="senaraiSosial"></div>
+        <button class="btn utama" type="submit" id="btnSosial">Simpan media sosial</button>
+      </form>
+    </div>
+
+    <div class="kad" id="s-infaq">
       <h2>Infaq: akaun dan QR surau</h2>
       <p class="lembut">Dipaparkan kepada orang awam di halaman Infaq. Semak dengan teliti kerana ini akaun penerimaan wang.</p>
       <form id="fInfaq" autocomplete="off">
@@ -295,6 +310,44 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     $('btnHubungi').disabled = false; mesej('ok','Maklumat hubungan disimpan.');
   });
 
+  // ---- Media sosial ----
+  var SOSIAL = [
+    ['facebook','Facebook','https://www.facebook.com/nama-halaman'],
+    ['youtube','YouTube','https://www.youtube.com/@nama-saluran'],
+    ['instagram','Instagram','https://www.instagram.com/nama-akaun'],
+    ['tiktok','TikTok','https://www.tiktok.com/@nama-akaun'],
+    ['whatsapp','WhatsApp','https://wa.me/60123456789  atau pautan kumpulan/saluran'],
+    ['telegram','Telegram','https://t.me/nama-saluran'],
+    ['x','X (Twitter)','https://x.com/nama-akaun']];
+  (function(){
+    var b = $('senaraiSosial');
+    SOSIAL.forEach(function(s){
+      var d = document.createElement('div'); d.style.cssText='display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap';
+      var l = document.createElement('label'); l.style.cssText='display:flex;align-items:center;gap:6px;min-width:150px;margin:0;font-weight:700';
+      var c = document.createElement('input'); c.type='checkbox'; c.id='sp_'+s[0]; c.style.cssText='width:auto;margin:0';
+      l.appendChild(c); l.appendChild(document.createTextNode(' Papar · '+s[1]));
+      var i = document.createElement('input'); i.id='su_'+s[0]; i.type='url'; i.maxLength=300; i.placeholder=s[2]; i.style.cssText='flex:1;min-width:220px;margin:0';
+      d.appendChild(l); d.appendChild(i); b.appendChild(d);
+    });
+  })();
+  async function muatSosial(){
+    var r = await klien.from('tetapan_surau').select('kunci,nilai').like('kunci','sosial\\_%');
+    var m = {}; (r.data||[]).forEach(function(x){ m[x.kunci]=x.nilai; });
+    SOSIAL.forEach(function(s){ $('su_'+s[0]).value = m['sosial_'+s[0]]||''; $('sp_'+s[0]).checked = m['sosial_papar_'+s[0]]==='1'; });
+  }
+  $('fSosial').addEventListener('submit', async function(e){
+    e.preventDefault();
+    for(var k=0;k<SOSIAL.length;k++){ var v0=$('su_'+SOSIAL[k][0]).value.trim(); if(v0 && !/^https:\/\/[^\s<>"']+$/.test(v0)){ mesej('ralat', SOSIAL[k][1]+': pautan mesti bermula dengan https:// dan tanpa ruang.'); return; } }
+    $('btnSosial').disabled = true;
+    for(var j=0;j<SOSIAL.length;j++){
+      var p = SOSIAL[j][0], v = $('su_'+p).value.trim(), on = $('sp_'+p).checked;
+      var r1 = v ? await klien.from('tetapan_surau').upsert({kunci:'sosial_'+p, nilai:v},{onConflict:'kunci'}) : await klien.from('tetapan_surau').delete().eq('kunci','sosial_'+p);
+      var r2 = await klien.from('tetapan_surau').upsert({kunci:'sosial_papar_'+p, nilai:(on&&v)?'1':'0'},{onConflict:'kunci'});
+      if(r1.error||r2.error){ $('btnSosial').disabled=false; mesej('ralat','Gagal menyimpan.'+butiran(r1.error||r2.error)); return; }
+    }
+    $('btnSosial').disabled = false; mesej('ok','Media sosial disimpan.'); muatSosial();
+  });
+
   async function muat(){
     var s = (await klien.auth.getSession()).data.session;
     if(!s){ paparan('pLog'); return; }
@@ -303,7 +356,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     if(!pf.data || pf.data.peranan!=='super_admin'){ paparan('pTolak'); return; }
     $('hPengguna').textContent = 'Super Admin · '+(s.user.email||'');
     paparan('pApp');
-    await muatAjk(); await muatKebenaran(); await muatHubungi(); await muatInfaq();
+    await muatAjk(); await muatKebenaran(); await muatHubungi(); await muatSosial(); await muatInfaq();
   }
   muat();
 })();
