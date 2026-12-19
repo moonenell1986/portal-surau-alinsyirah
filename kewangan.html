@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kewangan Surau | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png">
+<meta name="robots" content="noindex">
+<style>
+:root{--hijau-tua:#06504b;--hijau:#00857b;--hijau-cair:#e6f5f3;--emas:#8dc63f;--emas-cair:#eaf5d6;--latar:#f4f9f8;--teks:#1b2b24;--lembut:#5a6b63;--garis:#d5e8e5;--merah:#a12a2a;--merah-cair:#fbeaea;--biru:#1f5fa8;--biru-cair:#e5eefa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
+.bar{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
+.bar a{color:#dcebe3;font:inherit;font-size:.88rem;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 56px}
+.kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
+h1{font-size:1.3rem;color:var(--hijau)}h2{font-size:1.1rem;color:var(--hijau);margin-bottom:6px}h3{font-size:.98rem;color:var(--hijau-tua);margin:14px 0 6px}
+.lembut{color:var(--lembut);font-size:.9rem}
+.tab{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:0 0 12px;background:var(--latar);-webkit-overflow-scrolling:touch}
+.tab button{flex:none;white-space:nowrap;font:inherit;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--garis);color:var(--hijau-tua);cursor:pointer}
+.tab button.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px;color:var(--hijau-tua)}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--garis);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--emas);border-color:var(--emas)}
+.baris{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px}
+.btn{font:inherit;font-size:.9rem;font-weight:700;padding:10px 18px;border-radius:10px;border:1px solid var(--garis);background:#fff;cursor:pointer;margin:12px 8px 0 0;color:var(--teks)}
+.btn.utama{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.btn.emas{background:var(--emas);color:var(--hijau-tua);border-color:var(--emas)}
+.btn.bahaya{color:var(--merah);border-color:#e6bcbc}
+.btn.kecil{padding:6px 11px;font-size:.8rem;margin:0 0 0 6px}
+.btn:disabled{opacity:.5;cursor:wait}
+.mesej{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
+.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}
+.mesej.ok{display:block;background:#d7f0ec;color:#00695f}
+.sembunyi{display:none!important}
+.grid-baki{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.baki{border:1px solid var(--garis);border-radius:12px;padding:14px;background:#fff;border-top:4px solid var(--hijau)}
+.baki small{display:block;color:var(--lembut);font-size:.78rem;text-transform:uppercase;letter-spacing:.6px}
+.baki b{display:block;font-size:1.45rem;color:var(--hijau-tua);margin-top:2px}
+.baki.jumlah{background:var(--hijau-tua);border-top-color:var(--emas)}.baki.jumlah small{color:#cdeaa0}.baki.jumlah b{color:#fff}
+.t{border:1px solid var(--garis);border-radius:12px;padding:12px 14px;margin-top:10px;background:#fff}
+.t .atas{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.t .no{font-weight:800;color:var(--hijau-tua)}
+.t .jum{font-weight:800;font-size:1.1rem;white-space:nowrap}
+.t .jum.masuk{color:#1d7a3a}.t .jum.keluar{color:var(--merah)}.t .jum.pindah{color:var(--biru)}
+.t small{color:var(--lembut);display:block}
+.t .aks{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.t .aks .btn{margin:0}
+.lencana{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.74rem;font-weight:700;background:var(--hijau-cair);color:var(--hijau);margin-left:6px;vertical-align:middle}
+.lencana.menunggu{background:#fff4d6;color:#8a6500}.lencana.diluluskan{background:#d7f0ec;color:#00695f}.lencana.ditolak{background:var(--merah-cair);color:var(--merah)}.lencana.dibatalkan{background:#ececec;color:#555}
+.lencana.terimaan{background:#d7f0ec;color:#00695f}.lencana.bayaran{background:var(--merah-cair);color:var(--merah)}.lencana.pindahan{background:var(--biru-cair);color:var(--biru)}
+.t.dibatalkan{opacity:.65}.t.dibatalkan .no,.t.dibatalkan .jum{text-decoration:line-through}
+.lamp{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.lamp figure{width:96px}.lamp img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--garis);cursor:zoom-in;display:block}
+.lamp figcaption{font-size:.7rem;color:var(--lembut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table.jadual{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
+table.jadual th,table.jadual td{border:1px solid var(--garis);padding:6px 8px;text-align:left;vertical-align:top}
+table.jadual th{background:var(--hijau-cair);color:var(--hijau-tua)}
+table.jadual td.n,table.jadual th.n{text-align:right;white-space:nowrap}
+table.jadual tr.jum td{font-weight:800;background:#f7fbfa}
+.skrol{overflow-x:auto}
+.mod{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px}
+.mod img{max-width:100%;max-height:90vh;border-radius:8px}
+.tutup-mod{position:absolute;top:10px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--hijau-tua);font-size:1.7rem;cursor:pointer}
+.sign{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px;font-size:.85rem}
+.sign div{border-top:1px solid #333;padding-top:4px;text-align:center}
+#cetak{display:none}
+.bulan-kad{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}
+.bk{border:1px solid var(--garis);border-radius:12px;padding:12px;background:#fff}
+.bk.tutup{background:#f2f7f6;border-top:4px solid var(--hijau)}
+.bk b{color:var(--hijau-tua)}.bk small{display:block;color:var(--lembut)}
+@media (max-width:640px){.baris{grid-template-columns:1fr}.sign{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff}
+  body>*:not(#cetak){display:none!important}
+  #cetak{display:block!important;padding:0;font-size:11pt;color:#000}
+  #cetak h1{color:#000;font-size:15pt}#cetak h2{color:#000;font-size:12pt}
+  table.jadual th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <b>Kewangan Surau<small>Surau Al-Insyirah, Bandar Bukit Tinggi 2, Klang</small></b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="panel.html">&larr; Panel</a><a href="index.html">Laman utama</a></div>
+  </div>
+</header>
+<main>
+  <div id="pMuat" class="kad"><p class="lembut">Memuatkan...</p></div>
+  <div id="pLog" class="kad sembunyi"><h1>Sila log masuk dahulu</h1><p style="margin-top:10px"><a class="btn emas" href="log-masuk.html" style="text-decoration:none;display:inline-block">Log masuk</a></p></div>
+  <div id="pTolak" class="kad sembunyi"><h1>Akses dihadkan</h1><p class="lembut" style="margin-top:6px">Rekod kewangan hanya untuk AJK yang diberi akses oleh Super Admin (Tetapan &rarr; Edit akses).</p></div>
+
+  <div id="pApp" class="sembunyi">
+    <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
+    <nav class="tab" id="tab" aria-label="Menu kewangan">
+      <button type="button" data-t="ringkasan" class="aktif">Ringkasan</button>
+      <button type="button" data-t="transaksi">Transaksi</button>
+      <button type="button" data-t="buku">Buku Tunai</button>
+      <button type="button" data-t="penyata">Penyata</button>
+      <button type="button" data-t="bank">Penyesuaian Bank</button>
+      <button type="button" data-t="tutup">Tutup Bulan</button>
+      <button type="button" data-t="jejak" class="sembunyi" id="tabJejak">Jejak Audit</button>
+      <button type="button" data-t="akaun" class="sembunyi" id="tabAkaun">Akaun &amp; Kategori</button>
+    </nav>
+
+    <!-- RINGKASAN -->
+    <section id="t-ringkasan">
+      <div class="kad">
+        <h2>Baki akaun semasa</h2>
+        <p class="lembut">Hanya transaksi yang telah diluluskan dikira.</p>
+        <div id="gBaki" class="grid-baki"></div>
+      </div>
+      <div class="kad" id="kadMenunggu">
+        <h2>Menunggu tindakan</h2>
+        <div id="senMenunggu"><p class="lembut">Memuatkan...</p></div>
+      </div>
+    </section>
+
+    <!-- TRANSAKSI -->
+    <section id="t-transaksi" class="sembunyi">
+      <div class="kad sembunyi" id="kadForm">
+        <h2 id="fTajuk">Rekod transaksi baharu</h2>
+        <form id="fTrx" autocomplete="off" novalidate>
+          <div class="baris">
+            <div><label for="xJenis">Jenis</label><select id="xJenis"><option value="terimaan">Terimaan (resit)</option><option value="bayaran">Bayaran (baucar)</option><option value="pindahan">Pindahan antara akaun</option></select></div>
+            <div><label for="xTarikh">Tarikh</label><input id="xTarikh" type="date"></div>
+            <div><label for="xAkaun" id="lAkaun">Akaun</label><select id="xAkaun"></select></div>
+            <div id="bAkaunKe"><label for="xAkaunKe">Ke akaun</label><select id="xAkaunKe"></select></div>
+            <div id="bKategori"><label for="xKategori">Kategori</label><select id="xKategori"></select></div>
+            <div><label for="xJumlah">Jumlah (RM)</label><input id="xJumlah" type="number" inputmode="decimal" step="0.01" min="0.01"></div>
+            <div><label for="xKaedah">Kaedah</label><select id="xKaedah"><option value="tunai">Tunai</option><option value="bank">Pindahan bank / DuitNow</option><option value="kod_qr">Kod QR</option><option value="cek">Cek</option></select></div>
+            <div><label for="xPihak" id="lPihak">Pembayar</label><input id="xPihak" maxlength="120" placeholder="Nama (pilihan untuk terimaan umum)"></div>
+            <div><label for="xRuj">No. rujukan luar (cek / transaksi bank / bil)</label><input id="xRuj" maxlength="60"></div>
+          </div>
+          <label for="xButiran">Butiran</label><input id="xButiran" maxlength="300" placeholder="Contoh: Kutipan Jumaat 5 Feb 2027 / Bil elektrik Januari">
+          <label for="xFail">Lampiran (resit, invois, bil, slip bank) <span id="lWajib" style="font-weight:400;color:var(--lembut)"></span></label>
+          <input id="xFail" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+          <p class="lembut">Maksimum 5 gambar bagi satu transaksi. Gambar dikecilkan secara automatik.</p>
+          <div id="lampSedia" class="lamp"></div>
+          <div id="lampBaru" class="lamp"></div>
+          <button class="btn utama" type="submit" id="btnSimpan">Simpan dan hantar untuk kelulusan</button>
+          <button class="btn" type="button" id="btnBatalForm">Batal</button>
+        </form>
+      </div>
+      <div class="kad">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+          <h2>Senarai transaksi</h2>
+          <button class="btn emas sembunyi" type="button" id="btnBaru" style="margin:0">+ Rekod baharu</button>
+        </div>
+        <div class="baris">
+          <div><label for="sBulan">Bulan</label><input id="sBulan" type="month"></div>
+          <div><label for="sStatus">Status</label><select id="sStatus"><option value="">Semua</option><option value="menunggu">Menunggu kelulusan</option><option value="diluluskan">Diluluskan</option><option value="ditolak">Ditolak</option><option value="dibatalkan">Dibatalkan</option></select></div>
+          <div><label for="sAkaun">Akaun</label><select id="sAkaun"><option value="">Semua akaun</option></select></div>
+        </div>
+        <div id="senTrx"><p class="lembut">Memuatkan...</p></div>
+      </div>
+    </section>
+
+    <!-- BUKU TUNAI -->
+    <section id="t-buku" class="sembunyi">
+      <div class="kad">
+        <h2>Buku tunai</h2>
+        <div class="baris">
+          <div><label for="bAkaunS">Akaun</label><select id="bAkaunS"></select></div>
+          <div><label for="bDari">Dari</label><input id="bDari" type="date"></div>
+          <div><label for="bHingga">Hingga</label><input id="bHingga" type="date"></div>
+        </div>
+        <button class="btn utama" type="button" id="btnBuku">Papar</button>
+        <button class="btn" type="button" id="btnCetakBuku">Cetak / simpan PDF</button>
+        <div id="hasilBuku" class="skrol"></div>
+      </div>
+    </section>
+
+    <!-- PENYATA -->
+    <section id="t-penyata" class="sembunyi">
+      <div class="kad">
+        <h2>Penyata terimaan dan bayaran</h2>
+        <div class="baris">
+          <div><label for="pJenis">Tempoh</label><select id="pJenis"><option value="bulan">Bulanan</option><option value="tahun">Tahunan</option><option value="julat">Tarikh tertentu</option></select></div>
+          <div id="bpBulan"><label for="pBulan">Bulan</label><input id="pBulan" type="month"></div>
+          <div id="bpTahun" class="sembunyi"><label for="pTahun">Tahun</label><input id="pTahun" type="number" min="2020" max="2100"></div>
+          <div id="bpDari" class="sembunyi"><label for="pDari">Dari</label><input id="pDari" type="date"></div>
+          <div id="bpHingga" class="sembunyi"><label for="pHingga">Hingga</label><input id="pHingga" type="date"></div>
+        </div>
+        <button class="btn utama" type="button" id="btnPenyata">Papar penyata</button>
+        <button class="btn" type="button" id="btnCetakPenyata">Cetak / simpan PDF</button>
+        <div id="hasilPenyata" class="skrol"></div>
+      </div>
+    </section>
+
+    <!-- PENYESUAIAN BANK -->
+    <section id="t-bank" class="sembunyi">
+      <div class="kad">
+        <h2>Penyesuaian bank</h2>
+        <p class="lembut">Padankan baki buku surau dengan baki pada penyata bank. Wajib seimbang sebelum bulan boleh ditutup.</p>
+        <div class="baris">
+          <div><label for="yAkaun">Akaun bank</label><select id="yAkaun"></select></div>
+          <div><label for="yBulan">Bulan</label><input id="yBulan" type="month"></div>
+        </div>
+        <button class="btn utama" type="button" id="btnYPapar">Papar</button>
+        <div id="hasilBank"></div>
+      </div>
+    </section>
+
+    <!-- TUTUP BULAN -->
+    <section id="t-tutup" class="sembunyi">
+      <div class="kad">
+        <h2>Tutup bulan</h2>
+        <p class="lembut">Bulan yang ditutup dikunci: tiada transaksi boleh direkod, diubah atau dibatalkan. Syarat: semua transaksi sudah diluluskan atau dibatalkan, dan penyesuaian bank seimbang. Tutup mengikut turutan bulan.</p>
+        <div style="max-width:200px"><label for="tTahun">Tahun</label><input id="tTahun" type="number" min="2020" max="2100"></div>
+        <div id="gBulan" class="bulan-kad"></div>
+      </div>
+    </section>
+
+    <!-- JEJAK AUDIT -->
+    <section id="t-jejak" class="sembunyi">
+      <div class="kad">
+        <h2>Jejak audit kewangan</h2>
+        <p class="lembut">Rekod automatik semua tindakan kewangan: siapa, bila dan apa. Tidak boleh diubah atau dipadam.</p>
+        <button class="btn" type="button" id="btnCetakJejak">Cetak / simpan PDF</button>
+        <div id="hasilJejak" class="skrol"></div>
+      </div>
+    </section>
+
+    <!-- AKAUN & KATEGORI (Super Admin) -->
+    <section id="t-akaun" class="sembunyi">
+      <div class="kad">
+        <h2>Akaun surau</h2>
+        <p class="lembut">Baki pembukaan dan tarikh pembukaan hanya boleh diubah sebelum ada transaksi pada akaun itu. Akaun yang mempunyai nama bank akan diwajibkan penyesuaian bank setiap bulan.</p>
+        <div id="senAkaun"></div>
+        <h3 id="aTajuk">Tambah akaun</h3>
+        <form id="fAkaun" autocomplete="off" novalidate>
+          <div class="baris">
+            <div><label for="aNama">Nama akaun</label><input id="aNama" maxlength="80"></div>
+            <div><label for="aJenis">Jenis</label><select id="aJenis"><option value="am">Akaun Am</option><option value="tabung">Tabung</option><option value="khas">Akaun Khas</option><option value="tunai">Tunai</option></select></div>
+            <div><label for="aBank">Nama bank (jika ada)</label><input id="aBank" maxlength="80"></div>
+            <div><label for="aNo">No. akaun bank</label><input id="aNo" maxlength="30" inputmode="numeric"></div>
+            <div><label for="aBaki">Baki pembukaan (RM)</label><input id="aBaki" type="number" step="0.01" min="0" value="0"></div>
+            <div><label for="aBuka">Tarikh baki pembukaan</label><input id="aBuka" type="date"></div>
+            <div><label for="aUrut">Susunan</label><input id="aUrut" type="number" min="1" max="999" value="100"></div>
+            <div><label for="aAktif">Status</label><select id="aAktif"><option value="1">Aktif</option><option value="0">Tidak aktif</option></select></div>
+          </div>
+          <button class="btn utama" type="submit" id="btnAkaun">Simpan akaun</button>
+          <button class="btn sembunyi" type="button" id="btnAkaunBatal">Batal edit</button>
+        </form>
+      </div>
+      <div class="kad">
+        <h2>Kategori terimaan dan bayaran</h2>
+        <div id="senKat"></div>
+        <h3>Tambah kategori</h3>
+        <form id="fKat" autocomplete="off" novalidate>
+          <div class="baris">
+            <div><label for="kJenis">Jenis</label><select id="kJenis"><option value="terimaan">Terimaan</option><option value="bayaran">Bayaran</option></select></div>
+            <div><label for="kNama">Nama kategori</label><input id="kNama" maxlength="80"></div>
+          </div>
+          <button class="btn utama" type="submit">Tambah kategori</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="cetak"></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var cfg = window.SURAU_CONFIG || {};
+  var $ = function(id){ return document.getElementById(id); };
+  var BHG = ['pMuat','pLog','pTolak','pApp'];
+  function paparan(id){ BHG.forEach(function(b){ $(b).classList.toggle('sembunyi', b !== id); }); }
+  function mesej(j,t){ var m=$('mesej'); m.className='mesej '+j; m.textContent=t; window.scrollTo({top:0,behavior:'smooth'}); }
+  function butiran(e){ return e ? '  [Butiran teknikal: ' + [e.status,e.code,(e.message||'').slice(0,200)].filter(Boolean).join(' | ') + ']' : ''; }
+  function ralat(e){ return (e && e.message) ? e.message : 'Ralat tidak diketahui.'; }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function rm(n){ return 'RM '+Number(n||0).toLocaleString('ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function num(n){ return Number(n||0).toLocaleString('ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function tm(t){ if(!t) return '-'; var p=String(t).slice(0,10).split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+  function masaMY(t){ try{ return new Date(t).toLocaleString('ms-MY',{timeZone:'Asia/Kuala_Lumpur',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){ return '-'; } }
+  var BLN = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+  function hariIni(){ return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kuala_Lumpur'}); }
+  function akhirBulan(y,m){ return y+'-'+('0'+m).slice(-2)+'-'+('0'+new Date(y,m,0).getDate()).slice(-2); }
+  if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
+  var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+
+  var SA=false, uid=null, KB={}, AK=[], KAT=[];
+  function boleh(k){ return SA || KB[k]===true; }
+  var JNS = {terimaan:'Terimaan', bayaran:'Bayaran', pindahan:'Pindahan'};
+  var STS = {menunggu:'Menunggu kelulusan', diluluskan:'Diluluskan', ditolak:'Ditolak', dibatalkan:'Dibatalkan'};
+
+  // ---- Tab ----
+  var MUAT = {};
+  function bukaTab(t){
+    document.querySelectorAll('#tab button').forEach(function(b){ b.classList.toggle('aktif', b.dataset.t===t); });
+    ['ringkasan','transaksi','buku','penyata','bank','tutup','jejak','akaun'].forEach(function(n){ $('t-'+n).classList.toggle('sembunyi', n!==t); });
+    if(MUAT[t]) MUAT[t]();
+  }
+  $('tab').addEventListener('click', function(e){ var b = e.target.closest('button'); if(b) bukaTab(b.dataset.t); });
+
+  async function muatRujukan(){
+    var a = await klien.from('kew_akaun').select('*').order('urutan').order('nama'); AK = a.data || [];
+    var k = await klien.from('kew_kategori').select('*').order('urutan').order('nama'); KAT = k.data || [];
+    var opt = function(sel, arr, kosong){ sel.textContent=''; if(kosong){ var o=document.createElement('option'); o.value=''; o.textContent=kosong; sel.appendChild(o); } arr.forEach(function(x){ var o=document.createElement('option'); o.value=x.id; o.textContent=x.nama; sel.appendChild(o); }); };
+    var aktif = AK.filter(function(x){ return x.aktif; });
+    opt($('xAkaun'), aktif); opt($('xAkaunKe'), aktif); opt($('bAkaunS'), AK); opt($('sAkaun'), AK, 'Semua akaun');
+    opt($('yAkaun'), AK.filter(function(x){ return x.aktif && x.bank && x.jenis!=='tunai'; }));
+  }
+
+  // ---- RINGKASAN ----
+  MUAT.ringkasan = async function(){
+    var r = await klien.rpc('kew_baki',{p_tarikh:null}), g = $('gBaki'); g.textContent='';
+    if(r.error){ g.appendChild(el('p','lembut','Gagal membaca.'+butiran(r.error))); return; }
+    var jum = 0;
+    (r.data||[]).forEach(function(a){ jum += Number(a.baki); var d = el('div','baki'); d.appendChild(el('small',null,a.nama)); d.appendChild(el('b',null,rm(a.baki))); g.appendChild(d); });
+    var dj = el('div','baki jumlah'); dj.appendChild(el('small',null,'Jumlah semua akaun')); dj.appendChild(el('b',null,rm(jum))); g.appendChild(dj);
+    var m = await klien.rpc('kew_senarai',{p_dari:null,p_hingga:null,p_status:'menunggu',p_akaun:null}), s = $('senMenunggu'); s.textContent='';
+    if(m.error){ s.appendChild(el('p','lembut','Gagal membaca.'+butiran(m.error))); return; }
+    if(!m.data.length){ s.appendChild(el('p','lembut','Tiada transaksi menunggu kelulusan.')); return; }
+    s.appendChild(el('p','lembut', m.data.length+' transaksi menunggu kelulusan.'));
+    m.data.slice(0,5).forEach(function(t){ s.appendChild(kadTrx(t)); });
+    if(m.data.length>5){ var b = el('button','btn','Lihat semua di Transaksi'); b.type='button'; b.addEventListener('click', function(){ $('sStatus').value='menunggu'; $('sBulan').value=''; bukaTab('transaksi'); }); s.appendChild(b); }
+  };
+
+  // ---- TRANSAKSI ----
+  var trxEdit = null, lampBaru = [], lampBuang = [];
+  function kadTrx(t){
+    var d = el('div','t '+t.status), atas = el('div','atas'), kiri = document.createElement('div');
+    var h = el('span','no',t.no); kiri.appendChild(h);
+    kiri.appendChild(el('span','lencana '+t.jenis, JNS[t.jenis])); kiri.appendChild(el('span','lencana '+t.status, STS[t.status]));
+    kiri.appendChild(el('div',null,t.butiran));
+    var meta = [tm(t.tarikh), t.jenis==='pindahan' ? (t.akaun+' → '+t.akaun_ke) : (t.akaun+' · '+(t.kategori||'')), t.pihak, t.rujukan_luar ? 'Rujukan: '+t.rujukan_luar : null, t.lampiran>0 ? t.lampiran+' lampiran' : (t.jenis==='bayaran'?'Tiada lampiran':null)].filter(Boolean).join(' · ');
+    kiri.appendChild(el('small',null,meta));
+    kiri.appendChild(el('small',null,'Direkod oleh '+(t.dicipta_oleh||'-')+(t.dilulus_oleh ? ' · '+(t.status==='ditolak'?'Ditolak':'Diluluskan')+' oleh '+t.dilulus_oleh+' ('+masaMY(t.tarikh_lulus)+')' : '')));
+    if(t.catatan_lulus) kiri.appendChild(el('small',null,'Catatan: '+t.catatan_lulus));
+    if(t.status==='dibatalkan') kiri.appendChild(el('small',null,'Dibatalkan oleh '+(t.dibatal_oleh||'-')+' ('+masaMY(t.tarikh_batal)+'): '+(t.sebab_batal||'')));
+    atas.appendChild(kiri);
+    atas.appendChild(el('div','jum '+(t.jenis==='terimaan'?'masuk':(t.jenis==='bayaran'?'keluar':'pindah')), (t.jenis==='bayaran'?'- ':'')+rm(t.jumlah)));
+    d.appendChild(atas);
+    var lampDiv = el('div','lamp sembunyi'); d.appendChild(lampDiv);
+    var aks = el('div','aks');
+    function btn(txt, cls, fn){ var b = el('button','btn kecil '+(cls||''),txt); b.type='button'; b.addEventListener('click', fn); aks.appendChild(b); return b; }
+    if(t.lampiran>0){ var bl = btn('Lampiran','',function(){ if(!lampDiv.classList.contains('sembunyi')){ lampDiv.classList.add('sembunyi'); return; } paparLamp(t.id, lampDiv); }); }
+    if(t.status==='diluluskan') btn('Cetak '+(t.jenis==='terimaan'?'resit':(t.jenis==='bayaran'?'baucar':'rekod')),'',function(){ cetakBaucar(t); });
+    var sayaCipta = t.dicipta_oleh_id === uid;
+    if((t.status==='menunggu'||t.status==='ditolak') && boleh('kewangan_rekod') && (sayaCipta || SA)) btn('Edit','',function(){ bukaForm(t); });
+    if(t.status==='menunggu' && boleh('kewangan_lulus') && !sayaCipta){
+      btn('Luluskan','emas',function(){ lulus(t,true); });
+      btn('Tolak','bahaya',function(){ lulus(t,false); });
+    }
+    if(t.status==='menunggu' && boleh('kewangan_lulus') && sayaCipta) { var n = el('small',null,'Anda tidak boleh meluluskan transaksi yang anda rekod sendiri.'); aks.appendChild(n); }
+    if((t.status==='diluluskan' && boleh('kewangan_lulus')) || ((t.status==='menunggu'||t.status==='ditolak') && ((boleh('kewangan_lulus')) || (sayaCipta && boleh('kewangan_rekod'))))) btn('Batal transaksi','bahaya',function(){ batal(t); });
+    d.appendChild(aks);
+    return d;
+  }
+  async function paparLamp(id, wadah){
+    wadah.classList.remove('sembunyi'); wadah.textContent='Memuatkan...';
+    var r = await klien.rpc('kew_lampiran_senarai',{p_transaksi:id}); wadah.textContent='';
+    if(r.error){ wadah.textContent='Gagal.'; return; }
+    r.data.forEach(function(l){ var f = document.createElement('figure'), im = document.createElement('img'); im.src=l.gambar; im.alt=l.nama; im.addEventListener('click', function(){ zum(l.gambar); }); f.appendChild(im); f.appendChild(el('figcaption',null,l.nama)); wadah.appendChild(f); });
+  }
+  function zum(src){
+    var o = el('div','mod'), im = document.createElement('img'); im.src = src; im.alt='Lampiran';
+    var t = el('button','tutup-mod','×'); t.type='button'; t.setAttribute('aria-label','Tutup');
+    function tutup(){ o.remove(); document.removeEventListener('keydown',kd); } function kd(e){ if(e.key==='Escape') tutup(); }
+    o.addEventListener('click', function(e){ if(e.target===o) tutup(); }); t.addEventListener('click', tutup); document.addEventListener('keydown', kd);
+    o.appendChild(im); o.appendChild(t); document.body.appendChild(o);
+  }
+  async function lulus(t, ya){
+    var cat = '';
+    if(!ya){ cat = prompt('Sebab penolakan (wajib):',''); if(cat===null) return; if(cat.trim().length<3){ mesej('ralat','Sila nyatakan sebab penolakan.'); return; } }
+    else if(!confirm('Luluskan '+t.no+' ('+rm(t.jumlah)+')?')) return;
+    var r = await klien.rpc('kew_lulus_transaksi',{p_id:t.id,p_lulus:ya,p_catatan:cat});
+    if(r.error){ mesej('ralat',ralat(r.error)); return; }
+    mesej('ok', t.no+(ya?' diluluskan.':' ditolak.')); segarkan();
+  }
+  async function batal(t){
+    var s = prompt('Sebab pembatalan '+t.no+' (wajib, sekurang-kurangnya 5 aksara). Rekod asal kekal untuk audit:',''); if(s===null) return;
+    var r = await klien.rpc('kew_batal_transaksi',{p_id:t.id,p_sebab:s});
+    if(r.error){ mesej('ralat',ralat(r.error)); return; }
+    mesej('ok', t.no+' dibatalkan.'); segarkan();
+  }
+  function segarkan(){ var aktif = document.querySelector('#tab button.aktif'); if(aktif) bukaTab(aktif.dataset.t); }
+
+  MUAT.transaksi = async function(){
+    if(!$('sBulan').value && !$('sBulan').dataset.set){ $('sBulan').value = hariIni().slice(0,7); $('sBulan').dataset.set='1'; }
+    var b = $('sBulan').value, dari=null, hingga=null;
+    if(b){ var y=+b.slice(0,4), m=+b.slice(5); dari = b+'-01'; hingga = akhirBulan(y,m); }
+    var r = await klien.rpc('kew_senarai',{p_dari:dari,p_hingga:hingga,p_status:$('sStatus').value||null,p_akaun:$('sAkaun').value||null}), s = $('senTrx'); s.textContent='';
+    if(r.error){ s.appendChild(el('p','lembut','Gagal membaca.'+butiran(r.error))); return; }
+    if(!r.data.length){ s.appendChild(el('p','lembut','Tiada transaksi.')); return; }
+    var jm=0, jb=0; r.data.forEach(function(t){ if(t.status==='diluluskan'){ if(t.jenis==='terimaan') jm+=Number(t.jumlah); if(t.jenis==='bayaran') jb+=Number(t.jumlah); } });
+    s.appendChild(el('p','lembut','Diluluskan dalam senarai: Terimaan '+rm(jm)+' · Bayaran '+rm(jb)));
+    r.data.forEach(function(t){ s.appendChild(kadTrx(t)); });
+  };
+  ['sBulan','sStatus','sAkaun'].forEach(function(i){ $(i).addEventListener('change', MUAT.transaksi); });
+
+  function isiKategori(){
+    var j = $('xJenis').value, sel = $('xKategori'), simpan = sel.value; sel.textContent='';
+    KAT.filter(function(k){ return k.jenis===j && (k.aktif || k.id===simpan); }).forEach(function(k){ var o=document.createElement('option'); o.value=k.id; o.textContent=k.nama; sel.appendChild(o); });
+    if(simpan && Array.prototype.some.call(sel.options,function(o){ return o.value===simpan; })) sel.value = simpan;
+  }
+  function ubahJenis(){
+    var j = $('xJenis').value;
+    $('bKategori').classList.toggle('sembunyi', j==='pindahan'); $('bAkaunKe').classList.toggle('sembunyi', j!=='pindahan');
+    $('lAkaun').textContent = j==='pindahan' ? 'Dari akaun' : 'Akaun';
+    $('lPihak').textContent = j==='terimaan' ? 'Pembayar / penyumbang' : (j==='bayaran' ? 'Penerima / pembekal' : 'Catatan pihak (pilihan)');
+    $('lWajib').textContent = j==='bayaran' ? '(wajib untuk bayaran)' : '(disyorkan)';
+    isiKategori();
+  }
+  $('xJenis').addEventListener('change', ubahJenis);
+
+  async function bukaForm(t){
+    trxEdit = t ? t.id : null; lampBaru = []; lampBuang = []; $('xFail').value='';
+    $('fTrx').reset(); $('fTajuk').textContent = t ? 'Edit '+t.no : 'Rekod transaksi baharu';
+    $('xTarikh').value = hariIni(); $('xTarikh').max = hariIni();
+    $('xJenis').disabled = !!t;
+    if(t){
+      $('xJenis').value = t.jenis; ubahJenis(); $('xAkaun').value = t.akaun_id; if(t.akaun_ke_id) $('xAkaunKe').value = t.akaun_ke_id;
+      if(t.kategori_id){ $('xKategori').value = t.kategori_id; }
+      $('xTarikh').value = String(t.tarikh).slice(0,10); $('xJumlah').value = t.jumlah; $('xKaedah').value = t.kaedah; $('xPihak').value = t.pihak||''; $('xRuj').value = t.rujukan_luar||''; $('xButiran').value = t.butiran;
+    } else ubahJenis();
+    $('lampBaru').textContent=''; $('lampSedia').textContent='';
+    if(t && t.lampiran>0){
+      var r = await klien.rpc('kew_lampiran_senarai',{p_transaksi:t.id});
+      (r.data||[]).forEach(function(l){
+        var f = document.createElement('figure'), im = document.createElement('img'); im.src=l.gambar; im.alt=l.nama; im.addEventListener('click', function(){ zum(l.gambar); });
+        var x = el('button','btn kecil bahaya','Buang'); x.type='button'; x.style.marginTop='4px';
+        x.addEventListener('click', function(){ lampBuang.push(l.id); f.remove(); });
+        f.appendChild(im); f.appendChild(el('figcaption',null,l.nama)); f.appendChild(x); $('lampSedia').appendChild(f);
+      });
+    }
+    $('kadForm').classList.remove('sembunyi'); $('kadForm').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('btnBaru').addEventListener('click', function(){ bukaForm(null); });
+  $('btnBatalForm').addEventListener('click', function(){ $('kadForm').classList.add('sembunyi'); trxEdit=null; });
+
+  function kecilkan(fail){
+    return new Promise(function(ok, gagal){
+      var u = URL.createObjectURL(fail), im = new Image();
+      im.onload = function(){
+        var M = 1400, s = Math.min(1, M/Math.max(im.naturalWidth, im.naturalHeight));
+        var c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth*s); c.height = Math.round(im.naturalHeight*s);
+        var g = c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+        URL.revokeObjectURL(u);
+        var q = 0.85, d = c.toDataURL('image/jpeg', q);
+        while(d.length > 330000 && q > 0.4){ q -= 0.08; d = c.toDataURL('image/jpeg', q); }
+        if(d.length > 440000){ gagal(new Error('Gambar terlalu kompleks. Cuba gambar yang lebih kecil.')); return; }
+        ok(d);
+      };
+      im.onerror = function(){ URL.revokeObjectURL(u); gagal(new Error('Fail bukan gambar yang sah.')); };
+      im.src = u;
+    });
+  }
+  $('xFail').addEventListener('change', async function(){
+    var fs = Array.prototype.slice.call(this.files||[]); this.value='';
+    for(var i=0;i<fs.length;i++){
+      var sedia = $('lampSedia').children.length + lampBaru.length;
+      if(sedia >= 5){ mesej('ralat','Maksimum 5 lampiran bagi satu transaksi.'); break; }
+      if(fs[i].size > 15*1024*1024){ mesej('ralat','Gambar terlalu besar (maksimum 15 MB).'); continue; }
+      try{
+        var d = await kecilkan(fs[i]), o = {nama: fs[i].name.slice(0,100), gambar: d};
+        lampBaru.push(o);
+        var f = document.createElement('figure'), im = document.createElement('img'); im.src = d; im.alt = o.nama;
+        var x = el('button','btn kecil bahaya','Buang'); x.type='button'; x.style.marginTop='4px';
+        x.addEventListener('click', function(o2,f2){ return function(){ lampBaru = lampBaru.filter(function(z){ return z!==o2; }); f2.remove(); }; }(o,f));
+        f.appendChild(im); f.appendChild(el('figcaption',null,o.nama)); f.appendChild(x); $('lampBaru').appendChild(f);
+      }catch(e){ mesej('ralat', e.message); }
+    }
+  });
+
+  $('fTrx').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var j = $('xJenis').value, jumlah = parseFloat($('xJumlah').value), but = $('xButiran').value.trim();
+    if(!$('xTarikh').value){ mesej('ralat','Sila pilih tarikh.'); return; }
+    if(!(jumlah>0)){ mesej('ralat','Sila isi jumlah yang sah.'); return; }
+    if(but.length<3){ mesej('ralat','Sila isi butiran (sekurang-kurangnya 3 aksara).'); return; }
+    if(j==='pindahan' && $('xAkaun').value===$('xAkaunKe').value){ mesej('ralat','Akaun asal dan destinasi mesti berbeza.'); return; }
+    if(j!=='pindahan' && !$('xKategori').value){ mesej('ralat','Sila pilih kategori.'); return; }
+    $('btnSimpan').disabled = true;
+    var r = await klien.rpc('kew_simpan_transaksi',{p_id:trxEdit,p_jenis:j,p_akaun:$('xAkaun').value,p_akaun_ke:j==='pindahan'?$('xAkaunKe').value:null,
+      p_tarikh:$('xTarikh').value,p_kategori:j==='pindahan'?null:$('xKategori').value,p_butiran:but,p_pihak:$('xPihak').value.trim(),p_jumlah:jumlah,p_kaedah:$('xKaedah').value,p_rujukan_luar:$('xRuj').value.trim()});
+    if(r.error){ $('btnSimpan').disabled = false; mesej('ralat',ralat(r.error)); return; }
+    var id = r.data, gagal = 0;
+    for(var i=0;i<lampBuang.length;i++){ var b = await klien.rpc('kew_buang_lampiran',{p_id:lampBuang[i]}); if(b.error) gagal++; }
+    for(var k=0;k<lampBaru.length;k++){ var a = await klien.rpc('kew_tambah_lampiran',{p_transaksi:id,p_nama:lampBaru[k].nama,p_gambar:lampBaru[k].gambar}); if(a.error) gagal++; }
+    $('btnSimpan').disabled = false;
+    $('kadForm').classList.add('sembunyi'); trxEdit = null;
+    if(gagal) mesej('ralat','Transaksi disimpan tetapi '+gagal+' lampiran gagal. Buka Edit untuk menambah semula.'); else mesej('ok','Transaksi disimpan dan menunggu kelulusan.');
+    MUAT.transaksi();
+  });
+
+  // ---- CETAK ----
+  function pengepala(tajuk, tempoh){
+    var d = document.createElement('div');
+    var t = el('div',null); t.style.cssText='display:flex;align-items:center;gap:14px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px';
+    var im = document.createElement('img'); im.src='logo.png'; im.alt=''; im.style.height='62px'; t.appendChild(im);
+    var k = document.createElement('div'); k.appendChild(el('div',null,'SURAU AL-INSYIRAH')); k.firstChild.style.cssText='font-weight:800;font-size:15pt';
+    var a = el('div',null,'Jalan Batu Nilam 34, Bandar Bukit Tinggi 2, 41200 Klang, Selangor'); a.style.fontSize='9.5pt'; k.appendChild(a); t.appendChild(k); d.appendChild(t);
+    var h = el('h1',null,tajuk); h.style.textAlign='center'; d.appendChild(h);
+    if(tempoh){ var p = el('div',null,tempoh); p.style.cssText='text-align:center;margin-bottom:8px'; d.appendChild(p); }
+    return d;
+  }
+  function tandatangan(kiri, tengah, kanan){
+    var s = el('div','sign'); [kiri,tengah,kanan].forEach(function(x){ s.appendChild(el('div',null,x)); }); return s;
+  }
+  function cetakKandungan(node){
+    var c = $('cetak'); c.textContent=''; c.appendChild(node);
+    var bersih = function(){ c.textContent=''; window.removeEventListener('afterprint', bersih); };
+    window.addEventListener('afterprint', bersih);
+    setTimeout(function(){ window.print(); }, 150);
+  }
+  function jadual(kepala, baris, kelas){
+    var tb = el('table','jadual'), th = document.createElement('thead'), tr = document.createElement('tr');
+    kepala.forEach(function(h,i){ var c = el('th', (kelas&&kelas[i])||'', h); tr.appendChild(c); }); th.appendChild(tr); tb.appendChild(th);
+    var tbd = document.createElement('tbody');
+    baris.forEach(function(b){ var r = document.createElement('tr'); if(b.jumlah) r.className='jum'; b.sel.forEach(function(v,i){ var c = el('td', (kelas&&kelas[i])||'', v); if(b.span && i===0){ c.colSpan=b.span; } r.appendChild(c); }); tbd.appendChild(r); });
+    tb.appendChild(tbd); return tb;
+  }
+  function cetakBaucar(t){
+    var d = pengepala(t.jenis==='terimaan' ? 'RESIT RASMI' : (t.jenis==='bayaran' ? 'BAUCAR BAYARAN' : 'REKOD PINDAHAN ANTARA AKAUN'), null);
+    var baris = [['No. rujukan', t.no],['Tarikh', tm(t.tarikh)],
+      [t.jenis==='terimaan'?'Diterima daripada':(t.jenis==='bayaran'?'Dibayar kepada':'Catatan pihak'), t.pihak||'-'],
+      ['Akaun', t.jenis==='pindahan' ? t.akaun+' → '+t.akaun_ke : t.akaun],['Kategori', t.kategori||'Pindahan'],['Butiran', t.butiran],
+      ['Kaedah', {tunai:'Tunai',bank:'Pindahan bank / DuitNow',kod_qr:'Kod QR',cek:'Cek'}[t.kaedah]],['No. rujukan luar', t.rujukan_luar||'-'],['Jumlah', rm(t.jumlah)]];
+    var tb = jadual(['Perkara','Maklumat'], baris.map(function(b){ return {sel:b}; }));
+    d.appendChild(tb);
+    var n = el('p',null,'Direkod oleh '+(t.dicipta_oleh||'-')+'. Diluluskan oleh '+(t.dilulus_oleh||'-')+' pada '+masaMY(t.tarikh_lulus)+'.'); n.style.marginTop='10px'; n.style.fontSize='10pt'; d.appendChild(n);
+    d.appendChild(tandatangan('Disediakan oleh (Bendahari)','Diluluskan oleh (Pengerusi)', t.jenis==='terimaan' ? 'Penerima / Pembayar' : 'Tandatangan penerima'));
+    cetakKandungan(d);
+  }
+
+  // ---- BUKU TUNAI ----
+  var bukuData = null;
+  function paparBuku(r, tempat){
+    tempat.textContent='';
+    var info = el('p','lembut', r.akaun+' · '+tm(r.dari)+' hingga '+tm(r.hingga)); tempat.appendChild(info);
+    var baris = [{sel:['','','Baki bawa ke hadapan','','','',num(r.baki_awal)],jumlah:true}];
+    r.baris.forEach(function(b){ baris.push({sel:[tm(b.tarikh), b.no, b.butiran+(b.pihak?' ('+b.pihak+')':''), b.kategori||'', b.rujukan_luar||'', b.masuk>0?num(b.masuk):'', b.keluar>0?num(b.keluar):'', num(b.baki)]}); });
+    // lajur: tarikh, no, butiran, kategori, rujukan, masuk, keluar, baki
+    baris[0].sel = ['','','Baki bawa ke hadapan','','','','',num(r.baki_awal)];
+    baris.push({sel:['','','Jumlah','','',num(r.jumlah_masuk),num(r.jumlah_keluar),''],jumlah:true});
+    baris.push({sel:['','','Baki bawa ke hadapan (akhir)','','','','',num(r.baki_akhir)],jumlah:true});
+    tempat.appendChild(jadual(['Tarikh','No.','Butiran','Kategori','Rujukan','Terimaan (RM)','Bayaran (RM)','Baki (RM)'], baris, ['','','','','','n','n','n']));
+    if(!r.baris.length) tempat.appendChild(el('p','lembut','Tiada transaksi diluluskan dalam tempoh ini.'));
+  }
+  MUAT.buku = function(){ if(!$('bDari').value){ var h=hariIni(); $('bDari').value = h.slice(0,8)+'01'; $('bHingga').value = h; } };
+  $('btnBuku').addEventListener('click', async function(){
+    if(!$('bAkaunS').value||!$('bDari').value||!$('bHingga').value){ mesej('ralat','Sila pilih akaun dan tempoh.'); return; }
+    var r = await klien.rpc('kew_buku_tunai',{p_akaun:$('bAkaunS').value,p_dari:$('bDari').value,p_hingga:$('bHingga').value});
+    if(r.error){ mesej('ralat',ralat(r.error)); return; }
+    bukuData = r.data; paparBuku(bukuData, $('hasilBuku'));
+  });
+  $('btnCetakBuku').addEventListener('click', function(){
+    if(!bukuData){ mesej('ralat','Sila papar buku tunai dahulu.'); return; }
+    var d = pengepala('BUKU TUNAI', null), w = document.createElement('div'); paparBuku(bukuData, w);
+    d.appendChild(w); d.appendChild(tandatangan('Disediakan oleh (Bendahari)','Disemak oleh (Pengerusi)','Tarikh')); cetakKandungan(d);
+  });
+
+  // ---- PENYATA ----
+  var penyataData = null;
+  $('pJenis').addEventListener('change', function(){ var j=this.value; $('bpBulan').classList.toggle('sembunyi', j!=='bulan'); $('bpTahun').classList.toggle('sembunyi', j!=='tahun'); $('bpDari').classList.toggle('sembunyi', j!=='julat'); $('bpHingga').classList.toggle('sembunyi', j!=='julat'); });
+  MUAT.penyata = function(){ var h = hariIni(); if(!$('pBulan').value) $('pBulan').value = h.slice(0,7); if(!$('pTahun').value) $('pTahun').value = h.slice(0,4); if(!$('pDari').value){ $('pDari').value = h.slice(0,4)+'-01-01'; $('pHingga').value = h; } };
+  function tempohPenyata(){
+    var j = $('pJenis').value;
+    if(j==='bulan'){ var b = $('pBulan').value; if(!b) return null; return [b+'-01', akhirBulan(+b.slice(0,4), +b.slice(5)), BLN[+b.slice(5)-1].toUpperCase()+' '+b.slice(0,4)]; }
+    if(j==='tahun'){ var y = $('pTahun').value; if(!y) return null; return [y+'-01-01', y+'-12-31', 'TAHUN '+y]; }
+    if(!$('pDari').value || !$('pHingga').value) return null; return [$('pDari').value, $('pHingga').value, tm($('pDari').value)+' HINGGA '+tm($('pHingga').value)];
+  }
+  function paparPenyata(r, tempat){
+    tempat.textContent='';
+    r.akaun.forEach(function(a){
+      var tj = a.terimaan.reduce(function(s,x){ return s+Number(x.jumlah); },0), bj = a.bayaran.reduce(function(s,x){ return s+Number(x.jumlah); },0);
+      tempat.appendChild(el('h3',null,a.nama));
+      var baris = [{sel:['Baki awal','',num(a.baki_awal)],jumlah:true}, {sel:['TERIMAAN','',''],jumlah:true}];
+      a.terimaan.forEach(function(x){ baris.push({sel:[x.kategori, num(x.jumlah), '']}); });
+      baris.push({sel:['Jumlah terimaan','',num(tj)],jumlah:true}, {sel:['BAYARAN','',''],jumlah:true});
+      a.bayaran.forEach(function(x){ baris.push({sel:[x.kategori, num(x.jumlah), '']}); });
+      baris.push({sel:['Jumlah bayaran','',num(bj)],jumlah:true});
+      if(Number(a.pindah_masuk)>0) baris.push({sel:['Pindahan masuk dari akaun lain','',num(a.pindah_masuk)]});
+      if(Number(a.pindah_keluar)>0) baris.push({sel:['Pindahan keluar ke akaun lain','','('+num(a.pindah_keluar)+')']});
+      baris.push({sel:['Baki akhir','',num(a.baki_akhir)],jumlah:true});
+      tempat.appendChild(jadual(['Butiran','RM','Jumlah (RM)'], baris, ['','n','n']));
+    });
+    var j = r.jumlah;
+    tempat.appendChild(el('h3',null,'Ringkasan semua akaun'));
+    tempat.appendChild(jadual(['Perkara','Jumlah (RM)'], [{sel:['Baki awal',num(j.baki_awal)]},{sel:['Jumlah terimaan',num(j.terimaan)]},{sel:['Jumlah bayaran','('+num(j.bayaran)+')']},{sel:['Baki akhir',num(j.baki_akhir)],jumlah:true}], ['','n']));
+    tempat.appendChild(el('p','lembut', r.bulan_ditutup ? 'Tempoh ini melibatkan bulan yang telah ditutup.' : 'Nota: tempoh ini mengandungi bulan yang belum ditutup, jadi angka masih boleh berubah.'));
+  }
+  $('btnPenyata').addEventListener('click', async function(){
+    var t = tempohPenyata(); if(!t){ mesej('ralat','Sila pilih tempoh.'); return; }
+    var r = await klien.rpc('kew_penyata',{p_dari:t[0],p_hingga:t[1]});
+    if(r.error){ mesej('ralat',ralat(r.error)); return; }
+    penyataData = {r:r.data, tajuk:t[2]}; paparPenyata(r.data, $('hasilPenyata'));
+  });
+  $('btnCetakPenyata').addEventListener('click', function(){
+    if(!penyataData){ mesej('ralat','Sila papar penyata dahulu.'); return; }
+    var d = pengepala('PENYATA TERIMAAN DAN BAYARAN', penyataData.tajuk), w = document.createElement('div'); paparPenyata(penyataData.r, w);
+    d.appendChild(w); var n = el('p',null,'Dijana daripada Portal Surau Al-Insyirah pada '+masaMY(penyataData.r.dijana_pada)+'.'); n.style.cssText='font-size:9pt;margin-top:8px'; d.appendChild(n);
+    d.appendChild(tandatangan('Disediakan oleh (Bendahari)','Disemak oleh (Pengerusi)','Diaudit oleh')); cetakKandungan(d);
+  });
+
+  // ---- PENYESUAIAN BANK ----
+  var yItems = [];
+  MUAT.bank = function(){ if(!$('yBulan').value){ var d = new Date(); d.setMonth(d.getMonth()-1); $('yBulan').value = d.toISOString().slice(0,7); } };
+  var JNS_Y = {deposit_transit:'Deposit dalam perjalanan (sudah direkod, belum dalam penyata bank)', cek_belum_tunai:'Cek belum ditunaikan (sudah dibayar, belum keluar dari bank)', lain_tambah:'Lain-lain: tambah kepada baki bank', lain_tolak:'Lain-lain: tolak daripada baki bank'};
+  function kiraY(buku){
+    var p = parseFloat($('yPenyata').value) || 0, s = p;
+    yItems.forEach(function(i){ var v = parseFloat(i.jumlah)||0; s += (i.jenis==='deposit_transit'||i.jenis==='lain_tambah') ? v : -v; });
+    var beza = Math.round((buku - s)*100)/100;
+    $('yDiselaras').textContent = rm(s); var b = $('yBeza'); b.textContent = beza===0 ? 'Seimbang (beza RM 0.00)' : 'Belum seimbang: beza '+rm(beza); b.style.color = beza===0 ? '#1d7a3a' : 'var(--merah)'; b.style.fontWeight='800';
+  }
+  function lukisY(d){
+    var w = $('hasilBank'); w.textContent='';
+    var bolehEdit = boleh('kewangan_rekod') && !d.ditutup;
+    var k = el('div','baris');
+    var b1 = el('div','baki'); b1.appendChild(el('small',null,'Baki buku surau pada '+tm(d.tarikh_akhir))); b1.appendChild(el('b',null,rm(d.baki_buku))); k.appendChild(b1); w.appendChild(k);
+    if(d.ditutup) w.appendChild(el('p','lembut','Bulan ini telah ditutup. Penyesuaian dikunci.'));
+    var l = el('label',null,'Baki pada penyata bank (RM)'); l.setAttribute('for','yPenyata'); w.appendChild(l);
+    var inp = document.createElement('input'); inp.id='yPenyata'; inp.type='number'; inp.step='0.01'; inp.value = d.wujud ? d.baki_penyata : ''; inp.disabled = !bolehEdit; w.appendChild(inp);
+    yItems = (d.items||[]).map(function(i){ return {jenis:i.jenis,keterangan:i.keterangan,jumlah:i.jumlah}; });
+    var senarai = document.createElement('div'); w.appendChild(senarai);
+    function lukisItem(){
+      senarai.textContent='';
+      yItems.forEach(function(it, idx){
+        var r = el('div','baris'); r.style.alignItems='end';
+        var s = document.createElement('select'); Object.keys(JNS_Y).forEach(function(kk){ var o=document.createElement('option'); o.value=kk; o.textContent=JNS_Y[kk]; s.appendChild(o); }); s.value = it.jenis; s.disabled=!bolehEdit;
+        s.addEventListener('change', function(){ it.jenis = s.value; kiraY(d.baki_buku); });
+        var t = document.createElement('input'); t.value = it.keterangan; t.maxLength=200; t.placeholder='Keterangan (contoh: Cek no. 001234)'; t.disabled=!bolehEdit; t.addEventListener('input', function(){ it.keterangan = t.value; });
+        var j = document.createElement('input'); j.type='number'; j.step='0.01'; j.min='0.01'; j.value = it.jumlah; j.disabled=!bolehEdit; j.addEventListener('input', function(){ it.jumlah = j.value; kiraY(d.baki_buku); });
+        [s,t,j].forEach(function(x){ var c = document.createElement('div'); c.appendChild(x); r.appendChild(c); });
+        if(bolehEdit){ var x = el('button','btn kecil bahaya','Buang'); x.type='button'; x.addEventListener('click', function(){ yItems.splice(idx,1); lukisItem(); kiraY(d.baki_buku); }); var c = document.createElement('div'); c.appendChild(x); r.appendChild(c); }
+        senarai.appendChild(r);
+      });
+    }
+    lukisItem();
+    if(bolehEdit){ var tb = el('button','btn','+ Tambah item penyesuaian'); tb.type='button'; tb.addEventListener('click', function(){ yItems.push({jenis:'cek_belum_tunai',keterangan:'',jumlah:''}); lukisItem(); }); w.appendChild(tb); }
+    var ring = el('div','t'); ring.appendChild(el('small',null,'Baki penyata bank selepas penyesuaian')); var dd = el('b',null,''); dd.id='yDiselaras'; ring.appendChild(dd); var bz = el('div',null,''); bz.id='yBeza'; ring.appendChild(bz); w.appendChild(ring);
+    inp.addEventListener('input', function(){ kiraY(d.baki_buku); }); kiraY(d.baki_buku);
+    var ct = el('label',null,'Catatan (pilihan)'); ct.setAttribute('for','yCatatan'); w.appendChild(ct);
+    var cat = document.createElement('input'); cat.id='yCatatan'; cat.maxLength=300; cat.value = d.catatan||''; cat.disabled=!bolehEdit; w.appendChild(cat);
+    if(d.wujud && d.dibuat_oleh) w.appendChild(el('p','lembut','Terakhir dikemas kini oleh '+d.dibuat_oleh+' ('+masaMY(d.dikemas_kini)+').'));
+    if(bolehEdit){
+      var sv = el('button','btn utama','Simpan penyesuaian'); sv.type='button';
+      sv.addEventListener('click', async function(){
+        var p = parseFloat(inp.value); if(isNaN(p)){ mesej('ralat','Sila isi baki pada penyata bank.'); return; }
+        for(var i=0;i<yItems.length;i++){ if(!(yItems[i].keterangan||'').trim() || !(parseFloat(yItems[i].jumlah)>0)){ mesej('ralat','Setiap item mesti ada keterangan dan jumlah.'); return; } }
+        var y = +$('yBulan').value.slice(0,4), m = +$('yBulan').value.slice(5);
+        sv.disabled = true;
+        var r = await klien.rpc('kew_simpan_penyesuaian',{p_akaun:$('yAkaun').value,p_tahun:y,p_bulan:m,p_baki_penyata:p,p_catatan:cat.value,p_items:yItems.map(function(i){ return {jenis:i.jenis,keterangan:i.keterangan.trim(),jumlah:parseFloat(i.jumlah)}; })});
+        sv.disabled = false;
+        if(r.error){ mesej('ralat',ralat(r.error)); return; }
+        mesej('ok','Penyesuaian disimpan.'); $('btnYPapar').click();
+      });
+      w.appendChild(sv);
+    }
+  }
+  $('btnYPapar').addEventListener('click', async function(){
+    if(!$('yAkaun').value || !$('yBulan').value){ mesej('ralat','Sila pilih akaun bank dan bulan. (Jika tiada akaun bank, tetapkan nama bank di Akaun & Kategori.)'); return; }
+    var r = await klien.rpc('kew_penyesuaian_butiran',{p_akaun:$('yAkaun').value,p_tahun:+$('yBulan').value.slice(0,4),p_bulan:+$('yBulan').value.slice(5)});
+    if(r.error){ mesej('ralat',ralat(r.error)); return; }
+    lukisY(r.data);
+  });
+
+  // ---- TUTUP BULAN ----
+  MUAT.tutup = async function(){
+    if(!$('tTahun').value) $('tTahun').value = hariIni().slice(0,4);
+    var r = await klien.rpc('kew_status_bulan',{p_tahun:+$('tTahun').value}), g = $('gBulan'); g.textContent='';
+    if(r.error){ g.appendChild(el('p','lembut','Gagal membaca.'+butiran(r.error))); return; }
+    var y = +$('tTahun').value, kini = hariIni();
+    r.data.forEach(function(b){
+      var d = el('div','bk'+(b.ditutup?' tutup':''));
+      d.appendChild(el('b',null,BLN[b.bulan-1]+' '+y)); d.appendChild(el('span','lencana '+(b.ditutup?'diluluskan':'menunggu'), b.ditutup?'Ditutup':'Terbuka'));
+      d.appendChild(el('small',null,b.transaksi+' transaksi diluluskan · '+b.menunggu+' belum selesai · '+b.penyesuaian+' penyesuaian bank'));
+      if(b.ditutup) d.appendChild(el('small',null,'Ditutup oleh '+(b.ditutup_oleh||'-')+' ('+masaMY(b.tarikh_tutup)+')'));
+      var aks = el('div','aks'); aks.style.marginTop='8px';
+      if(!b.ditutup && boleh('kewangan_lulus') && akhirBulan(y,b.bulan) < kini){
+        var bt = el('button','btn kecil emas','Tutup bulan'); bt.type='button'; bt.style.margin='0';
+        bt.addEventListener('click', async function(){
+          if(!confirm('Tutup '+BLN[b.bulan-1]+' '+y+'? Selepas ditutup, tiada transaksi pada bulan ini boleh diubah.')) return;
+          var c = prompt('Catatan penutupan (pilihan):',''); if(c===null) return;
+          var rr = await klien.rpc('kew_tutup_bulan',{p_tahun:y,p_bulan:b.bulan,p_catatan:c});
+          if(rr.error){ mesej('ralat',ralat(rr.error)); return; } mesej('ok',BLN[b.bulan-1]+' '+y+' ditutup.'); MUAT.tutup();
+        });
+        aks.appendChild(bt);
+      }
+      if(b.ditutup && SA){
+        var bs = el('button','btn kecil bahaya','Buka semula (Super Admin)'); bs.type='button'; bs.style.margin='0';
+        bs.addEventListener('click', async function(){
+          var s = prompt('Sebab membuka semula '+BLN[b.bulan-1]+' '+y+' (wajib, jelas, direkod dalam audit):',''); if(s===null) return;
+          var rr = await klien.rpc('kew_buka_semula',{p_tahun:y,p_bulan:b.bulan,p_sebab:s});
+          if(rr.error){ mesej('ralat',ralat(rr.error)); return; } mesej('ok','Bulan dibuka semula dan direkod dalam audit.'); MUAT.tutup();
+        });
+        aks.appendChild(bs);
+      }
+      d.appendChild(aks); g.appendChild(d);
+    });
+  };
+  $('tTahun').addEventListener('change', MUAT.tutup);
+
+  // ---- JEJAK AUDIT ----
+  var jejakData = [];
+  var TINDAKAN = {KEW_REKOD:'Rekod transaksi',KEW_UBAH:'Ubah transaksi',KEW_LULUS:'Lulus transaksi',KEW_TOLAK:'Tolak transaksi',KEW_BATAL:'Batal transaksi',KEW_LAMPIRAN_TAMBAH:'Tambah lampiran',KEW_LAMPIRAN_BUANG:'Buang lampiran',KEW_PENYESUAIAN:'Simpan penyesuaian bank',KEW_TUTUP_BULAN:'Tutup bulan',KEW_BUKA_SEMULA:'Buka semula bulan',INSERT:'Cipta',UPDATE:'Kemas kini',DELETE:'Padam'};
+  function paparJejak(tempat){
+    tempat.textContent='';
+    tempat.appendChild(jadual(['Masa','Oleh','Tindakan','Butiran'], jejakData.map(function(j){
+      var b = j.butiran||{}, t = [];
+      if(b.no) t.push(b.no); if(b.jumlah!=null) t.push(rm(b.jumlah)); if(b.tahun) t.push(String(b.bulan).padStart(2,'0')+'/'+b.tahun); if(b.sebab) t.push('Sebab: '+b.sebab); if(b.lajur_berubah) t.push('Lajur: '+b.lajur_berubah.join(', ')); if(b.status && b.status.baharu) t.push('Status: '+b.status.baharu);
+      return {sel:[masaMY(j.masa), (j.oleh||'Sistem')+(j.peranan?' ('+j.peranan+')':''), (TINDAKAN[j.tindakan]||j.tindakan)+' · '+j.jadual.replace('kew_',''), t.join(' · ')]};
+    })));
+  }
+  MUAT.jejak = async function(){
+    var r = await klien.rpc('kew_jejak',{p_had:300}); if(r.error){ $('hasilJejak').textContent='Gagal. '+ralat(r.error); return; }
+    jejakData = r.data||[]; paparJejak($('hasilJejak'));
+  };
+  $('btnCetakJejak').addEventListener('click', function(){ var d = pengepala('JEJAK AUDIT KEWANGAN', 'Dicetak pada '+masaMY(new Date())), w = document.createElement('div'); paparJejak(w); d.appendChild(w); cetakKandungan(d); });
+
+  // ---- AKAUN & KATEGORI (Super Admin) ----
+  var akEdit = null;
+  var JNS_A = {am:'Akaun Am',tabung:'Tabung',khas:'Akaun Khas',tunai:'Tunai'};
+  function resetAkaun(){ akEdit=null; $('fAkaun').reset(); $('aTajuk').textContent='Tambah akaun'; $('btnAkaunBatal').classList.add('sembunyi'); $('aBuka').value = hariIni(); $('aBaki').disabled=false; $('aBuka').disabled=false; }
+  MUAT.akaun = async function(){
+    await muatRujukan();
+    var s = $('senAkaun'); s.textContent='';
+    AK.forEach(function(a){
+      var d = el('div','t'), atas = el('div','atas'), k = document.createElement('div');
+      k.appendChild(el('span','no',a.nama)); k.appendChild(el('span','lencana',JNS_A[a.jenis])); if(!a.aktif) k.appendChild(el('span','lencana dibatalkan','Tidak aktif'));
+      k.appendChild(el('small',null,[a.bank?(a.bank+(a.no_akaun?' · '+a.no_akaun:'')):'Tiada akaun bank', 'Baki pembukaan '+rm(a.baki_buka)+' pada '+tm(a.tarikh_buka)].join(' · ')));
+      atas.appendChild(k);
+      var b = el('button','btn kecil','Edit'); b.type='button';
+      b.addEventListener('click', function(){
+        akEdit = a.id; $('aNama').value=a.nama; $('aJenis').value=a.jenis; $('aBank').value=a.bank||''; $('aNo').value=a.no_akaun||''; $('aBaki').value=a.baki_buka; $('aBuka').value=a.tarikh_buka; $('aUrut').value=a.urutan; $('aAktif').value=a.aktif?'1':'0';
+        $('aTajuk').textContent='Edit: '+a.nama; $('btnAkaunBatal').classList.remove('sembunyi'); $('fAkaun').scrollIntoView({behavior:'smooth'});
+      });
+      atas.appendChild(b); d.appendChild(atas); s.appendChild(d);
+    });
+    var sk = $('senKat'); sk.textContent='';
+    ['terimaan','bayaran'].forEach(function(j){
+      sk.appendChild(el('h3',null,JNS[j]));
+      KAT.filter(function(k){ return k.jenis===j; }).forEach(function(k){
+        var d = el('div','t'), atas = el('div','atas'); atas.appendChild(el('span',null,k.nama+(k.aktif?'':' (tidak aktif)')));
+        var b = el('button','btn kecil',k.aktif?'Nyahaktif':'Aktifkan'); b.type='button';
+        b.addEventListener('click', async function(){ var r = await klien.from('kew_kategori').update({aktif:!k.aktif}).eq('id',k.id); if(r.error){ mesej('ralat','Gagal.'+butiran(r.error)); return; } MUAT.akaun(); });
+        atas.appendChild(b); d.appendChild(atas); sk.appendChild(d);
+      });
+    });
+    if(!akEdit) resetAkaun();
+  };
+  $('btnAkaunBatal').addEventListener('click', resetAkaun);
+  $('fAkaun').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var o = {nama:$('aNama').value.trim(), jenis:$('aJenis').value, bank:$('aBank').value.trim()||null, no_akaun:$('aNo').value.trim()||null, baki_buka:parseFloat($('aBaki').value)||0, tarikh_buka:$('aBuka').value, urutan:parseInt($('aUrut').value,10)||100, aktif:$('aAktif').value==='1'};
+    if(o.nama.length<2 || !o.tarikh_buka){ mesej('ralat','Sila isi nama akaun dan tarikh pembukaan.'); return; }
+    var r = akEdit ? await klien.from('kew_akaun').update(o).eq('id',akEdit) : await klien.from('kew_akaun').insert(o);
+    if(r.error){ mesej('ralat',ralat(r.error)); return; }
+    mesej('ok','Akaun disimpan.'); akEdit=null; MUAT.akaun();
+  });
+  $('fKat').addEventListener('submit', async function(e){
+    e.preventDefault(); var n = $('kNama').value.trim(); if(n.length<2){ mesej('ralat','Sila isi nama kategori.'); return; }
+    var r = await klien.from('kew_kategori').insert({jenis:$('kJenis').value,nama:n}); if(r.error){ mesej('ralat',ralat(r.error)); return; }
+    $('kNama').value=''; mesej('ok','Kategori ditambah.'); MUAT.akaun();
+  });
+
+  // ---- Mula ----
+  async function muat(){
+    var s = (await klien.auth.getSession()).data.session;
+    if(!s){ paparan('pLog'); return; }
+    uid = s.user.id;
+    var pf = await klien.from('profiles').select('peranan').eq('id', uid).maybeSingle();
+    SA = !!(pf.data && pf.data.peranan==='super_admin');
+    var kb = await klien.rpc('kebenaran_saya'); KB = kb.data || {};
+    if(!SA && !(KB.kewangan_lihat || KB.kewangan_rekod || KB.kewangan_lulus)){ paparan('pTolak'); return; }
+    paparan('pApp');
+    if(boleh('kewangan_rekod')) $('btnBaru').classList.remove('sembunyi');
+    if(boleh('kewangan_lulus')) $('tabJejak').classList.remove('sembunyi');
+    if(SA) $('tabAkaun').classList.remove('sembunyi');
+    await muatRujukan();
+    var h = location.hash.replace('#',''); bukaTab(['transaksi','buku','penyata','bank','tutup','jejak','akaun'].indexOf(h)>=0 ? h : 'ringkasan');
+  }
+  muat();
+})();
+</script>
+</body>
+</html>
