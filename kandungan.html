@@ -173,6 +173,13 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
     <!-- PENGUMUMAN -->
     <section id="t-pengumuman" class="sembunyi">
       <div class="kad">
+        <h2>Paparan ceramah &amp; aktiviti di laman utama</h2>
+        <div class="baris"><div><label for="pMod">Tempoh yang dipaparkan kepada orang awam</label>
+          <select id="pMod"><option value="sebulan">Sebulan sahaja (30 hari akan datang)</option><option value="semua">Semua yang dijadualkan</option></select></div></div>
+        <button type="button" class="btn utama" id="btnMod">Simpan tetapan paparan</button>
+        <p class="lembut" style="margin-top:8px">Tidak melibatkan pengumuman biasa. Hanya ceramah dan aktiviti.</p>
+      </div>
+      <div class="kad">
         <h2 id="pTajuk">Tambah pengumuman / ceramah</h2>
         <form id="fP" autocomplete="off">
           <div class="baris">
@@ -507,6 +514,17 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
       a.appendChild(be); a.appendChild(bp); d.appendChild(a); b.appendChild(d);
     });
   }
+  $('btnMod').addEventListener('click', async function(){
+    $('btnMod').disabled = true;
+    var r = await klien.from('tetapan_surau').upsert({kunci:'paparan_ceramah', nilai:$('pMod').value},{onConflict:'kunci'});
+    $('btnMod').disabled = false;
+    if(r.error){ mesej('ralat','Gagal menyimpan.'+butiran(r.error)); return; }
+    mesej('ok','Tetapan paparan disimpan: '+($('pMod').value==='semua'?'semua yang dijadualkan':'sebulan sahaja')+'.');
+  });
+  async function muatMod(){
+    var r = await klien.from('tetapan_surau').select('nilai').eq('kunci','paparan_ceramah').maybeSingle();
+    $('pMod').value = (r.data && r.data.nilai) || 'sebulan';
+  }
   $('btnPBatal').addEventListener('click', resetP);
   $('fP').addEventListener('submit', async function(e){
     e.preventDefault();
@@ -607,7 +625,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
     sel.value = zon; if(sel.value!==zon) sel.value='SGR03';
     $('zonSemasa').textContent = 'Zon paparan semasa: '+sel.value;
     $('bulan').value = bulanSemasa();
-    if(bolehTab.indexOf('solat')>=0) await muatDB(); if(bolehTab.indexOf('jawatankuasa')>=0) await muatJ(); if(bolehTab.indexOf('kutipan')>=0) await muatK(); if(bolehTab.indexOf('pengumuman')>=0) await muatP();
+    if(bolehTab.indexOf('solat')>=0) await muatDB(); if(bolehTab.indexOf('jawatankuasa')>=0) await muatJ(); if(bolehTab.indexOf('kutipan')>=0) await muatK(); if(bolehTab.indexOf('pengumuman')>=0) await muatP(); await muatMod();
   }
   muat();
 })();
