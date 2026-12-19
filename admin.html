@@ -70,6 +70,11 @@ dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
       <div><b id="n3">0</b><span>Diluluskan</span></div>
       <div><b id="n4">0</b><span>Ditolak</span></div>
     </div>
+    <div id="kTuntutan" class="item sembunyi">
+      <h3><span>Tuntutan akaun (ahli import)</span></h3>
+      <p class="lembut" style="margin-top:4px">Pengguna menuntut rekod import dengan No. MyKad. Sahkan identiti mereka dahulu (contoh: tanya nama dan 4 digit akhir MyKad secara berasingan) sebelum meluluskan.</p>
+      <div id="senaraiTuntutan"></div>
+    </div>
     <div class="tab" id="tab"></div>
     <div id="senarai"></div>
   </div>
@@ -105,6 +110,7 @@ dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
     $('hPengguna').textContent = (per==='super_admin'?'Super Admin':'AJK') + ' · ' + (sesi.user.email||'');
     paparan('pAdmin');
     await muatSenarai();
+    await muatTuntutan();
   }
 
   async function muatSenarai(){
@@ -119,6 +125,35 @@ dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
     $('n3').textContent = k(['diluluskan']);
     $('n4').textContent = k(['ditolak']);
     lukisTab(); lukis();
+  }
+
+  async function muatTuntutan(){
+    var r=await klien.from('tuntutan_akaun')
+      .select('id,created_at,user_id,ahli:ahli_kariah(nama_penuh,no_mykad_akhir4),pengguna:profiles!tuntutan_akaun_user_id_fkey(emel,nama_paparan)')
+      .eq('status','menunggu').order('created_at');
+    var k=$('senaraiTuntutan'); k.textContent='';
+    if(r.error){ $('kTuntutan').classList.add('sembunyi'); return; }
+    if(!r.data.length){ $('kTuntutan').classList.add('sembunyi'); return; }
+    $('kTuntutan').classList.remove('sembunyi');
+    r.data.forEach(function(t){
+      var a=t.ahli||{}, p=t.pengguna||{}, d=el('div','catatan');
+      d.appendChild(el('div',null,'Rekod: '+(a.nama_penuh||'-')+' (MyKad ********'+(a.no_mykad_akhir4||'----')+')'));
+      d.appendChild(el('div',null,'Dituntut oleh akaun: '+(p.emel||'-')+(p.nama_paparan?' · '+p.nama_paparan:'')));
+      var ak=el('div','aksi');
+      [['Luluskan pautan','lulus',true],['Tolak','tolak',false]].forEach(function(x){
+        var b=el('button',x[1],x[0]); b.type='button';
+        b.addEventListener('click',async function(){
+          if(!window.confirm(x[2]?'Pautkan rekod ini dengan akaun tersebut?':'Tolak tuntutan ini?')) return;
+          b.disabled=true;
+          var u=await klien.rpc('putuskan_tuntutan',{p_id:t.id,p_lulus:x[2]});
+          b.disabled=false;
+          if(u.error){ mesej('ralat',(u.error.code==='42501'||u.error.code==='22023')?u.error.message:'Tidak berjaya.'+butiran(u.error)); return; }
+          await muatTuntutan(); mesej('ok',x[2]?'Rekod berjaya dipautkan.':'Tuntutan ditolak.');
+        });
+        ak.appendChild(b);
+      });
+      d.appendChild(ak); k.appendChild(d);
+    });
   }
 
   function lukisTab(){

@@ -77,6 +77,13 @@ dl.maklumat dd{font-weight:600;word-break:break-word}
   <div id="pBorang" class="kad sembunyi">
     <h1>Pendaftaran Ahli Kariah</h1>
     <p class="lembut" style="margin-top:6px">Lengkapkan maklumat di bawah. Nombor MyKad tidak disimpan dalam bentuk penuh; hanya 4 digit terakhir dipaparkan dan selebihnya disimpan sebagai kod pengesanan pendua.</p>
+    <details id="dTuntut" style="margin-top:16px;border:1px solid var(--garis);border-radius:10px;padding:12px 14px;background:var(--hijau-cair)">
+      <summary style="cursor:pointer;font-weight:600;color:var(--hijau-tua)">Sudah didaftarkan oleh AJK? Tuntut rekod anda</summary>
+      <p class="lembut" style="margin-top:8px">Jika nama anda sudah ada dalam senarai ahli surau, masukkan No. MyKad. AJK akan mengesahkan dan memautkan rekod itu ke akaun ini. Anda tidak perlu mendaftar semula.</p>
+      <label for="fTuntutIc">No. MyKad (12 digit)</label>
+      <input id="fTuntutIc" type="text" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="contoh: 900101015555">
+      <button class="btn hijau" type="button" id="btnTuntut">Hantar tuntutan</button>
+    </details>
     <form id="borang" novalidate>
       <div class="grid">
         <div class="penuh"><label for="fNama">Nama penuh (seperti dalam MyKad)</label><input id="fNama" type="text" maxlength="150" autocomplete="name" required></div>
@@ -229,6 +236,18 @@ dl.maklumat dd{font-weight:600;word-break:break-word}
     $('fIc').value = '';
     await muat();
     mesej('ok', 'Permohonan berjaya dihantar. No. rujukan: ' + (r.data && r.data.no_rujukan ? r.data.no_rujukan : '-'));
+  });
+
+  $('btnTuntut').addEventListener('click', async function(){
+    kosongMesej();
+    var ic=$('fTuntutIc').value.replace(/[^0-9]/g,'');
+    if(ic.length!==12){ mesej('ralat','No. MyKad mesti 12 digit.'); return; }
+    var b=$('btnTuntut'); b.disabled=true;
+    var r=await klien.rpc('tuntut_rekod',{p_no_mykad:ic});
+    b.disabled=false;
+    if(r.error){ mesej('ralat',(r.error.code==='42501'||r.error.code==='22023'||r.error.code==='55000')?r.error.message:'Tidak berjaya. Sila cuba lagi.'+butiran(r.error)); return; }
+    $('fTuntutIc').value='';
+    mesej('ok',(r.data&&r.data.mesej)||'Permintaan diterima.');
   });
 
   $('btnSegar').addEventListener('click', muat);
