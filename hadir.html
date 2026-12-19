@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekod Kehadiran | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#0b4d36">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--hijau-tua:#073b29;--hijau:#0b4d36;--hijau-cair:#e8f3ee;--emas:#c9a227;--emas-cair:#f6edcc;--latar:#f5f8f6;--teks:#1b2b24;--lembut:#5a6b63;--garis:#dce6e0;--merah:#a12a2a;--merah-cair:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--hijau-tua);color:var(--teks);line-height:1.5;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.kad{background:#fff;border-top:6px solid var(--emas);border-radius:16px;padding:28px 22px;width:100%;max-width:440px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+h1{font-size:1.25rem;color:var(--hijau)}
+.kecil{color:var(--lembut);font-size:.9rem;margin-top:4px}
+.ikon{font-size:3rem;margin:10px 0}
+.btn{display:inline-block;margin-top:18px;padding:13px 22px;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.hijau{background:var(--hijau);color:#fff}
+.ok h1{color:#0b5a38}.ralat h1{color:var(--merah)}
+</style>
+</head>
+<body>
+<div class="kad" id="kad"><div class="ikon">⏳</div><h1>Memproses...</h1></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var cfg = window.SURAU_CONFIG || {};
+  var kad = document.getElementById('kad');
+  function papar(ikon,tajuk,teks,pautan){
+    kad.textContent='';
+    var i=document.createElement('div'); i.className='ikon'; i.textContent=ikon; kad.appendChild(i);
+    var h=document.createElement('h1'); h.textContent=tajuk; kad.appendChild(h);
+    if(teks){ var p=document.createElement('p'); p.className='kecil'; p.textContent=teks; kad.appendChild(p); }
+    (pautan||[]).forEach(function(l){ var a=document.createElement('a'); a.className='btn '+(l[2]||''); a.href=l[1]; a.textContent=l[0]; a.style.marginRight='6px'; kad.appendChild(a); });
+  }
+  function butiran(e){ return e ? ' [Butiran teknikal: ' + [e.status,e.code,(e.message||'').slice(0,160)].filter(Boolean).join(' | ') + ']' : ''; }
+  if(!cfg.SUPABASE_URL || !window.supabase){ papar('⚠️','Sambungan tidak tersedia','Cuba lagi sebentar.'); return; }
+  var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+
+  var m = location.hash.match(/[#&]t=([0-9a-f]{48})/i);
+  var token = m ? m[1] : null;
+  if(!token){ papar('❓','Kod QR tidak lengkap','Sila imbas semula kod QR yang dipaparkan oleh AJK.'); return; }
+
+  (async function(){
+    var s=await klien.auth.getSession();
+    if(!s.data.session){
+      papar('🔐','Sila log masuk dahulu','Selepas log masuk, imbas semula kod QR untuk merekod kehadiran.',[['Log masuk','log-masuk.html']]);
+      return;
+    }
+    var r=await klien.rpc('rekod_kehadiran_qr',{p_token:token});
+    history.replaceState(null,'',location.pathname);
+    if(r.error){
+      var msg=(r.error.code==='42501'||r.error.code==='22023')?r.error.message:'Tidak berjaya. Sila cuba lagi.'+butiran(r.error);
+      kad.className='kad ralat'; papar('❌','Kehadiran tidak direkod',msg,[['Laman utama','index.html','hijau']]); return;
+    }
+    kad.className='kad ok';
+    if(r.data && r.data.sudah_direkod_sebelum_ini) papar('✅','Kehadiran anda sudah direkod','Tiada tindakan lanjut diperlukan. Terima kasih.',[['Laman utama','index.html','hijau']]);
+    else papar('✅','Kehadiran berjaya direkod','Terima kasih kerana hadir.',[['Laman utama','index.html','hijau']]);
+  })();
+})();
+</script>
+</body>
+</html>
