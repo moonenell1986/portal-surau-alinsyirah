@@ -259,7 +259,7 @@ footer a:hover{color:#fff}
 .carta-jk .g-biro .kotak{border-top-color:#0a9a8e}
 .carta-jk .g-ajk .kotak{border-top-color:#9cc9c4;min-height:70px}
 .carta-jk .g-ajk .kotak small{color:#5b7a75}
-.carta-jk .kotak.kosong{background:#fafcfb;border-style:dashed;border-top-style:dashed;box-shadow:none}
+.carta-jk .kotak.kosong{background:#fafcfb;border-style:dashed;border-top:1.5px dashed #b9cfcb;box-shadow:none}
 .carta-jk .kotak.kosong b{color:#8aa09b;font-weight:600;font-style:italic}
 .susun-komuniti{display:grid;gap:24px}
 .grid-minggu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
@@ -635,10 +635,10 @@ footer a:hover{color:#fff}
     var ac = [su,be].filter(function(l){ return l.length; }).map(function(l){
       return l.filter(function(o){ return !o.pen; }).map(function(o){ return it(o.x,''); }).concat(l.filter(function(o){ return o.pen; }).map(function(o){ return it(o.x,'kecil'); }));
     });
-    if(ac.length) G.push({gaya:'admin', label:'Setiausaha & Bendahari', baris:[ac]});
-    if(pegOrd.length) G.push({gaya:'pegawai', label:'Pegawai Surau', baris:[pegOrd.map(function(k){ return pegawai[k].map(function(x){ return it(x,''); }); })]});
-    if(biroOrd.length) G.push({gaya:'biro', label:'Biro & Wakil', baris:[biroOrd.map(function(k){ return biro[k].map(function(x){ return it(x,''); }); })]});
-    if(ajk.length) G.push({gaya:'ajk', label:'Ahli Jawatankuasa', baris:[ajk.map(function(x){ return [it(x,'')]; })]});
+    if(ac.length) G.push({gaya:'admin', label:'', baris:[ac]});
+    if(pegOrd.length) G.push({gaya:'pegawai', label:'', baris:[pegOrd.map(function(k){ return pegawai[k].map(function(x){ return it(x,''); }); })]});
+    if(biroOrd.length) G.push({gaya:'biro', label:'', baris:[biroOrd.map(function(k){ return biro[k].map(function(x){ return it(x,''); }); })]});
+    if(ajk.length) G.push({gaya:'ajk', label:'', baris:[ajk.map(function(x){ return [it(x,'')]; })]});
     return G;
   }
   function binaCanvasCarta(a, logoSrc, cb){

@@ -432,10 +432,10 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
     var ac = [su,be].filter(function(l){ return l.length; }).map(function(l){
       return l.filter(function(o){ return !o.pen; }).map(function(o){ return it(o.x,''); }).concat(l.filter(function(o){ return o.pen; }).map(function(o){ return it(o.x,'kecil'); }));
     });
-    if(ac.length) G.push({gaya:'admin', label:'Setiausaha & Bendahari', baris:[ac]});
-    if(pegOrd.length) G.push({gaya:'pegawai', label:'Pegawai Surau', baris:[pegOrd.map(function(k){ return pegawai[k].map(function(x){ return it(x,''); }); })]});
-    if(biroOrd.length) G.push({gaya:'biro', label:'Biro & Wakil', baris:[biroOrd.map(function(k){ return biro[k].map(function(x){ return it(x,''); }); })]});
-    if(ajk.length) G.push({gaya:'ajk', label:'Ahli Jawatankuasa', baris:[ajk.map(function(x){ return [it(x,'')]; })]});
+    if(ac.length) G.push({gaya:'admin', label:'', baris:[ac]});
+    if(pegOrd.length) G.push({gaya:'pegawai', label:'', baris:[pegOrd.map(function(k){ return pegawai[k].map(function(x){ return it(x,''); }); })]});
+    if(biroOrd.length) G.push({gaya:'biro', label:'', baris:[biroOrd.map(function(k){ return biro[k].map(function(x){ return it(x,''); }); })]});
+    if(ajk.length) G.push({gaya:'ajk', label:'', baris:[ajk.map(function(x){ return [it(x,'')]; })]});
     return G;
   }
   function binaCanvasCarta(a, logoSrc, cb){
