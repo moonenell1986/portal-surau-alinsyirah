@@ -16,8 +16,9 @@ header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas
 .bar a,.bar button{color:#dcebe3;font:inherit;font-size:.88rem;text-decoration:none;background:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px;cursor:pointer}
 main{max-width:1000px;margin:0 auto;padding:22px 16px 56px}
 .menu-tetapan{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:0 0 12px;background:var(--latar,#f4f9f8);-webkit-overflow-scrolling:touch}
-.menu-tetapan a{flex:none;white-space:nowrap;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--garis);color:var(--hijau-tua);font-weight:700;font-size:.88rem;text-decoration:none;box-shadow:0 2px 6px rgba(7,59,41,.06)}
+.menu-tetapan a{display:inline-flex;align-items:center;gap:7px;flex:none;white-space:nowrap;padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--garis);color:var(--hijau-tua);font-weight:700;font-size:.88rem;text-decoration:none;box-shadow:0 2px 6px rgba(7,59,41,.06)}
 .menu-tetapan a:hover,.menu-tetapan a.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.menu-tetapan svg{width:17px;height:17px;flex:none}
 .kad[id^="s-"]{scroll-margin-top:70px}
 .kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:20px 18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
 h1{font-size:1.25rem;color:var(--hijau)}h2{font-size:1.05rem;color:var(--hijau-tua);margin-bottom:6px}
@@ -42,6 +43,10 @@ table{border-collapse:collapse;width:100%;font-size:.85rem}
 th,td{border-bottom:1px solid var(--garis);padding:5px 6px;text-align:left;white-space:nowrap}
 th{color:var(--lembut);font-weight:600}
 td input{padding:5px 6px;font-size:.85rem;min-width:92px}
+.hasil-akaun{margin-top:14px;border:2px solid var(--emas);background:var(--emas-cair);border-radius:12px;padding:14px}
+.hasil-akaun b,.hasil-akaun small{display:block}
+.hasil-akaun code{display:block;font-size:1.15rem;font-weight:700;letter-spacing:1px;background:#fff;border:1px dashed var(--hijau);border-radius:8px;padding:10px;margin:6px 0;word-break:break-all;user-select:all}
+.hasil-akaun .amaran{color:var(--merah);font-size:.85rem;font-weight:600;margin-top:8px}
 .item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid var(--garis);border-radius:10px;padding:11px 13px;margin-top:8px}
 .item b{color:var(--hijau-tua)}.item small{display:block;color:var(--lembut)}
 .item .aks button{font:inherit;font-size:.8rem;padding:6px 11px;border-radius:8px;border:1px solid var(--garis);background:#fff;cursor:pointer;margin-left:6px}
@@ -66,9 +71,23 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
 
   <div id="pApp" class="sembunyi">
     <nav class="menu-tetapan" aria-label="Menu tetapan">
-      <a href="#s-lantik">👤 Lantik AJK</a><a href="#s-senarai">📋 Senarai AJK</a><a href="#s-kebenaran">🔐 Kebenaran</a><a href="#s-hubungan">☎️ Hubungan</a><a href="#s-sosial">🌐 Media sosial</a><a href="#s-infaq">💚 Infaq</a>
+      <a href="#s-cipta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c0-3.8 3-6.2 6.5-6.2M18 14v6M15 17h6"/></svg> Cipta akaun AJK</a><a href="#s-lantik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c0-4 3.3-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg> Lantik AJK</a><a href="#s-senarai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg> Senarai AJK</a><a href="#s-kebenaran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg> Kebenaran</a><a href="#s-hubungan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Hubungan</a><a href="#s-sosial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4 5.6 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.6-4-9s1.2-6.4 4-9z"/></svg> Media sosial</a><a href="#s-infaq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.6c0 5.6-7.5 10.2-7.5 10.2z"/></svg> Infaq</a>
     </nav>
     <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
+
+    <div class="kad" id="s-cipta">
+      <h2>Cipta akaun AJK baharu</h2>
+      <p class="lembut">Isi maklumat AJK. Sistem mencipta akaun log masuk dan memberi <b>kata laluan sementara</b> sekali sahaja. Serahkan e-mel dan kata laluan itu kepada AJK; dia akan diminta menukar kata laluan semasa log masuk pertama, dan boleh mengemas kini profilnya di <b>Akaun Saya</b>.</p>
+      <form id="fCipta" autocomplete="off" novalidate>
+        <div class="baris">
+          <div><label for="cNama">Nama AJK</label><input id="cNama" maxlength="100" placeholder="Nama penuh"></div>
+          <div><label for="cEmel">E-mel (ID log masuk)</label><input id="cEmel" type="email" maxlength="120" inputmode="email" placeholder="nama@contoh.com"></div>
+          <div><label for="cTel">No. telefon (pilihan)</label><input id="cTel" maxlength="20" inputmode="tel" placeholder="0123456789"></div>
+        </div>
+        <button class="btn utama" type="submit" id="btnCipta">Cipta akaun AJK</button>
+      </form>
+      <div id="hasilCipta" class="hasil-akaun sembunyi" role="status"></div>
+    </div>
 
     <div class="kad" id="s-lantik">
       <h2>Lantik AJK daripada senarai ahli</h2>
@@ -104,7 +123,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     </div>
 
     <div class="kad" id="s-sosial">
-      <h2>🌐 Media sosial surau</h2>
+      <h2>Media sosial surau</h2>
       <p class="lembut">Masukkan pautan penuh (bermula dengan https://). Tandakan <b>Papar</b> untuk menunjukkannya di bahagian Hubungi pada laman utama. Yang tidak ditanda akan disembunyikan.</p>
       <form id="fSosial" autocomplete="off"><div id="senaraiSosial"></div>
         <button class="btn utama" type="submit" id="btnSosial">Simpan media sosial</button>
@@ -160,7 +179,12 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
           if(r2.error){ mesej('ralat','Gagal.'+butiran(r2.error)); return; }
           mesej('ok','AJK dibuang.'); muatAjk();
         });
-        ak.appendChild(b); d.appendChild(ak);
+        var br = el('button',null,'Set semula kata laluan'); br.type='button';
+        br.addEventListener('click', function(){
+          if(!confirm('Set semula kata laluan '+(x.nama||x.emel)+'? Kata laluan lama tidak boleh digunakan lagi.')) return;
+          panggilAkaun({tindakan:'set_semula', user_id:x.id}, br);
+        });
+        ak.appendChild(br); ak.appendChild(b); d.appendChild(ak);
       }
       a.appendChild(d);
     });
@@ -178,6 +202,41 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     });
   }
 
+
+  function paparKataLaluan(h, tajuk){
+    var b = $('hasilCipta'); b.textContent=''; b.classList.remove('sembunyi');
+    b.appendChild(el('b',null,tajuk));
+    b.appendChild(el('small',null,'E-mel (ID log masuk):')); b.appendChild(el('code',null,h.emel));
+    b.appendChild(el('small',null,'Kata laluan sementara:')); b.appendChild(el('code',null,h.kata_laluan));
+    var s = el('button','btn','Salin e-mel & kata laluan'); s.type='button';
+    s.addEventListener('click', function(){
+      var t = 'Log masuk portal Surau Al-Insyirah\nE-mel: '+h.emel+'\nKata laluan sementara: '+h.kata_laluan+'\nSila tukar kata laluan selepas log masuk.';
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ s.textContent='Disalin'; }, function(){ s.textContent='Salin gagal, salin secara manual'; });
+    });
+    b.appendChild(s);
+    b.appendChild(el('p','amaran','Kata laluan ini dipaparkan SEKALI sahaja dan tidak disimpan. Jika hilang, gunakan "Set semula kata laluan". Jangan hantar di kumpulan WhatsApp awam.'));
+    b.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  async function panggilAkaun(badan, btn){
+    if(btn) btn.disabled = true;
+    var r = await klien.functions.invoke('cipta-ajk', {body: badan}), ralat = null, data = r.data;
+    if(r.error){
+      ralat = 'Gagal menghubungi fungsi pelayan. Pastikan fungsi "cipta-ajk" sudah dipasang di Supabase.';
+      try{ if(r.error.context && r.error.context.json){ var j = await r.error.context.json(); if(j && j.ralat) ralat = j.ralat; } }catch(e){}
+    } else if(!data || !data.ok){ ralat = (data && data.ralat) || 'Gagal.'; }
+    if(btn) btn.disabled = false;
+    if(ralat){ mesej('ralat', ralat); return false; }
+    paparKataLaluan(data, badan.tindakan==='cipta' ? 'Akaun AJK berjaya dicipta' : 'Kata laluan sementara baharu');
+    muatAjk(); return true;
+  }
+  $('fCipta').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var nama=$('cNama').value.trim(), emel=$('cEmel').value.trim().toLowerCase(), tel=$('cTel').value.trim();
+    if(nama.length<3){ mesej('ralat','Sila isi nama AJK (sekurang-kurangnya 3 huruf).'); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emel)){ mesej('ralat','E-mel tidak sah.'); return; }
+    if(tel && !/^[0-9+ -]{8,20}$/.test(tel)){ mesej('ralat','No. telefon tidak sah.'); return; }
+    if(await panggilAkaun({tindakan:'cipta', nama:nama, emel:emel, telefon:tel}, $('btnCipta'))){ $('fCipta').reset(); }
+  });
   var tmr = null;
   $('cari').addEventListener('input', function(){
     clearTimeout(tmr); var q = this.value.trim();

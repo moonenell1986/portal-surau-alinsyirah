@@ -27,7 +27,9 @@ h2{font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--le
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .grid a{display:block;background:#fff;border:1px solid var(--garis);border-radius:12px;padding:16px;text-decoration:none;color:inherit;transition:.15s}
 .grid a:hover{border-color:var(--emas);transform:translateY(-2px);box-shadow:0 6px 18px rgba(7,59,41,.1)}
-.grid .ik{font-size:1.5rem}.grid b{display:block;color:var(--hijau-tua);margin-top:4px}.grid span{font-size:.82rem;color:var(--lembut)}
+.grid .ik{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--hijau-tua),var(--hijau));color:#fff;display:grid;place-items:center;margin-bottom:6px;transition:transform .2s}
+.grid .ik svg{width:25px;height:25px}
+.grid a:hover .ik{transform:scale(1.07)}.grid b{display:block;color:var(--hijau-tua);margin-top:4px}.grid span{font-size:.82rem;color:var(--lembut)}
 .btn{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font-weight:700;text-decoration:none}
 .sembunyi{display:none}
 @media (max-width:760px){.grid{grid-template-columns:1fr 1fr}}
@@ -62,25 +64,26 @@ h2{font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--le
 
     <h2>Keahlian</h2>
     <div class="grid">
-      <a href="admin.html" data-k="semak_permohonan"><div class="ik">📋</div><b>Semakan Permohonan</b><span>Lulus / tolak pendaftaran dan permintaan ahli</span></a>
-      <a href="rekod.html"><div class="ik">👥</div><b>Rekod Ahli</b><span>Cari, lihat dan kemas kini maklumat</span></a>
-      <a href="import.html" id="lImport" class="sembunyi"><div class="ik">📥</div><b>Import Ahli</b><span>Super Admin sahaja</span></a>
+      <a href="admin.html" data-k="semak_permohonan"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></div><b>Semakan Permohonan</b><span>Lulus / tolak pendaftaran dan permintaan ahli</span></a>
+      <a href="rekod.html"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.5.2 4.5 2 4.5 5"/></svg></div><b>Rekod Ahli</b><span>Cari, lihat dan kemas kini maklumat</span></a>
+      <a href="import.html" id="lImport" class="sembunyi"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10.5l5 5 5-5"/><path d="M4 16v2.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V16"/></svg></div><b>Import Ahli</b><span>Super Admin sahaja</span></a>
     </div>
 
     <h2>Kandungan laman utama</h2>
     <div class="grid">
-      <a href="kandungan.html#solat" data-k="solat"><div class="ik">🕌</div><b>Waktu Solat</b><span>Pilih zon dan kemas kini waktu</span></a>
-      <a href="kandungan.html#jawatankuasa" data-k="jawatankuasa"><div class="ik">🧑‍🤝‍🧑</div><b>Jawatankuasa</b><span>Pengerusi, setiausaha, imam dan lain-lain</span></a>
-      <a href="kandungan.html#pengumuman" data-k="pengumuman"><div class="ik">📢</div><b>Pengumuman &amp; Ceramah</b><span>Tambah pengumuman, ceramah dan aktiviti</span></a>
-      <a href="kandungan.html#kutipan" data-k="kutipan"><div class="ik">💰</div><b>Kutipan Jumaat &amp; Hari Raya</b><span>Dashboard statistik dan rekod kutipan</span></a>
+      <a href="kandungan.html#solat" data-k="solat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-8a8 8 0 0 1 16 0v8"/><path d="M12 5V2M10.5 3.5h3"/><path d="M9 21v-4a3 3 0 0 1 6 0v4M2 21h20"/></svg></div><b>Waktu Solat</b><span>Pilih zon dan kemas kini waktu</span></a>
+      <a href="kandungan.html#jawatankuasa" data-k="jawatankuasa"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.3"/><circle cx="5" cy="17" r="2.3"/><circle cx="19" cy="17" r="2.3"/><path d="M12 7v4M12 11l-6 4M12 11l6 4"/></svg></div><b>Jawatankuasa</b><span>Pengerusi, setiausaha, imam dan lain-lain</span></a>
+      <a href="kandungan.html#pengumuman" data-k="pengumuman"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h2l8 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg></div><b>Pengumuman &amp; Ceramah</b><span>Tambah pengumuman, ceramah dan aktiviti</span></a>
+      <a href="kandungan.html#kutipan" data-k="kutipan"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h11v4"/><path d="M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor"/></svg></div><b>Kutipan Jumaat &amp; Hari Raya</b><span>Dashboard statistik dan rekod kutipan</span></a>
     </div>
 
     <h2>Aktiviti &amp; sistem</h2>
     <div class="grid">
-      <a href="mesyuarat.html" data-k="mesyuarat"><div class="ik">🗓️</div><b>Mesyuarat &amp; Kehadiran</b><span>Jana kod QR kehadiran</span></a>
-      <a href="tetapan.html" id="lTetapan" class="sembunyi"><div class="ik">⚙️</div><b>Tetapan</b><span>Lantik AJK, QR &amp; akaun infaq (Super Admin)</span></a>
-      <a href="superadmin.html" id="lSuper" class="sembunyi"><div class="ik">🛡️</div><b>Super Admin</b><span>Peranan pengguna dan log audit</span></a>
-      <a href="index.html"><div class="ik">🏠</div><b>Laman Utama</b><span>Lihat paparan orang ramai</span></a>
+      <a href="mesyuarat.html" data-k="mesyuarat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17.5h2"/></svg></div><b>Mesyuarat &amp; Kehadiran</b><span>Jana kod QR kehadiran</span></a>
+      <a href="tetapan.html" id="lTetapan" class="sembunyi"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></div><b>Tetapan</b><span>Lantik AJK, kebenaran, hubungan, media sosial &amp; infaq (Super Admin)</span></a>
+      <a href="superadmin.html" id="lSuper" class="sembunyi"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.7 12l2.5 2.5 4.2-4.6"/></svg></div><b>Super Admin</b><span>Peranan pengguna dan log audit</span></a>
+      <a href="akaun.html"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4 3.3-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/></svg></div><b>Akaun Saya</b><span>Edit profil, e-mel &amp; kata laluan</span></a>
+      <a href="index.html"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></div><b>Laman Utama</b><span>Lihat paparan orang ramai</span></a>
     </div>
   </div>
 </main>
@@ -103,6 +106,7 @@ h2{font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--le
     var pf = await klien.from('profiles').select('nama_paparan,peranan').eq('id', s.user.id).maybeSingle();
     var per = pf.data ? pf.data.peranan : 'pengguna';
     if(per !== 'ajk' && per !== 'super_admin'){ paparan('pTolak'); return; }
+    if(s.user.user_metadata && s.user.user_metadata.wajib_tukar){ location.replace('akaun.html'); return; }
     $('hPengguna').textContent = (per==='super_admin'?'Super Admin':'AJK') + ' · ' + (s.user.email||'');
     $('sNama').textContent = (pf.data && pf.data.nama_paparan) || 'AJK';
     $('sPeranan').textContent = per==='super_admin' ? 'Anda log masuk sebagai Super Admin.' : 'Anda log masuk sebagai AJK.';

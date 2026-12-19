@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akaun Saya | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png">
+<meta name="robots" content="noindex">
+<style>
+:root{--hijau-tua:#06504b;--hijau:#00857b;--hijau-cair:#e6f5f3;--emas:#8dc63f;--emas-cair:#eaf5d6;--latar:#f4f9f8;--teks:#1b2b24;--lembut:#5a6b63;--garis:#d5e8e5;--merah:#a12a2a;--merah-cair:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
+.bar{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
+.bar a,.bar button{color:#dcebe3;font:inherit;font-size:.88rem;text-decoration:none;background:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:22px 16px 56px}
+.kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:20px 18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
+h1{font-size:1.3rem;color:var(--hijau)}h2{font-size:1.08rem;color:var(--hijau);margin-bottom:4px}
+.lembut{color:var(--lembut);font-size:.9rem}
+.lencana{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.75rem;font-weight:700;background:var(--hijau-cair);color:var(--hijau);margin-left:6px;vertical-align:middle}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px;color:var(--hijau-tua)}
+input{width:100%;padding:11px;border:1px solid var(--garis);border-radius:10px;font:inherit;background:#fff}
+input[readonly]{background:var(--hijau-cair);color:var(--lembut)}
+input:focus{outline:2px solid var(--emas);border-color:var(--emas)}
+.baris{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.penuh{grid-column:1/-1}
+.btn{margin-top:16px;padding:12px 20px;border:0;border-radius:10px;background:var(--hijau);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.emas{background:var(--emas);color:var(--hijau-tua)}.btn:disabled{opacity:.5;cursor:wait}
+.mesej{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
+.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}
+.mesej.ok{display:block;background:#d7f0ec;color:#00695f}
+.wajib{background:var(--emas-cair);border:2px solid var(--emas);border-radius:12px;padding:12px 14px;margin-bottom:16px;color:#3f5a0f;font-weight:600}
+.sembunyi{display:none}
+.kuat{height:6px;border-radius:4px;background:#e3eeec;margin-top:6px;overflow:hidden}.kuat i{display:block;height:100%;width:0;transition:.2s}
+@media (max-width:620px){.baris{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <b>Akaun Saya<small>Surau Al-Insyirah, Bandar Bukit Tinggi 2, Klang</small></b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="panel.html">← Panel</a><button type="button" id="btnKeluar" class="sembunyi">Log keluar</button></div>
+  </div>
+</header>
+<main>
+  <div id="pMuat" class="kad"><p class="lembut">Memuatkan...</p></div>
+  <div id="pLog" class="kad sembunyi"><h1>Sila log masuk dahulu</h1><a class="btn emas" href="log-masuk.html">Log masuk</a></div>
+  <div id="pTolak" class="kad sembunyi"><h1>Akses dihadkan</h1><p class="lembut" style="margin-top:6px">Halaman ini untuk AJK dan Super Admin sahaja.</p><a class="btn emas" href="index.html">Ke laman utama</a></div>
+
+  <div id="pApp" class="sembunyi">
+    <div id="wajib" class="wajib sembunyi">Anda menggunakan kata laluan sementara. Sila tetapkan kata laluan baharu anda di bahagian "Tukar kata laluan" di bawah sebelum meneruskan.</div>
+    <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
+
+    <div class="kad">
+      <h2>Profil <span class="lencana" id="peranan"></span></h2>
+      <p class="lembut">Nama dan nombor telefon ini dipaparkan kepada AJK lain.</p>
+      <form id="fProfil" novalidate autocomplete="off">
+        <div class="baris">
+          <div class="penuh"><label for="aNama">Nama</label><input id="aNama" maxlength="100"></div>
+          <div><label for="aTel">No. telefon</label><input id="aTel" type="tel" maxlength="20" inputmode="tel" placeholder="0123456789"></div>
+          <div><label for="aEmelSemasa">E-mel log masuk</label><input id="aEmelSemasa" readonly></div>
+        </div>
+        <button class="btn" type="submit" id="btnProfil">Simpan profil</button>
+      </form>
+    </div>
+
+    <div class="kad" id="kadPass">
+      <h2>Tukar kata laluan</h2>
+      <p class="lembut">Gunakan sekurang-kurangnya 8 aksara dengan gabungan huruf dan nombor.</p>
+      <form id="fPass" novalidate autocomplete="off">
+        <label for="pLama">Kata laluan semasa</label><input id="pLama" type="password" autocomplete="current-password" maxlength="72">
+        <label for="pBaru">Kata laluan baharu</label><input id="pBaru" type="password" autocomplete="new-password" maxlength="72">
+        <div class="kuat"><i id="bar"></i></div>
+        <label for="pUlang">Ulang kata laluan baharu</label><input id="pUlang" type="password" autocomplete="new-password" maxlength="72">
+        <button class="btn" type="submit" id="btnPass">Tukar kata laluan</button>
+      </form>
+    </div>
+
+    <div class="kad">
+      <h2>Tukar e-mel log masuk</h2>
+      <p class="lembut">Pautan pengesahan akan dihantar ke e-mel. E-mel lama kekal digunakan sehingga anda mengesahkan perubahan. Anda mungkin perlu mengesahkan pada e-mel lama dan baharu.</p>
+      <form id="fEmel" novalidate autocomplete="off">
+        <label for="eBaru">E-mel baharu</label><input id="eBaru" type="email" maxlength="120" inputmode="email">
+        <button class="btn" type="submit" id="btnEmel">Hantar pengesahan</button>
+      </form>
+    </div>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var cfg = window.SURAU_CONFIG || {};
+  var $ = function(id){ return document.getElementById(id); };
+  var BHG = ['pMuat','pLog','pTolak','pApp'];
+  function paparan(id){ BHG.forEach(function(b){ $(b).classList.toggle('sembunyi', b !== id); }); }
+  function mesej(j,t){ var m=$('mesej'); m.className='mesej '+j; m.textContent=t; window.scrollTo({top:0,behavior:'smooth'}); }
+  function butiran(e){ return e ? '  [Butiran teknikal: ' + [e.status,e.code,(e.message||'').slice(0,160)].filter(Boolean).join(' | ') + ']' : ''; }
+  if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
+  var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  var sesi = null, wajib = false;
+  $('btnKeluar').addEventListener('click', async function(){ await klien.auth.signOut(); location.href='index.html'; });
+
+  function kekuatan(p){
+    var n = 0; if(p.length>=8) n++; if(p.length>=12) n++; if(/[a-z]/.test(p)&&/[A-Z]/.test(p)) n++; if(/\d/.test(p)) n++; if(/[^A-Za-z0-9]/.test(p)) n++;
+    return n;
+  }
+  $('pBaru').addEventListener('input', function(){
+    var n = kekuatan(this.value), b = $('bar');
+    b.style.width = (n*20)+'%'; b.style.background = n<=2 ? '#c0392b' : (n<=3 ? '#e0a100' : '#2e9b4f');
+  });
+
+  async function muat(){
+    var s = (await klien.auth.getSession()).data.session;
+    if(!s){ paparan('pLog'); return; }
+    sesi = s; $('btnKeluar').classList.remove('sembunyi');
+    var pf = await klien.from('profiles').select('nama_paparan,no_telefon,peranan').eq('id', s.user.id).maybeSingle();
+    if(!pf.data || (pf.data.peranan!=='ajk' && pf.data.peranan!=='super_admin')){ paparan('pTolak'); return; }
+    $('peranan').textContent = pf.data.peranan==='super_admin' ? 'Super Admin' : 'AJK';
+    $('aNama').value = pf.data.nama_paparan || ''; $('aTel').value = pf.data.no_telefon || '';
+    $('aEmelSemasa').value = s.user.email || '';
+    wajib = !!(s.user.user_metadata && s.user.user_metadata.wajib_tukar);
+    $('wajib').classList.toggle('sembunyi', !wajib);
+    paparan('pApp');
+    if(wajib){ $('kadPass').scrollIntoView({block:'center'}); }
+  }
+
+  $('fProfil').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var nama = $('aNama').value.trim(), tel = $('aTel').value.trim();
+    if(nama.length < 3){ mesej('ralat','Nama mesti sekurang-kurangnya 3 aksara.'); return; }
+    if(tel && !/^[0-9+ -]{8,20}$/.test(tel)){ mesej('ralat','No. telefon tidak sah (8 hingga 20 digit).'); return; }
+    $('btnProfil').disabled = true;
+    var r = await klien.from('profiles').update({nama_paparan:nama, no_telefon: tel || null}).eq('id', sesi.user.id);
+    $('btnProfil').disabled = false;
+    if(r.error){ mesej('ralat','Gagal menyimpan.'+butiran(r.error)); return; }
+    mesej('ok','Profil disimpan.');
+  });
+
+  $('fPass').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var lama=$('pLama').value, baru=$('pBaru').value, ulang=$('pUlang').value;
+    if(!lama){ mesej('ralat','Sila isi kata laluan semasa.'); return; }
+    if(baru.length < 8 || !/[A-Za-z]/.test(baru) || !/\d/.test(baru)){ mesej('ralat','Kata laluan baharu mesti sekurang-kurangnya 8 aksara dengan huruf dan nombor.'); return; }
+    if(baru !== ulang){ mesej('ralat','Kata laluan baharu tidak sepadan.'); return; }
+    if(baru === lama){ mesej('ralat','Kata laluan baharu mesti berbeza daripada yang semasa.'); return; }
+    $('btnPass').disabled = true;
+    var v = await klien.auth.signInWithPassword({email: sesi.user.email, password: lama});
+    if(v.error){ $('btnPass').disabled = false; mesej('ralat','Kata laluan semasa tidak betul.'); return; }
+    var r = await klien.auth.updateUser({password: baru, data: {wajib_tukar: false}});
+    $('btnPass').disabled = false;
+    if(r.error){ mesej('ralat','Gagal menukar kata laluan.'+butiran(r.error)); return; }
+    $('fPass').reset(); $('bar').style.width='0'; wajib = false; $('wajib').classList.add('sembunyi');
+    mesej('ok','Kata laluan berjaya ditukar.');
+  });
+
+  $('fEmel').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var em = $('eBaru').value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ mesej('ralat','E-mel tidak sah.'); return; }
+    if(em === (sesi.user.email||'').toLowerCase()){ mesej('ralat','E-mel ini sama dengan e-mel semasa.'); return; }
+    $('btnEmel').disabled = true;
+    var r = await klien.auth.updateUser({email: em});
+    $('btnEmel').disabled = false;
+    if(r.error){ mesej('ralat','Gagal menukar e-mel.'+butiran(r.error)); return; }
+    $('fEmel').reset(); mesej('ok','Pautan pengesahan telah dihantar ke '+em+'. Sila semak peti masuk (dan folder spam).');
+  });
+  muat();
+})();
+</script>
+</body>
+</html>
