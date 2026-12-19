@@ -178,7 +178,11 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
           <div class="baris">
             <div><label for="pJenis">Jenis</label><select id="pJenis"><option value="ceramah">Ceramah</option><option value="aktiviti">Aktiviti</option><option value="pengumuman">Pengumuman</option></select></div>
             <div><label for="pTajukIn">Tajuk</label><input id="pTajukIn" maxlength="150" required></div>
-            <div><label for="pTarikh">Tarikh (kosong = tiada tarikh)</label><input id="pTarikh" type="date"></div>
+            <div><label for="pUlang">Berulang?</label><select id="pUlang"><option value="tiada">Tidak, sekali sahaja</option><option value="bulanan">Setiap bulan (cth: Sabtu minggu pertama)</option><option value="mingguan">Setiap minggu</option></select></div>
+            <div id="wMinggu" class="sembunyi"><label for="pMinggu">Minggu ke-</label><select id="pMinggu"><option value="1">Minggu pertama</option><option value="2">Minggu kedua</option><option value="3">Minggu ketiga</option><option value="4">Minggu keempat</option><option value="5">Minggu kelima</option></select></div>
+            <div id="wHari" class="sembunyi"><label for="pHari">Hari</label><select id="pHari"><option value="6">Sabtu</option><option value="0">Ahad</option><option value="1">Isnin</option><option value="2">Selasa</option><option value="3">Rabu</option><option value="4">Khamis</option><option value="5">Jumaat</option></select></div>
+            <div id="wHingga" class="sembunyi"><label for="pHingga">Berhenti pada (pilihan)</label><input id="pHingga" type="date"></div>
+            <div><label for="pTarikh" id="lTarikh">Tarikh (kosong = tiada tarikh)</label><input id="pTarikh" type="date"></div>
             <div><label for="pMasa">Masa</label><input id="pMasa" maxlength="40" placeholder="Lepas Maghrib / 8.30 malam"></div>
             <div><label for="pPenceramah">Penceramah</label><input id="pPenceramah" maxlength="120"></div>
             <div><label for="pTempat">Tempat</label><input id="pTempat" maxlength="120" placeholder="Surau Al-Insyirah"></div>
@@ -188,7 +192,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
           <button class="btn utama" type="submit" id="btnP">Simpan</button>
           <button class="btn sembunyi" type="button" id="btnPBatal">Batal edit</button>
         </form>
-        <p class="lembut" style="margin-top:8px">Pengumuman dengan tarikh akan hilang dari laman utama selepas tarikh itu berlalu.</p>
+        <p class="lembut" style="margin-top:8px">Pengumuman sekali sahaja dengan tarikh akan hilang selepas tarikh itu berlalu. Yang berulang dipaparkan secara automatik: 3 tarikh seterusnya untuk bulanan, 2 untuk mingguan.</p>
       </div>
       <div class="kad"><h2>Senarai</h2><div id="senaraiP"><p class="lembut">Memuatkan...</p></div></div>
     </section>
@@ -469,7 +473,14 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
   // ---- Pengumuman ----
   var pEdit = null, pData = [];
   var JENIS = {ceramah:'Ceramah',aktiviti:'Aktiviti',pengumuman:'Pengumuman'};
-  function resetP(){ pEdit=null; $('fP').reset(); $('pTajuk').textContent='Tambah pengumuman / ceramah'; $('btnPBatal').classList.add('sembunyi'); }
+  var HARI_N = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'], MINGGU_N = ['','pertama','kedua','ketiga','keempat','kelima'];
+  function paparUlang(){
+    var u = $('pUlang').value;
+    $('wMinggu').classList.toggle('sembunyi', u!=='bulanan'); $('wHari').classList.toggle('sembunyi', u==='tiada'); $('wHingga').classList.toggle('sembunyi', u==='tiada');
+    $('lTarikh').textContent = u==='tiada' ? 'Tarikh (kosong = tiada tarikh)' : 'Mula daripada tarikh (pilihan)';
+  }
+  $('pUlang').addEventListener('change', paparUlang);
+  function resetP(){ pEdit=null; $('fP').reset(); paparUlang(); $('pTajuk').textContent='Tambah pengumuman / ceramah'; $('btnPBatal').classList.add('sembunyi'); }
   async function muatP(){
     var r = await klien.from('pengumuman').select('*').order('tarikh',{ascending:false,nullsFirst:true}).limit(200);
     var b = $('senaraiP'); b.textContent='';
@@ -479,11 +490,12 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
     pData.forEach(function(x){
       var d = el('div','item'), kiri = document.createElement('div');
       var h = el('b',null,x.tajuk+' '); h.appendChild(el('span','lencana',JENIS[x.jenis])); kiri.appendChild(h);
-      kiri.appendChild(el('small',null,[x.tarikh?tarMY(x.tarikh):'Tiada tarikh', x.masa, x.penceramah, x.tempat, x.papar?'Dipaparkan':'Tidak dipaparkan'].filter(Boolean).join(' · ')));
+      var ulangTeks = x.ulang==='bulanan' ? 'Setiap '+HARI_N[x.ulang_hari]+' minggu '+MINGGU_N[x.ulang_minggu]+' setiap bulan' : (x.ulang==='mingguan' ? 'Setiap '+HARI_N[x.ulang_hari] : null);
+      kiri.appendChild(el('small',null,[ulangTeks || (x.tarikh?tarMY(x.tarikh):'Tiada tarikh'), x.masa, x.penceramah, x.tempat, x.papar?'Dipaparkan':'Tidak dipaparkan'].filter(Boolean).join(' · ')));
       d.appendChild(kiri);
       var a = el('div','aks'), be = el('button',null,'Edit'), bp = el('button',null,'Padam'); be.type=bp.type='button';
       be.addEventListener('click', function(){
-        pEdit=x.id; $('pJenis').value=x.jenis; $('pTajukIn').value=x.tajuk; $('pTarikh').value=x.tarikh||''; $('pMasa').value=x.masa||''; $('pPenceramah').value=x.penceramah||''; $('pTempat').value=x.tempat||''; $('pIsi').value=x.isi||''; $('pPapar').value=x.papar?'1':'0';
+        pEdit=x.id; $('pJenis').value=x.jenis; $('pTajukIn').value=x.tajuk; $('pTarikh').value=x.tarikh||''; $('pUlang').value=x.ulang||'tiada'; $('pHari').value=String(x.ulang_hari==null?6:x.ulang_hari); $('pMinggu').value=String(x.ulang_minggu||1); $('pHingga').value=x.ulang_hingga||''; paparUlang(); $('pMasa').value=x.masa||''; $('pPenceramah').value=x.penceramah||''; $('pTempat').value=x.tempat||''; $('pIsi').value=x.isi||''; $('pPapar').value=x.papar?'1':'0';
         $('pTajuk').textContent='Edit pengumuman'; $('btnPBatal').classList.remove('sembunyi'); window.scrollTo({top:0,behavior:'smooth'});
       });
       bp.addEventListener('click', async function(){
@@ -498,7 +510,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
   $('btnPBatal').addEventListener('click', resetP);
   $('fP').addEventListener('submit', async function(e){
     e.preventDefault();
-    var o = { jenis:$('pJenis').value, tajuk:$('pTajukIn').value.trim(), tarikh:$('pTarikh').value||null, masa:$('pMasa').value.trim()||null, penceramah:$('pPenceramah').value.trim()||null, tempat:$('pTempat').value.trim()||null, isi:$('pIsi').value.trim()||null, papar:$('pPapar').value==='1' };
+    var o = { jenis:$('pJenis').value, tajuk:$('pTajukIn').value.trim(), tarikh:$('pTarikh').value||null, ulang:$('pUlang').value, ulang_hari:$('pUlang').value==='tiada'?null:parseInt($('pHari').value,10), ulang_minggu:$('pUlang').value==='bulanan'?parseInt($('pMinggu').value,10):null, ulang_hingga:($('pUlang').value!=='tiada' && $('pHingga').value)?$('pHingga').value:null, masa:$('pMasa').value.trim()||null, penceramah:$('pPenceramah').value.trim()||null, tempat:$('pTempat').value.trim()||null, isi:$('pIsi').value.trim()||null, papar:$('pPapar').value==='1' };
     if(o.tajuk.length<3){ mesej('ralat','Tajuk terlalu pendek.'); return; }
     $('btnP').disabled = true;
     var r = pEdit ? await klien.from('pengumuman').update(o).eq('id', pEdit) : await klien.from('pengumuman').insert(o);
