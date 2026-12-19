@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kandungan Laman | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#0b4d36">
+<meta name="robots" content="noindex">
+<style>
+:root{--hijau-tua:#073b29;--hijau:#0b4d36;--hijau-cair:#e8f3ee;--emas:#c9a227;--emas-cair:#f6edcc;--latar:#f5f8f6;--teks:#1b2b24;--lembut:#5a6b63;--garis:#dce6e0;--merah:#a12a2a;--merah-cair:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
+.bar{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
+.bar a,.bar button{color:#dcebe3;font:inherit;font-size:.88rem;text-decoration:none;background:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px;cursor:pointer}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 56px}
+.kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:20px 18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
+h1{font-size:1.25rem;color:var(--hijau)}h2{font-size:1.05rem;color:var(--hijau-tua);margin-bottom:6px}
+.lembut{color:var(--lembut);font-size:.88rem}
+.tab{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab button{font:inherit;font-size:.9rem;padding:9px 16px;border-radius:20px;border:1px solid var(--garis);background:#fff;cursor:pointer}
+.tab button.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--lembut);margin:10px 0 4px}
+input,select,textarea{font:inherit;font-size:.92rem;width:100%;padding:9px 10px;border:1px solid var(--garis);border-radius:9px;background:#fff;color:var(--teks)}
+textarea{min-height:90px}
+.baris{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
+.btn{font:inherit;font-size:.88rem;font-weight:600;padding:9px 16px;border-radius:9px;border:1px solid var(--garis);background:#fff;cursor:pointer;margin:12px 8px 0 0}
+.btn.utama{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.btn.bahaya{color:var(--merah);border-color:#e6bcbc}
+.btn:disabled{opacity:.5;cursor:wait}
+.mesej{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
+.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}
+.mesej.ok{display:block;background:#d9f0e4;color:#0b5a38}
+.mesej.info{display:block;background:var(--emas-cair);color:#5a4a0e}
+.jadual{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border-bottom:1px solid var(--garis);padding:5px 6px;text-align:left;white-space:nowrap}
+th{color:var(--lembut);font-weight:600}
+td input{padding:5px 6px;font-size:.85rem;min-width:92px}
+.item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid var(--garis);border-radius:10px;padding:11px 13px;margin-top:8px}
+.item b{color:var(--hijau-tua)}.item small{display:block;color:var(--lembut)}
+.item .aks button{font:inherit;font-size:.8rem;padding:6px 11px;border-radius:8px;border:1px solid var(--garis);background:#fff;cursor:pointer;margin-left:6px}
+.lencana{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.72rem;font-weight:700;background:var(--emas-cair);color:#7a6112}
+.jumlah{font-weight:700;color:var(--hijau)}
+.btn-link{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font-weight:700;text-decoration:none}
+.sembunyi{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <b>Kandungan Laman Utama<small id="hPengguna">Waktu solat · Jawatankuasa · Kutipan</small></b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="panel.html">← Panel</a>
+      <a href="index.html">Laman utama</a>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="pMuat" class="kad"><p class="lembut">Memuatkan...</p></div>
+  <div id="pLog" class="kad sembunyi"><h1>Sila log masuk dahulu</h1><a class="btn-link" href="log-masuk.html">Log masuk</a></div>
+  <div id="pTolak" class="kad sembunyi"><h1>Akses dihadkan</h1><p class="lembut">Untuk AJK dan Super Admin sahaja.</p><a class="btn-link" href="index.html">Ke laman utama</a></div>
+
+  <div id="pApp" class="sembunyi">
+    <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
+    <div class="tab" id="tab">
+      <button type="button" data-t="solat" class="aktif">🕌 Waktu Solat</button>
+      <button type="button" data-t="jawatankuasa">🧑‍🤝‍🧑 Jawatankuasa</button>
+      <button type="button" data-t="kutipan">💰 Kutipan</button>
+    </div>
+
+    <!-- WAKTU SOLAT -->
+    <section id="t-solat">
+      <div class="kad">
+        <h2>Zon waktu solat</h2>
+        <p class="lembut">Laman utama memaparkan waktu bagi zon yang <b>disimpan</b> di sini. Klang dan Kuala Langat ialah <b>SGR03</b>. Sila semak zon di e-solat.gov.my jika tidak pasti.</p>
+        <label for="zon">Pilih zon</label>
+        <select id="zon"></select>
+        <button type="button" class="btn utama" id="btnZon">Simpan zon paparan</button>
+        <span class="lembut" id="zonSemasa"></span>
+      </div>
+      <div class="kad">
+        <h2>Waktu solat bulanan</h2>
+        <p class="lembut">Isi atau edit waktu bagi zon yang dipilih di atas. Format 24 jam. Hanya baris yang lengkap (6 waktu) akan disimpan.</p>
+        <div class="baris">
+          <div><label for="bulan">Bulan</label><input type="month" id="bulan"></div>
+        </div>
+        <button type="button" class="btn" id="btnMuatDB">Muat dari pangkalan data</button>
+        <button type="button" class="btn" id="btnSumber">Cuba tarik dari sumber luar</button>
+        <button type="button" class="btn utama" id="btnSimpanSolat">Simpan waktu bulan ini</button>
+        <div id="nota" class="mesej"></div>
+        <div class="jadual"><table id="jadualSolat"><thead><tr><th>Tarikh</th><th>Subuh</th><th>Syuruk</th><th>Zohor</th><th>Asar</th><th>Maghrib</th><th>Isyak</th></tr></thead><tbody></tbody></table></div>
+        <details style="margin-top:14px"><summary class="lembut" style="cursor:pointer">Tampal data (CSV / dari Excel)</summary>
+          <p class="lembut" style="margin-top:8px">Satu baris sehari: <code>tarikh,subuh,syuruk,zohor,asar,maghrib,isyak</code>. Tarikh boleh <code>2026-12-20</code> atau nombor hari sahaja (<code>20</code>). Tab atau koma diterima.</p>
+          <textarea id="csv" placeholder="2026-12-20,05:50,07:00,13:15,16:30,19:20,20:30"></textarea>
+          <button type="button" class="btn" id="btnCsv">Isi jadual dari data ini</button>
+        </details>
+      </div>
+    </section>
+
+    <!-- JAWATANKUASA -->
+    <section id="t-jawatankuasa" class="sembunyi">
+      <div class="kad">
+        <h2 id="jTajuk">Tambah ahli jawatankuasa</h2>
+        <form id="fJ" autocomplete="off">
+          <div class="baris">
+            <div><label for="jJawatan">Jawatan</label><input id="jJawatan" list="dlJawatan" maxlength="80" required placeholder="Pengerusi"><datalist id="dlJawatan"></datalist></div>
+            <div><label for="jNama">Nama</label><input id="jNama" maxlength="120" required></div>
+            <div><label for="jTel">No. telefon (AJK sahaja, tidak dipaparkan)</label><input id="jTel" maxlength="20" inputmode="tel"></div>
+            <div><label for="jSesi">Sesi</label><input id="jSesi" maxlength="30" placeholder="2026/2027"></div>
+            <div><label for="jUrutan">Susunan (kecil = atas)</label><input id="jUrutan" type="number" min="1" max="999" value="100"></div>
+            <div><label for="jPapar">Papar di laman utama</label><select id="jPapar"><option value="1">Ya</option><option value="0">Tidak</option></select></div>
+          </div>
+          <button class="btn utama" type="submit" id="btnJ">Simpan</button>
+          <button class="btn sembunyi" type="button" id="btnJBatal">Batal edit</button>
+        </form>
+      </div>
+      <div class="kad"><h2>Senarai jawatankuasa</h2><div id="senaraiJ"><p class="lembut">Memuatkan...</p></div></div>
+    </section>
+
+    <!-- KUTIPAN -->
+    <section id="t-kutipan" class="sembunyi">
+      <div class="kad">
+        <h2 id="kTajuk">Tambah kutipan</h2>
+        <form id="fK" autocomplete="off">
+          <div class="baris">
+            <div><label for="kJenis">Jenis</label><select id="kJenis"><option value="jumaat">Kutipan Jumaat</option><option value="hari_raya">Kutipan Hari Raya</option></select></div>
+            <div><label for="kTarikh">Tarikh</label><input id="kTarikh" type="date" required></div>
+            <div><label for="kTajukIn">Tajuk</label><input id="kTajukIn" maxlength="120" required placeholder="Kutipan Jumaat"></div>
+            <div><label for="kJumlah">Jumlah (RM)</label><input id="kJumlah" type="number" min="0" step="0.01" required></div>
+            <div><label for="kCatatan">Catatan (pilihan)</label><input id="kCatatan" maxlength="300"></div>
+            <div><label for="kPapar">Papar di laman utama</label><select id="kPapar"><option value="1">Ya</option><option value="0">Tidak</option></select></div>
+          </div>
+          <button class="btn utama" type="submit" id="btnK">Simpan</button>
+          <button class="btn sembunyi" type="button" id="btnKBatal">Batal edit</button>
+        </form>
+      </div>
+      <div class="kad">
+        <h2>Senarai kutipan</h2>
+        <div class="baris"><div><label for="kTapis">Papar</label><select id="kTapis"><option value="semua">Semua</option><option value="jumaat">Kutipan Jumaat</option><option value="hari_raya">Kutipan Hari Raya</option></select></div></div>
+        <p class="lembut" id="kJumlahTahun" style="margin-top:8px"></p>
+        <div id="senaraiK"><p class="lembut">Memuatkan...</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var cfg = window.SURAU_CONFIG || {};
+  var $ = function(id){ return document.getElementById(id); };
+  var BHG = ['pMuat','pLog','pTolak','pApp'];
+  function paparan(id){ BHG.forEach(function(b){ $(b).classList.toggle('sembunyi', b !== id); }); }
+  function mesej(j,t){ var m=$('mesej'); m.className='mesej '+j; m.textContent=t; window.scrollTo({top:0,behavior:'smooth'}); }
+  function butiran(e){ return e ? '  [Butiran teknikal: ' + [e.status,e.code,(e.message||'').slice(0,160)].filter(Boolean).join(' | ') + ']' : ''; }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function dua(n){ return n<10?'0'+n:''+n; }
+  if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
+  var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+
+  // ---- Zon JAKIM ----
+  var ZON = [
+   ['Selangor',[['SGR01','Gombak, Petaling, Sepang, Hulu Langat, Hulu Selangor, Shah Alam'],['SGR02','Kuala Selangor, Sabak Bernam'],['SGR03','Klang, Kuala Langat']]],
+   ['Wilayah Persekutuan',[['WLY01','Kuala Lumpur, Putrajaya'],['WLY02','Labuan']]],
+   ['Johor',[['JHR01','Pulau Aur, Pulau Pemanggil'],['JHR02','Johor Bahru, Kota Tinggi, Mersing, Kulai'],['JHR03','Kluang, Pontian'],['JHR04','Batu Pahat, Muar, Segamat, Gemas']]],
+   ['Kedah',[['KDH01','Kota Setar, Kubang Pasu, Pokok Sena'],['KDH02','Kuala Muda, Yan, Pendang'],['KDH03','Padang Terap, Sik'],['KDH04','Baling'],['KDH05','Bandar Baharu, Kulim'],['KDH06','Langkawi'],['KDH07','Gunung Jerai']]],
+   ['Kelantan',[['KTN01','Kota Bharu, Bachok, Pasir Puteh, Tumpat, Pasir Mas, Tanah Merah, Machang, Kuala Krai'],['KTN03','Gua Musang']]],
+   ['Melaka',[['MLK01','Seluruh Melaka']]],
+   ['Negeri Sembilan',[['NGS01','Tampin, Jempol'],['NGS02','Jelebu, Kuala Pilah, Rembau'],['NGS03','Port Dickson, Seremban']]],
+   ['Pahang',[['PHG01','Pulau Tioman'],['PHG02','Kuantan, Pekan, Rompin, Muadzam Shah'],['PHG03','Jerantut, Temerloh, Maran, Bera, Jengka'],['PHG04','Bentong, Lipis, Raub'],['PHG05','Genting Sempah, Janda Baik, Bukit Tinggi'],['PHG06','Cameron Highlands, Genting Highlands, Bukit Fraser']]],
+   ['Perlis',[['PLS01','Kangar, Padang Besar, Arau']]],
+   ['Pulau Pinang',[['PNG01','Seluruh Pulau Pinang']]],
+   ['Perak',[['PRK01','Tapah, Slim River, Tanjung Malim'],['PRK02','Kuala Kangsar, Sg. Siput, Ipoh, Batu Gajah, Kampar'],['PRK03','Lenggong, Pengkalan Hulu, Grik'],['PRK04','Temengor, Belum'],['PRK05','Teluk Intan, Bagan Datuk, Seri Iskandar, Beruas, Parit, Lumut, Sitiawan, Pangkor'],['PRK06','Selama, Taiping, Bagan Serai, Parit Buntar'],['PRK07','Bukit Larut']]],
+   ['Terengganu',[['TRG01','Kuala Terengganu, Marang, Kuala Nerus'],['TRG02','Besut, Setiu'],['TRG03','Hulu Terengganu'],['TRG04','Dungun, Kemaman']]],
+   ['Sabah',[['SBH01','Sandakan, Bdr. Bkt. Garam, Semawang, Temanggong, Tambisan'],['SBH02','Beluran, Telupid, Pinangah, Terusan, Kuamut'],['SBH03','Lahad Datu, Kunak, Silabukan, Tungku, Sahabat, Semporna'],['SBH04','Tawau, Balong, Merotai, Kalabakan'],['SBH05','Kudat, Kota Marudu, Pitas, Pulau Banggi'],['SBH06','Gunung Kinabalu'],['SBH07','Kota Kinabalu, Ranau, Kota Belud, Tuaran, Penampang, Papar, Putatan'],['SBH08','Pensiangan, Keningau, Tambunan, Nabawan'],['SBH09','Beaufort, Kuala Penyu, Sipitang, Tenom, Long Pa Sia, Membakut, Weston']]],
+   ['Sarawak',[['SWK01','Limbang, Lawas, Sundar, Trusan'],['SWK02','Miri, Niah, Bekenu, Sibuti, Marudi'],['SWK03','Bintulu, Tatau, Pandan, Belaga, Suai, Sebauh'],['SWK04','Sibu, Mukah, Dalat, Song, Igan, Oya, Balingian, Kanowit, Kapit'],['SWK05','Sarikei, Matu, Julau, Rajang, Daro, Bintangor, Belawai'],['SWK06','Sri Aman, Lubok Antu, Betong, Saratok, Roban, Debak, Kabong'],['SWK07','Serian, Simunjan, Samarahan, Sebuyau, Meludam'],['SWK08','Kuching, Bau, Lundu, Sematan'],['SWK09','Zon khas (Kampung Patarikan)']]]
+  ];
+  var sel = $('zon');
+  ZON.forEach(function(g){
+    var og = document.createElement('optgroup'); og.label = g[0];
+    g[1].forEach(function(z){ var o = el('option',null,z[0]+' — '+z[1]); o.value = z[0]; og.appendChild(o); });
+    sel.appendChild(og);
+  });
+
+  // ---- Tab ----
+  function tab(t){
+    ['solat','jawatankuasa','kutipan'].forEach(function(x){ $('t-'+x).classList.toggle('sembunyi', x!==t); });
+    document.querySelectorAll('#tab button').forEach(function(b){ b.classList.toggle('aktif', b.getAttribute('data-t')===t); });
+  }
+  document.querySelectorAll('#tab button').forEach(function(b){ b.addEventListener('click', function(){ var t=b.getAttribute('data-t'); history.replaceState(null,'','#'+t); tab(t); }); });
+
+  // ---- Waktu solat ----
+  var KUNCI = ['subuh','syuruk','zohor','asar','maghrib','isyak'];
+  var tbody = document.querySelector('#jadualSolat tbody');
+  function bulanSemasa(){ var d=new Date(); return d.getFullYear()+'-'+dua(d.getMonth()+1); }
+  function bina(bln, data){
+    var p = bln.split('-'), th=+p[0], bl=+p[1], hari = new Date(th, bl, 0).getDate();
+    tbody.textContent='';
+    for(var h=1; h<=hari; h++){
+      var tar = bln+'-'+dua(h), tr = document.createElement('tr');
+      tr.setAttribute('data-tarikh', tar);
+      tr.appendChild(el('td',null,dua(h)+'/'+dua(bl)));
+      KUNCI.forEach(function(k){
+        var td = document.createElement('td'), i = document.createElement('input');
+        i.type='time'; i.setAttribute('data-k',k);
+        var d = data && data[tar]; if(d && d[k]) i.value = d[k];
+        td.appendChild(i); tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    }
+  }
+  function nota(j,t){ var n=$('nota'); n.className='mesej '+j; n.textContent=t; }
+  async function muatDB(){
+    var bln = $('bulan').value || bulanSemasa(), p = bln.split('-');
+    var akhir = bln+'-'+dua(new Date(+p[0], +p[1], 0).getDate());
+    var r = await klien.from('waktu_solat').select('*').eq('zon', sel.value).gte('tarikh', bln+'-01').lte('tarikh', akhir);
+    if(r.error){ nota('ralat','Gagal membaca waktu solat.'+butiran(r.error)); return; }
+    var m = {};
+    (r.data||[]).forEach(function(x){ m[x.tarikh] = {}; KUNCI.forEach(function(k){ m[x.tarikh][k] = (x[k]||'').slice(0,5); }); });
+    bina(bln, m);
+    nota('info', (r.data||[]).length ? 'Dimuatkan '+r.data.length+' hari untuk '+sel.value+'.' : 'Tiada data untuk '+sel.value+' bulan ini. Isi sendiri, tampal CSV, atau cuba tarik dari sumber luar.');
+  }
+  function masa(v){
+    if(v==null || v==='') return '';
+    if(typeof v==='number' || /^\d{9,13}$/.test(String(v))){
+      var n = +v; if(n < 1e11) n *= 1000;
+      var d = new Date(n + 8*3600*1000);
+      return dua(d.getUTCHours())+':'+dua(d.getUTCMinutes());
+    }
+    var m = /(\d{1,2}):(\d{2})/.exec(String(v)); return m ? dua(+m[1])+':'+m[2] : '';
+  }
+  var ALIAS = {subuh:['subuh','fajr','imsak_subuh'],syuruk:['syuruk','sunrise'],zohor:['zohor','dhuhr','zuhur','zuhr'],asar:['asar','asr'],maghrib:['maghrib'],isyak:['isyak','isha','isyak']};
+  function cariTatasusunan(o){
+    if(Array.isArray(o) && o.length && typeof o[0]==='object') return o;
+    if(o && typeof o==='object'){ for(var k in o){ var r = cariTatasusunan(o[k]); if(r) return r; } }
+    return null;
+  }
+  function ambil(o, nama){
+    var kk = Object.keys(o);
+    for(var i=0;i<ALIAS[nama].length;i++){ for(var j=0;j<kk.length;j++){ if(kk[j].toLowerCase()===ALIAS[nama][i]) return o[kk[j]]; } }
+    return undefined;
+  }
+  async function dariSumber(){
+    var bln = $('bulan').value || bulanSemasa(), p = bln.split('-');
+    $('btnSumber').disabled = true; nota('info','Menarik data dari sumber luar...');
+    try{
+      var res = await fetch('https://api.waktusolat.app/v2/solat/'+encodeURIComponent(sel.value)+'?year='+p[0]+'&month='+(+p[1]));
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      var j = await res.json(), arr = cariTatasusunan(j);
+      if(!arr) throw new Error('format data tidak dikenali');
+      var m = {}, kira = 0;
+      arr.forEach(function(x, idx){
+        var hari = x.day || x.hari || (x.date && +String(x.date).slice(-2)) || (idx+1);
+        var tar = bln+'-'+dua(+hari), rec = {}, lengkap = true;
+        KUNCI.forEach(function(k){ rec[k] = masa(ambil(x,k)); if(!rec[k]) lengkap=false; });
+        if(lengkap){ m[tar]=rec; kira++; }
+      });
+      if(!kira) throw new Error('tiada waktu lengkap dijumpai');
+      bina(bln, m);
+      nota('info','Ditarik '+kira+' hari. SEMAK DAHULU dengan e-solat.gov.my sebelum menekan Simpan; data ini belum disimpan.');
+    }catch(e){
+      nota('ralat','Tidak dapat menarik dari sumber luar ('+(e.message||e)+'). Ini tidak menjejaskan sistem; gunakan isian manual atau tampal CSV.');
+    }
+    $('btnSumber').disabled = false;
+  }
+  function daripadaCsv(){
+    var bln = $('bulan').value || bulanSemasa(), m = {}, kira = 0;
+    $('csv').value.split(/\r?\n/).forEach(function(b){
+      var c = b.trim().split(/[,\t;]+/).map(function(s){return s.trim();});
+      if(c.length < 7) return;
+      var t = c[0], tar;
+      if(/^\d{1,2}$/.test(t)) tar = bln+'-'+dua(+t);
+      else if(/^\d{4}-\d{2}-\d{2}$/.test(t)) tar = t;
+      else if(/^\d{1,2}[\/-]\d{1,2}[\/-]\d{4}$/.test(t)){ var q=t.split(/[\/-]/); tar = q[2]+'-'+dua(+q[1])+'-'+dua(+q[0]); }
+      else return;
+      if(tar.slice(0,7) !== bln) return;
+      var rec = {}, ok = true;
+      KUNCI.forEach(function(k,i){ rec[k] = masa(c[i+1]); if(!rec[k]) ok=false; });
+      if(ok){ m[tar]=rec; kira++; }
+    });
+    if(!kira){ nota('ralat','Tiada baris sah untuk bulan '+bln+'. Semak format tarikh dan waktu.'); return; }
+    var sedia = {};
+    tbody.querySelectorAll('tr').forEach(function(tr){ var t=tr.getAttribute('data-tarikh'), r={}; tr.querySelectorAll('input').forEach(function(i){ r[i.getAttribute('data-k')]=i.value; }); sedia[t]=r; });
+    for(var t in m) sedia[t]=m[t];
+    bina(bln, sedia);
+    nota('info','Diisi '+kira+' hari ke dalam jadual. Tekan Simpan untuk menyimpan.');
+  }
+  async function simpanSolat(){
+    var baris = [], salah = [];
+    tbody.querySelectorAll('tr').forEach(function(tr){
+      var rec = {zon: sel.value, tarikh: tr.getAttribute('data-tarikh')}, kosong = 0;
+      tr.querySelectorAll('input').forEach(function(i){ rec[i.getAttribute('data-k')] = i.value; if(!i.value) kosong++; });
+      if(kosong===6) return;
+      if(kosong>0){ salah.push(tr.getAttribute('data-tarikh')+' (tidak lengkap)'); return; }
+      var s = KUNCI.map(function(k){return rec[k];});
+      for(var i=1;i<s.length;i++){ if(s[i] <= s[i-1]){ salah.push(rec.tarikh+' (susunan waktu salah)'); return; } }
+      baris.push(rec);
+    });
+    if(salah.length){ nota('ralat','Betulkan dahulu: '+salah.slice(0,5).join(', ')+(salah.length>5?' ...':'')); return; }
+    if(!baris.length){ nota('ralat','Tiada baris lengkap untuk disimpan.'); return; }
+    $('btnSimpanSolat').disabled = true;
+    var r = await klien.from('waktu_solat').upsert(baris, {onConflict:'zon,tarikh'});
+    $('btnSimpanSolat').disabled = false;
+    if(r.error){ nota('ralat','Gagal menyimpan.'+butiran(r.error)); return; }
+    nota('ok','Disimpan: '+baris.length+' hari untuk zon '+sel.value+'.');
+  }
+  async function simpanZon(){
+    $('btnZon').disabled = true;
+    var r = await klien.from('tetapan_surau').upsert({kunci:'zon_solat', nilai: sel.value}, {onConflict:'kunci'});
+    $('btnZon').disabled = false;
+    if(r.error){ mesej('ralat','Gagal menyimpan zon.'+butiran(r.error)); return; }
+    $('zonSemasa').textContent = 'Zon paparan semasa: '+sel.value;
+    mesej('ok','Zon paparan disimpan: '+sel.value+'. Pastikan waktu bulan ini bagi zon ini sudah diisi.');
+  }
+  $('btnZon').addEventListener('click', simpanZon);
+  $('btnMuatDB').addEventListener('click', muatDB);
+  $('btnSumber').addEventListener('click', dariSumber);
+  $('btnCsv').addEventListener('click', daripadaCsv);
+  $('btnSimpanSolat').addEventListener('click', simpanSolat);
+  $('bulan').addEventListener('change', muatDB);
+  sel.addEventListener('change', muatDB);
+
+  // ---- Jawatankuasa ----
+  var JAWATAN = ['Pengerusi','Timbalan Pengerusi','Naib Pengerusi','Setiausaha','Penolong Setiausaha','Bendahari','Penolong Bendahari','Imam','Imam 2','Bilal','Siak','AJK'];
+  JAWATAN.forEach(function(j){ var o=document.createElement('option'); o.value=j; $('dlJawatan').appendChild(o); });
+  var jEdit = null, jData = [];
+  $('jJawatan').addEventListener('input', function(){ var i = JAWATAN.indexOf(this.value); if(i>=0 && !jEdit) $('jUrutan').value = (i+1)*10; });
+  function resetJ(){ jEdit=null; $('fJ').reset(); $('jUrutan').value=100; $('jTajuk').textContent='Tambah ahli jawatankuasa'; $('btnJBatal').classList.add('sembunyi'); }
+  async function muatJ(){
+    var r = await klien.from('jawatankuasa').select('*').order('urutan').order('jawatan');
+    var b = $('senaraiJ'); b.textContent='';
+    if(r.error){ b.appendChild(el('p','lembut','Gagal membaca.'+butiran(r.error))); return; }
+    jData = r.data||[];
+    if(!jData.length){ b.appendChild(el('p','lembut','Belum ada jawatankuasa. Tambah di atas.')); return; }
+    jData.forEach(function(x){
+      var d = el('div','item'), kiri = document.createElement('div');
+      kiri.appendChild(el('b',null,x.jawatan+' — '+x.nama));
+      var s = el('small',null,[x.sesi, x.no_telefon, x.papar?'Dipaparkan':'Tidak dipaparkan'].filter(Boolean).join(' · '));
+      kiri.appendChild(s); d.appendChild(kiri);
+      var a = el('div','aks'), be = el('button',null,'Edit'), bp = el('button',null,'Padam'); be.type=bp.type='button';
+      be.addEventListener('click', function(){
+        jEdit = x.id; $('jJawatan').value=x.jawatan; $('jNama').value=x.nama; $('jTel').value=x.no_telefon||''; $('jSesi').value=x.sesi||''; $('jUrutan').value=x.urutan; $('jPapar').value = x.papar?'1':'0';
+        $('jTajuk').textContent='Edit: '+x.jawatan; $('btnJBatal').classList.remove('sembunyi'); window.scrollTo({top:0,behavior:'smooth'});
+      });
+      bp.addEventListener('click', async function(){
+        if(!confirm('Padam '+x.jawatan+' — '+x.nama+'?')) return;
+        var r2 = await klien.from('jawatankuasa').delete().eq('id', x.id);
+        if(r2.error){ mesej('ralat','Gagal memadam.'+butiran(r2.error)); return; }
+        mesej('ok','Dipadam.'); muatJ();
+      });
+      a.appendChild(be); a.appendChild(bp); d.appendChild(a); b.appendChild(d);
+    });
+  }
+  $('btnJBatal').addEventListener('click', resetJ);
+  $('fJ').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var o = { jawatan:$('jJawatan').value.trim(), nama:$('jNama').value.trim(), no_telefon:$('jTel').value.trim()||null, sesi:$('jSesi').value.trim()||null, urutan:parseInt($('jUrutan').value,10)||100, papar:$('jPapar').value==='1' };
+    if(o.jawatan.length<2 || o.nama.length<2){ mesej('ralat','Sila isi jawatan dan nama.'); return; }
+    $('btnJ').disabled = true;
+    var r = jEdit ? await klien.from('jawatankuasa').update(o).eq('id', jEdit) : await klien.from('jawatankuasa').insert(o);
+    $('btnJ').disabled = false;
+    if(r.error){ mesej('ralat','Gagal menyimpan.'+butiran(r.error)); return; }
+    mesej('ok', jEdit?'Dikemas kini.':'Ditambah.'); resetJ(); muatJ();
+  });
+
+  // ---- Kutipan ----
+  var kEdit = null, kData = [];
+  function rm(n){ return 'RM '+Number(n).toLocaleString('ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function tarMY(t){ var p=String(t).split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+  $('kJenis').addEventListener('change', function(){ if(!kEdit && !$('kTajukIn').value) $('kTajukIn').placeholder = this.value==='jumaat' ? 'Kutipan Jumaat' : 'Kutipan Hari Raya Aidilfitri'; });
+  function resetK(){ kEdit=null; $('fK').reset(); $('kTajuk').textContent='Tambah kutipan'; $('btnKBatal').classList.add('sembunyi'); }
+  function paparK(){
+    var b = $('senaraiK'); b.textContent='';
+    var t = $('kTapis').value, sen = kData.filter(function(x){ return t==='semua' || x.jenis===t; });
+    var th = new Date().getFullYear(), tj = 0, tr = 0;
+    kData.forEach(function(x){ if(String(x.tarikh).slice(0,4)==th){ if(x.jenis==='jumaat') tj += +x.jumlah; else tr += +x.jumlah; } });
+    $('kJumlahTahun').textContent = 'Jumlah tahun '+th+': Jumaat '+rm(tj)+' · Hari Raya '+rm(tr);
+    if(!sen.length){ b.appendChild(el('p','lembut','Tiada rekod.')); return; }
+    sen.forEach(function(x){
+      var d = el('div','item'), kiri = document.createElement('div');
+      var h = el('b',null,x.tajuk+' '); h.appendChild(el('span','lencana', x.jenis==='jumaat'?'Jumaat':'Hari Raya')); kiri.appendChild(h);
+      kiri.appendChild(el('small',null,[tarMY(x.tarikh), x.catatan, x.papar?'Dipaparkan':'Tidak dipaparkan'].filter(Boolean).join(' · ')));
+      d.appendChild(kiri);
+      var kn = el('div','aks'); kn.appendChild(el('span','jumlah',rm(x.jumlah)));
+      var be = el('button',null,'Edit'), bp = el('button',null,'Padam'); be.type=bp.type='button';
+      be.addEventListener('click', function(){
+        kEdit = x.id; $('kJenis').value=x.jenis; $('kTarikh').value=x.tarikh; $('kTajukIn').value=x.tajuk; $('kJumlah').value=x.jumlah; $('kCatatan').value=x.catatan||''; $('kPapar').value=x.papar?'1':'0';
+        $('kTajuk').textContent='Edit kutipan'; $('btnKBatal').classList.remove('sembunyi'); window.scrollTo({top:0,behavior:'smooth'});
+      });
+      bp.addEventListener('click', async function(){
+        if(!confirm('Padam "'+x.tajuk+'" ('+rm(x.jumlah)+')?')) return;
+        var r2 = await klien.from('kutipan').delete().eq('id', x.id);
+        if(r2.error){ mesej('ralat','Gagal memadam.'+butiran(r2.error)); return; }
+        mesej('ok','Dipadam.'); muatK();
+      });
+      kn.appendChild(be); kn.appendChild(bp); d.appendChild(kn); b.appendChild(d);
+    });
+  }
+  async function muatK(){
+    var r = await klien.from('kutipan').select('*').order('tarikh',{ascending:false}).limit(500);
+    if(r.error){ $('senaraiK').textContent='Gagal membaca.'+butiran(r.error); return; }
+    kData = r.data||[]; paparK();
+  }
+  $('kTapis').addEventListener('change', paparK);
+  $('btnKBatal').addEventListener('click', resetK);
+  $('fK').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var jumlah = parseFloat($('kJumlah').value);
+    var o = { jenis:$('kJenis').value, tarikh:$('kTarikh').value, tajuk:$('kTajukIn').value.trim() || $('kTajukIn').placeholder, jumlah:jumlah, catatan:$('kCatatan').value.trim()||null, papar:$('kPapar').value==='1' };
+    if(!o.tarikh || !(jumlah>=0) || o.tajuk.length<2){ mesej('ralat','Sila isi tarikh, tajuk dan jumlah yang sah.'); return; }
+    $('btnK').disabled = true;
+    var r = kEdit ? await klien.from('kutipan').update(o).eq('id', kEdit) : await klien.from('kutipan').insert(o);
+    $('btnK').disabled = false;
+    if(r.error){ mesej('ralat','Gagal menyimpan.'+butiran(r.error)); return; }
+    mesej('ok', kEdit?'Dikemas kini.':'Ditambah.'); resetK(); muatK();
+  });
+
+  // ---- Mula ----
+  async function muat(){
+    var s = (await klien.auth.getSession()).data.session;
+    if(!s){ paparan('pLog'); return; }
+    var pf = await klien.from('profiles').select('peranan').eq('id', s.user.id).maybeSingle();
+    var per = pf.data ? pf.data.peranan : 'pengguna';
+    if(per!=='ajk' && per!=='super_admin'){ paparan('pTolak'); return; }
+    $('hPengguna').textContent = (per==='super_admin'?'Super Admin':'AJK')+' · '+(s.user.email||'');
+    paparan('pApp');
+    var h = (location.hash||'').slice(1); if(['solat','jawatankuasa','kutipan'].indexOf(h)>=0) tab(h);
+    var z = await klien.from('tetapan_surau').select('nilai').eq('kunci','zon_solat').maybeSingle();
+    var zon = (z.data && z.data.nilai) || 'SGR03';
+    sel.value = zon; if(sel.value!==zon) sel.value='SGR03';
+    $('zonSemasa').textContent = 'Zon paparan semasa: '+sel.value;
+    $('bulan').value = bulanSemasa();
+    await muatDB(); await muatJ(); await muatK();
+  }
+  muat();
+})();
+</script>
+</body>
+</html>

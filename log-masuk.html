@@ -184,6 +184,7 @@ input:focus{outline:2px solid var(--emas);border-color:var(--emas)}
     }
     $('pNama').textContent = r.data.nama_paparan || '-';
     $('pPeranan').textContent = NAMA_PERANAN[r.data.peranan] || r.data.peranan;
+    if(!modReset && (r.data.peranan==='ajk' || r.data.peranan==='super_admin')){ location.replace('panel.html'); }
   }
 
   var modReset = false;

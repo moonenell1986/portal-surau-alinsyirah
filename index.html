@@ -195,6 +195,7 @@ footer a:hover{color:#fff}
         <li><a href="#laman-utama" class="aktif">Laman Utama</a></li>
         <li><a href="#modul">Perkhidmatan</a></li>
         <li><a href="#pengumuman">Pengumuman</a></li>
+        <li><a href="#komuniti">Jawatankuasa</a></li>
         <li><a href="#proses">Cara Mendaftar</a></li>
         <li><a href="#hubungi">Hubungi</a></li>
         <li><a href="log-masuk.html" class="btn-log">Log Masuk AJK</a></li>
@@ -217,19 +218,19 @@ footer a:hover{color:#fff}
         </div>
       </div>
 
-      <aside class="kad-solat" aria-label="Waktu solat contoh">
-        <h3>🕌 Waktu Solat <span class="lencana">Contoh</span></h3>
+      <aside class="kad-solat" aria-label="Waktu solat">
+        <h3>🕌 Waktu Solat <span class="lencana" id="zonSolat"></span></h3>
         <div class="tarikh" id="tarikhHari">—</div>
         <div class="jam" id="jamSemasa">--:--:--</div>
         <ul class="senarai-solat" id="senaraiSolat">
-          <li data-m="05:55"><span>Subuh</span><b>05:55</b></li>
-          <li data-m="07:05"><span>Syuruk</span><b>07:05</b></li>
-          <li data-m="13:10"><span>Zohor</span><b>13:10</b></li>
-          <li data-m="16:35"><span>Asar</span><b>16:35</b></li>
-          <li data-m="19:15"><span>Maghrib</span><b>19:15</b></li>
-          <li data-m="20:25"><span>Isyak</span><b>20:25</b></li>
+          <li data-m="" data-k="subuh"><span>Subuh</span><b>--:--</b></li>
+          <li data-m="" data-k="syuruk"><span>Syuruk</span><b>--:--</b></li>
+          <li data-m="" data-k="zohor"><span>Zohor</span><b>--:--</b></li>
+          <li data-m="" data-k="asar"><span>Asar</span><b>--:--</b></li>
+          <li data-m="" data-k="maghrib"><span>Maghrib</span><b>--:--</b></li>
+          <li data-m="" data-k="isyak"><span>Isyak</span><b>--:--</b></li>
         </ul>
-        <p class="nota-kecil">Masa solat di atas adalah contoh. Sila rujuk JAIS / e-Solat untuk waktu rasmi.</p>
+        <p class="nota-kecil" id="notaSolat">Memuatkan waktu solat...</p>
       </aside>
     </div>
   </div>
@@ -310,6 +311,31 @@ footer a:hover{color:#fff}
     </div>
   </section>
 
+  <!-- JAWATANKUASA & KUTIPAN -->
+  <section id="komuniti">
+    <div class="bekas">
+      <div class="tajuk-seksyen">
+        <span class="label">Pentadbiran Surau</span>
+        <h2>Jawatankuasa &amp; Kutipan</h2>
+        <p>Maklumat dikemas kini oleh AJK surau.</p>
+      </div>
+      <div class="dua-lajur" style="grid-template-columns:1fr 1fr">
+        <div class="panel">
+          <h3>🧑‍🤝‍🧑 Jawatankuasa <span class="lencana" id="sesiJk" style="display:none"></span></h3>
+          <ul class="jadual-aktiviti" id="senaraiJk"><li><span>Memuatkan...</span></li></ul>
+        </div>
+        <div class="panel">
+          <h3>💰 Kutipan</h3>
+          <p class="nota-kecil" id="jumlahJumaat" style="margin:0 0 6px"></p>
+          <h4 style="color:var(--hijau-tua);font-size:.95rem">Kutipan Jumaat</h4>
+          <ul class="jadual-aktiviti" id="senaraiJumaat"><li><span>Memuatkan...</span></li></ul>
+          <h4 style="color:var(--hijau-tua);font-size:.95rem;margin-top:14px">Kutipan Hari Raya</h4>
+          <ul class="jadual-aktiviti" id="senaraiRaya"><li><span>Memuatkan...</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- PROSES -->
   <section id="proses">
     <div class="bekas">
@@ -365,6 +391,7 @@ footer a:hover{color:#fff}
         <ul>
           <li><a href="#modul">Perkhidmatan</a></li>
           <li><a href="#pengumuman">Pengumuman</a></li>
+        <li><a href="#komuniti">Jawatankuasa</a></li>
           <li><a href="#proses">Cara Mendaftar</a></li>
           <li><a href="#hubungi">Hubungi</a></li>
         </ul>
@@ -390,6 +417,8 @@ footer a:hover{color:#fff}
   </div>
 </div>
 
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
   // Tahun pengaki
@@ -449,13 +478,50 @@ footer a:hover{color:#fff}
     var jumpa = false;
     items.forEach(function(li){
       li.classList.remove('seterusnya');
-      var p = li.getAttribute('data-m').split(':');
+      var dm = li.getAttribute('data-m');
+      if(!dm){ jumpa = true; return; }
+      var p = dm.split(':');
       var m = parseInt(p[0],10)*60 + parseInt(p[1],10);
       if(!jumpa && m > kini){ li.classList.add('seterusnya'); jumpa = true; }
     });
     if(!jumpa){ items[0].classList.add('seterusnya'); }
   }
   kemasJam(); setInterval(kemasJam, 1000);
+
+
+  // Data dinamik daripada AJK (RPC awam)
+  var cfgS = window.SURAU_CONFIG || {};
+  if(cfgS.SUPABASE_URL && window.supabase){
+    var kl = window.supabase.createClient(cfgS.SUPABASE_URL, cfgS.SUPABASE_ANON_KEY, {auth:{persistSession:false,autoRefreshToken:false}});
+    var rm = function(n){ return 'RM '+Number(n).toLocaleString('ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2}); };
+    var tm = function(t){ var p=String(t).split('-'); return p[2]+'/'+p[1]+'/'+p[0]; };
+    var isi = function(id, baris){
+      var u = document.getElementById(id); u.textContent='';
+      if(!baris.length){ var l=document.createElement('li'); var sp=document.createElement('span'); sp.textContent='Belum dikemas kini.'; l.appendChild(sp); u.appendChild(l); return; }
+      baris.forEach(function(b){ var l=document.createElement('li'), a=document.createElement('span'), e=document.createElement('em'); a.textContent=b[0]; e.textContent=b[1]; l.appendChild(a); l.appendChild(e); u.appendChild(l); });
+    };
+    kl.rpc('waktu_solat_awam').then(function(r){
+      var d = r.data, nota = document.getElementById('notaSolat');
+      if(r.error || !d){ nota.textContent='Waktu solat tidak dapat dimuatkan.'; return; }
+      document.getElementById('zonSolat').textContent = d.zon;
+      if(!d.ada){ nota.textContent='Waktu solat hari ini belum dikemas kini oleh AJK.'; return; }
+      document.querySelectorAll('#senaraiSolat li').forEach(function(li){
+        var v = d[li.getAttribute('data-k')]; li.setAttribute('data-m', v); li.querySelector('b').textContent = v;
+      });
+      nota.textContent = 'Zon '+d.zon+' (JAKIM). Rujuk e-solat.gov.my untuk waktu rasmi.';
+    }).catch(function(){ document.getElementById('notaSolat').textContent='Waktu solat tidak dapat dimuatkan.'; });
+    kl.rpc('jawatankuasa_awam').then(function(r){
+      var a = r.data || [];
+      isi('senaraiJk', a.map(function(x){ return [x.jawatan, x.nama]; }));
+      var ses = a.length && a[0].sesi; if(ses){ var s=document.getElementById('sesiJk'); s.textContent='Sesi '+ses; s.style.display=''; }
+    });
+    kl.rpc('kutipan_awam').then(function(r){
+      var d = r.data || {jumaat:[],hari_raya:[],jumlah_jumaat_tahun:0,tahun:''};
+      isi('senaraiJumaat', (d.jumaat||[]).map(function(x){ return [tm(x.tarikh)+(x.tajuk?' · '+x.tajuk:''), rm(x.jumlah)]; }));
+      isi('senaraiRaya', (d.hari_raya||[]).map(function(x){ return [x.tajuk+' ('+tm(x.tarikh)+')', rm(x.jumlah)]; }));
+      if(d.jumaat && d.jumaat.length) document.getElementById('jumlahJumaat').textContent = 'Jumlah kutipan Jumaat '+d.tahun+': '+rm(d.jumlah_jumaat_tahun);
+    });
+  }
 
   // Kiraan statistik
   var kiraan = document.querySelectorAll('[data-sasaran]');
@@ -478,7 +544,7 @@ footer a:hover{color:#fff}
 
   // Serlah pautan menu aktif
   var pautan = document.querySelectorAll('nav a[href^="#"]:not(.btn-log)');
-  var seksyen = ['laman-utama','modul','pengumuman','proses','hubungi'].map(function(id){ return document.getElementById(id); });
+  var seksyen = ['laman-utama','modul','pengumuman','komuniti','proses','hubungi'].map(function(id){ return document.getElementById(id); });
   window.addEventListener('scroll', function(){
     var y = window.scrollY + 120, idx = 0;
     seksyen.forEach(function(s,i){ if(s && s.offsetTop <= y) idx = i; });
