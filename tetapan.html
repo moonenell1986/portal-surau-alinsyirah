@@ -77,12 +77,13 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
 
     <div class="kad" id="s-cipta">
       <h2>Cipta akaun AJK baharu</h2>
-      <p class="lembut">Isi maklumat AJK. Sistem mencipta akaun log masuk dan memberi <b>kata laluan sementara</b> sekali sahaja. Serahkan e-mel dan kata laluan itu kepada AJK; dia akan diminta menukar kata laluan semasa log masuk pertama, dan boleh mengemas kini profilnya di <b>Akaun Saya</b>.</p>
+      <p class="lembut">Isi maklumat AJK. Sistem mencipta akaun log masuk dan menggunakan <b>kata laluan sementara</b> yang anda tetapkan di bawah (atau tekan Jana). Serahkan e-mel dan kata laluan itu kepada AJK; dia akan diminta menukar kata laluan itu semasa log masuk pertama, dan boleh mengemas kini profilnya di <b>Akaun Saya</b>.</p>
       <form id="fCipta" autocomplete="off" novalidate>
         <div class="baris">
           <div><label for="cNama">Nama AJK</label><input id="cNama" maxlength="100" placeholder="Nama penuh"></div>
           <div><label for="cEmel">E-mel (ID log masuk)</label><input id="cEmel" type="email" maxlength="120" inputmode="email" placeholder="nama@contoh.com"></div>
           <div><label for="cTel">No. telefon (pilihan)</label><input id="cTel" maxlength="20" inputmode="tel" placeholder="0123456789"></div>
+          <div><label for="cPass">Kata laluan sementara</label><input id="cPass" type="text" maxlength="72" autocomplete="off" placeholder="Sekurang-kurangnya 8 aksara, huruf dan nombor"><button type="button" class="btn" id="btnJana" style="margin-top:8px">Jana kata laluan</button></div>
         </div>
         <button class="btn utama" type="submit" id="btnCipta">Cipta akaun AJK</button>
       </form>
@@ -214,7 +215,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
       (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ s.textContent='Disalin'; }, function(){ s.textContent='Salin gagal, salin secara manual'; });
     });
     b.appendChild(s);
-    b.appendChild(el('p','amaran','Kata laluan ini dipaparkan SEKALI sahaja dan tidak disimpan. Jika hilang, gunakan "Set semula kata laluan". Jangan hantar di kumpulan WhatsApp awam.'));
+    b.appendChild(el('p','amaran','Kata laluan ini tidak disimpan di mana-mana dan tidak boleh dilihat semula. Jika hilang, gunakan "Set semula kata laluan". Jangan hantar di kumpulan WhatsApp awam.'));
     b.scrollIntoView({behavior:'smooth',block:'center'});
   }
   async function panggilAkaun(badan, btn){
@@ -229,13 +230,21 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     paparKataLaluan(data, badan.tindakan==='cipta' ? 'Akaun AJK berjaya dicipta' : 'Kata laluan sementara baharu');
     muatAjk(); return true;
   }
+  $('btnJana').addEventListener('click', function(){
+    var A='ABCDEFGHJKLMNPQRSTUVWXYZ', B='abcdefghijkmnopqrstuvwxyz', C='23456789', S=A+B+C, u=new Uint32Array(12); crypto.getRandomValues(u);
+    var h=[A[u[0]%A.length],B[u[1]%B.length],C[u[2]%C.length]]; for(var i=3;i<12;i++) h.push(S[u[i]%S.length]);
+    $('cPass').value = h.join('');
+  });
   $('fCipta').addEventListener('submit', async function(e){
     e.preventDefault();
     var nama=$('cNama').value.trim(), emel=$('cEmel').value.trim().toLowerCase(), tel=$('cTel').value.trim();
     if(nama.length<3){ mesej('ralat','Sila isi nama AJK (sekurang-kurangnya 3 huruf).'); return; }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emel)){ mesej('ralat','E-mel tidak sah.'); return; }
     if(tel && !/^[0-9+ -]{8,20}$/.test(tel)){ mesej('ralat','No. telefon tidak sah.'); return; }
-    if(await panggilAkaun({tindakan:'cipta', nama:nama, emel:emel, telefon:tel}, $('btnCipta'))){ $('fCipta').reset(); }
+    var kl = $('cPass').value;
+    if(!kl){ mesej('ralat','Sila isi kata laluan sementara, atau tekan Jana kata laluan.'); return; }
+    if(kl.length<8 || !/[A-Za-z]/.test(kl) || !/\d/.test(kl)){ mesej('ralat','Kata laluan mesti sekurang-kurangnya 8 aksara dengan huruf dan nombor.'); return; }
+    if(await panggilAkaun({tindakan:'cipta', nama:nama, emel:emel, telefon:tel, kata_laluan:kl}, $('btnCipta'))){ $('fCipta').reset(); }
   });
   var tmr = null;
   $('cari').addEventListener('input', function(){
