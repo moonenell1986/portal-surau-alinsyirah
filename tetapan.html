@@ -50,6 +50,10 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
 .panel-akses{flex-basis:100%;margin-top:10px;border-top:1px dashed var(--garis);padding-top:8px}
 .panel-akses .ba{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #eef5f3}
 .panel-akses .ba span{flex:1 1 220px;font-size:.88rem}
+.akses-tick{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid #eef5f3;cursor:pointer;font-weight:400;margin:0;color:inherit}
+.akses-tick input{width:22px;height:22px;flex:none}
+.akses-tick small{display:block;color:var(--lembut)}
+.akses-tick.khas span b{color:#4d7a12}
 .panel-akses select{font:inherit;font-size:.85rem;padding:7px 8px;border:1px solid var(--garis);border-radius:8px;background:#fff;max-width:100%}
 .panel-akses select.khas{border-color:var(--emas);background:var(--emas-cair);font-weight:600}
 .item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid var(--garis);border-radius:10px;padding:11px 13px;margin-top:8px}
@@ -90,6 +94,9 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
           <div><label for="cTel">No. telefon (pilihan)</label><input id="cTel" maxlength="20" inputmode="tel" placeholder="0123456789"></div>
           <div><label for="cPass">Kata laluan sementara</label><input id="cPass" type="text" maxlength="72" autocomplete="off" placeholder="Sekurang-kurangnya 8 aksara, huruf dan nombor"><button type="button" class="btn" id="btnJana" style="margin-top:8px">Jana kata laluan</button></div>
         </div>
+        <h3 style="font-size:.98rem;color:var(--hijau-tua);margin:18px 0 2px">Akses AJK ini</h3>
+        <p class="lembut">Tandakan apa yang AJK ini boleh buat. Pada mulanya mengikut Kebenaran AJK umum; ubah jika perlu. Boleh diubah kemudian di Senarai AJK &rarr; Edit akses.</p>
+        <div id="cKebenaran"><p class="lembut">Memuatkan...</p></div>
         <button class="btn utama" type="submit" id="btnCipta">Cipta akaun AJK</button>
       </form>
       <div id="hasilCipta" class="hasil-akaun sembunyi" role="status"></div>
@@ -171,6 +178,8 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
   var sayaId = null, qrBaru = null, qrAda = false;
 
 
+  var SUSUN_AKSES = ['semak_permohonan','urus_rekod','lihat_butiran','mesyuarat','solat','jawatankuasa','kutipan','dashboard_kutipan','pengumuman'];
+  var NOTA_AKSES = {lihat_butiran:'Maklumat peribadi ahli: disyorkan hanya untuk Super Admin.'};
   async function bukaAkses(d, x, btn){
     var ada = d.querySelector('.panel-akses');
     if(ada){ ada.remove(); btn.textContent='Edit akses'; return; }
@@ -179,25 +188,46 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     var r = await klien.rpc('kebenaran_pengguna',{p_user_id:x.id});
     p.textContent='';
     if(r.error){ p.appendChild(el('p','lembut','Gagal membaca akses.'+butiran(r.error))); return; }
-    p.appendChild(el('p','lembut','Pilih "Ikut tetapan umum" untuk mengikut Kebenaran AJK. Pilihan lain hanya untuk '+(x.nama||x.emel)+'. Perubahan berkuat kuasa serta-merta.'));
-    var susun = ['semak_permohonan','urus_rekod','lihat_butiran','mesyuarat','solat','jawatankuasa','kutipan','dashboard_kutipan','pengumuman'];
-    r.data.sort(function(a,c){ return susun.indexOf(a.kunci)-susun.indexOf(c.kunci); }).forEach(function(k){
-      var row = el('div','ba'); row.appendChild(el('span',null,k.tajuk));
-      var sel = document.createElement('select'); sel.setAttribute('aria-label',k.tajuk);
-      [['','Ikut tetapan umum ('+(k.umum?'Dibenarkan':'Tidak dibenarkan')+')'],['1','Dibenarkan'],['0','Tidak dibenarkan']].forEach(function(o){ var op=document.createElement('option'); op.value=o[0]; op.textContent=o[1]; sel.appendChild(op); });
-      var nilai = k.khas===true ? '1' : (k.khas===false ? '0' : ''); sel.value = nilai; sel.classList.toggle('khas', nilai!=='');
-      sel.addEventListener('change', async function(){
-        var lama = nilai; sel.disabled = true;
-        var v = sel.value==='' ? null : sel.value==='1';
-        var r2 = await klien.rpc('tetapkan_kebenaran_pengguna',{p_user_id:x.id, p_kunci:k.kunci, p_nilai:v});
-        sel.disabled = false;
-        if(r2.error){ sel.value = lama; mesej('ralat','Gagal menyimpan akses.'+butiran(r2.error)); return; }
-        nilai = sel.value; sel.classList.toggle('khas', nilai!=='');
-        mesej('ok','Akses '+(x.nama||x.emel)+' dikemas kini: '+k.tajuk+'.');
+    p.appendChild(el('p','lembut','Tandakan apa yang '+(x.nama||x.emel)+' boleh buat. Perubahan berkuat kuasa serta-merta.'));
+    r.data.sort(function(a,c){ return SUSUN_AKSES.indexOf(a.kunci)-SUSUN_AKSES.indexOf(c.kunci); }).forEach(function(k){
+      var row = el('label','akses-tick'); var kiri = document.createElement('span'); kiri.appendChild(el('b',null,k.tajuk));
+      if(NOTA_AKSES[k.kunci]) kiri.appendChild(el('small',null,NOTA_AKSES[k.kunci]));
+      var c = document.createElement('input'); c.type='checkbox'; c.checked = (k.khas===null || k.khas===undefined) ? !!k.umum : !!k.khas;
+      c.addEventListener('change', async function(){
+        c.disabled = true;
+        var r2 = await klien.rpc('tetapkan_kebenaran_pengguna',{p_user_id:x.id, p_kunci:k.kunci, p_nilai:c.checked});
+        c.disabled = false;
+        if(r2.error){ c.checked = !c.checked; mesej('ralat','Gagal menyimpan akses.'+butiran(r2.error)); return; }
+        mesej('ok',(x.nama||x.emel)+': '+k.tajuk+' ('+(c.checked?'dibenarkan':'tidak dibenarkan')+').');
       });
-      row.appendChild(sel); p.appendChild(row);
+      row.appendChild(kiri); row.appendChild(c); p.appendChild(row);
+    });
+    var rs = el('button','btn','Kembalikan semua ikut tetapan umum'); rs.type='button';
+    rs.addEventListener('click', async function(){
+      if(!confirm('Padam semua tetapan khas untuk '+(x.nama||x.emel)+' dan ikut Kebenaran AJK umum?')) return;
+      rs.disabled = true;
+      for(var i=0;i<SUSUN_AKSES.length;i++){ var q = await klien.rpc('tetapkan_kebenaran_pengguna',{p_user_id:x.id, p_kunci:SUSUN_AKSES[i], p_nilai:null}); if(q.error){ rs.disabled=false; mesej('ralat','Gagal.'+butiran(q.error)); return; } }
+      mesej('ok','Akses '+(x.nama||x.emel)+' kini mengikut tetapan umum.');
+      d.querySelector('.panel-akses').remove(); btn.textContent='Edit akses'; bukaAkses(d, x, btn);
+    });
+    p.appendChild(rs);
+  }
+
+  // ---- Pilihan akses pada borang Cipta akaun ----
+  var cKb = [];
+  async function muatCiptaAkses(){
+    var b = $('cKebenaran'), r = await klien.from('kebenaran_ajk').select('kunci,tajuk,dibenarkan'); b.textContent='';
+    if(r.error){ b.appendChild(el('p','lembut','Gagal membaca.'+butiran(r.error))); return; }
+    cKb = r.data.sort(function(a,c){ return SUSUN_AKSES.indexOf(a.kunci)-SUSUN_AKSES.indexOf(c.kunci); });
+    cKb.forEach(function(k){
+      var row = el('label','akses-tick'); var kiri = document.createElement('span'); kiri.appendChild(el('b',null,k.tajuk));
+      if(NOTA_AKSES[k.kunci]) kiri.appendChild(el('small',null,NOTA_AKSES[k.kunci]));
+      var c = document.createElement('input'); c.type='checkbox'; c.checked = !!k.dibenarkan; c.dataset.kunci = k.kunci; c.dataset.asal = k.dibenarkan ? '1' : '0';
+      row.appendChild(kiri); row.appendChild(c); b.appendChild(row);
     });
   }
+  function tetapCiptaAkses(){ document.querySelectorAll('#cKebenaran input').forEach(function(c){ c.checked = c.dataset.asal==='1'; }); }
+
   async function muatAjk(){
     var r = await klien.rpc('senarai_ajk'), a = $('senaraiAjk'), m = $('senaraiMenunggu'); a.textContent=''; m.textContent='';
     if(r.error){ a.appendChild(el('p','lembut','Gagal membaca.'+butiran(r.error))); return; }
@@ -263,7 +293,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     if(btn) btn.disabled = false;
     if(ralat){ mesej('ralat', ralat); return false; }
     paparKataLaluan(data, badan.tindakan==='cipta' ? 'Akaun AJK berjaya dicipta' : 'Kata laluan sementara baharu');
-    muatAjk(); return true;
+    muatAjk(); return data;
   }
   $('btnJana').addEventListener('click', function(){
     var A='ABCDEFGHJKLMNPQRSTUVWXYZ', B='abcdefghijkmnopqrstuvwxyz', C='23456789', S=A+B+C, u=new Uint32Array(12); crypto.getRandomValues(u);
@@ -279,7 +309,17 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     var kl = $('cPass').value;
     if(!kl){ mesej('ralat','Sila isi kata laluan sementara, atau tekan Jana kata laluan.'); return; }
     if(kl.length<8 || !/[A-Za-z]/.test(kl) || !/\d/.test(kl)){ mesej('ralat','Kata laluan mesti sekurang-kurangnya 8 aksara dengan huruf dan nombor.'); return; }
-    if(await panggilAkaun({tindakan:'cipta', nama:nama, emel:emel, telefon:tel, kata_laluan:kl}, $('btnCipta'))){ $('fCipta').reset(); }
+    var tick = {}; document.querySelectorAll('#cKebenaran input').forEach(function(c){ tick[c.dataset.kunci] = c.checked; });
+    var h = await panggilAkaun({tindakan:'cipta', nama:nama, emel:emel, telefon:tel, kata_laluan:kl}, $('btnCipta'));
+    if(!h) return;
+    $('fCipta').reset(); tetapCiptaAkses();
+    // Terap akses yang dipilih kepada akaun baharu (cari id melalui e-mel)
+    var sl = await klien.rpc('senarai_ajk'), baru = sl.data && (sl.data.aktif||[]).filter(function(a){ return (a.emel||'').toLowerCase()===emel; })[0];
+    if(!baru){ mesej('ralat','Akaun dicipta tetapi akses belum ditetapkan. Sila tetapkan di Senarai AJK → Edit akses.'); return; }
+    var gagal = 0;
+    for(var kn in tick){ var q = await klien.rpc('tetapkan_kebenaran_pengguna',{p_user_id:baru.id, p_kunci:kn, p_nilai:tick[kn]}); if(q.error) gagal++; }
+    if(gagal) mesej('ralat','Akaun dicipta tetapi '+gagal+' akses gagal ditetapkan. Semak di Edit akses.'); else mesej('ok','Akaun AJK dicipta dan akses ditetapkan. Salin kata laluan di bawah.');
+    document.getElementById('hasilCipta').scrollIntoView({behavior:'smooth',block:'center'});
   });
   var tmr = null;
   $('cari').addEventListener('input', function(){
@@ -459,7 +499,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     if(!pf.data || pf.data.peranan!=='super_admin'){ paparan('pTolak'); return; }
     $('hPengguna').textContent = 'Super Admin · '+(s.user.email||'');
     paparan('pApp');
-    await muatAjk(); await muatKebenaran(); await muatHubungi(); await muatSosial(); await muatInfaq();
+    await muatAjk(); await muatCiptaAkses(); await muatKebenaran(); await muatHubungi(); await muatSosial(); await muatInfaq();
   }
   muat();
 })();
