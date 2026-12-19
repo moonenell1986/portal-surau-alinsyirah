@@ -377,9 +377,9 @@ footer a:hover{color:#fff}
       <div class="grid-hubungi">
         <div class="panel">
           <div class="maklumat-baris"><div class="ikon-kecil">📍</div><div><b>Alamat</b><span>Surau Al-Insyirah, Bandar Bukit Tinggi 2,<br>Jalan Batu Nilam 34, 41200 Klang, Selangor</span></div></div>
-          <div class="maklumat-baris"><div class="ikon-kecil">☎️</div><div><b>Telefon</b><span>Akan dikemas kini oleh AJK</span></div></div>
-          <div class="maklumat-baris"><div class="ikon-kecil">✉️</div><div><b>E-mel</b><span>Akan dikemas kini oleh AJK</span></div></div>
-          <div class="maklumat-baris"><div class="ikon-kecil">🕐</div><div><b>Waktu Pejabat AJK</b><span>Selepas solat Maghrib</span></div></div>
+          <div class="maklumat-baris"><div class="ikon-kecil">☎️</div><div><b>Telefon</b><span id="hbTel">Akan dikemas kini oleh AJK</span></div></div>
+          <div class="maklumat-baris"><div class="ikon-kecil">✉️</div><div><b>E-mel</b><span id="hbEmel">Akan dikemas kini oleh AJK</span></div></div>
+          <div class="maklumat-baris"><div class="ikon-kecil">🕐</div><div><b>Waktu Pejabat AJK</b><span id="hbWaktu">Akan dikemas kini oleh AJK</span></div></div>
         </div>
         <div class="peta-ruang">
           <div>
@@ -578,6 +578,12 @@ footer a:hover{color:#fff}
       if(d.qr && /^data:image\/(png|jpeg);base64,/.test(d.qr)){ var q=document.getElementById('infaqQr'); q.textContent=''; var im=document.createElement('img'); im.alt='Kod QR infaq'; im.src=d.qr; q.appendChild(im); }
       if(d.no_akaun){ var a=document.getElementById('infaqAkaun'); a.style.display='block'; a.textContent=''; var s1=document.createElement('small'); s1.textContent=[d.bank,d.nama_akaun].filter(Boolean).join(' · ')||'No. akaun'; var b1=document.createElement('b'); b1.textContent=d.no_akaun; a.appendChild(s1); a.appendChild(b1); }
       if(!d.qr && !d.no_akaun) document.getElementById('infaqNota').textContent='Maklumat akaun dan QR akan dikemas kini oleh AJK tidak lama lagi.';
+    });
+    kl.rpc('hubungi_awam').then(function(r){
+      var d = r.data; if(r.error || !d) return;
+      if(d.telefon) document.getElementById('hbTel').textContent = d.telefon;
+      if(d.emel) document.getElementById('hbEmel').textContent = d.emel;
+      if(d.waktu) document.getElementById('hbWaktu').textContent = d.waktu;
     });
     kl.rpc('statistik_awam').then(function(r){
       var d = r.data; if(r.error || !d || d.ahli_aktif===undefined) return;

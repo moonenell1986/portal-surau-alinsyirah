@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Kutipan | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png">
+<meta name="robots" content="noindex">
+<style>
+:root{--hijau-tua:#06504b;--hijau:#00857b;--hijau-cair:#e6f5f3;--emas:#8dc63f;--emas-cair:#eaf5d6;--latar:#f4f9f8;--teks:#1b2b24;--lembut:#5a6b63;--garis:#d5e8e5;--merah:#a12a2a;--merah-cair:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
+.bar{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
+.bar a,.bar button{color:#dcebe3;font:inherit;font-size:.88rem;text-decoration:none;background:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px;cursor:pointer}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 56px}
+.kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:20px 18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
+h1{font-size:1.25rem;color:var(--hijau)}h2{font-size:1.05rem;color:var(--hijau-tua);margin-bottom:6px}
+.lembut{color:var(--lembut);font-size:.88rem}
+.tab{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab button{font:inherit;font-size:.9rem;padding:9px 16px;border-radius:20px;border:1px solid var(--garis);background:#fff;cursor:pointer}
+.tab button.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--lembut);margin:10px 0 4px}
+input,select,textarea{font:inherit;font-size:.92rem;width:100%;padding:9px 10px;border:1px solid var(--garis);border-radius:9px;background:#fff;color:var(--teks)}
+textarea{min-height:90px}
+.baris{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
+.btn{font:inherit;font-size:.88rem;font-weight:600;padding:9px 16px;border-radius:9px;border:1px solid var(--garis);background:#fff;cursor:pointer;margin:12px 8px 0 0}
+.btn.utama{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.btn.bahaya{color:var(--merah);border-color:#e6bcbc}
+.btn:disabled{opacity:.5;cursor:wait}
+.mesej{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
+.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}
+.mesej.ok{display:block;background:#d7f0ec;color:#00695f}
+.mesej.info{display:block;background:var(--emas-cair);color:#3f5a10}
+.jadual{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{border-bottom:1px solid var(--garis);padding:5px 6px;text-align:left;white-space:nowrap}
+th{color:var(--lembut);font-weight:600}
+td input{padding:5px 6px;font-size:.85rem;min-width:92px}
+.item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid var(--garis);border-radius:10px;padding:11px 13px;margin-top:8px}
+.item b{color:var(--hijau-tua)}.item small{display:block;color:var(--lembut)}
+.item .aks button{font:inherit;font-size:.8rem;padding:6px 11px;border-radius:8px;border:1px solid var(--garis);background:#fff;cursor:pointer;margin-left:6px}
+.lencana{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.72rem;font-weight:700;background:var(--emas-cair);color:#4d6b14}
+.jumlah{font-weight:700;color:var(--hijau)}
+.btn-link{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font-weight:700;text-decoration:none}
+.sembunyi{display:none}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat div{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.35rem;color:var(--hijau)}.stat span{font-size:.78rem;color:var(--lembut)}
+.stat small{display:block;font-size:.74rem;margin-top:2px}.naik{color:#00695f}.turun{color:var(--merah)}
+svg.carta{width:100%;height:auto;display:block}
+.carta text{font-family:inherit;fill:#5a6b63}
+@media (max-width:700px){.stat{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <b>Dashboard Kutipan<small id="hPengguna">Jumaat &amp; Hari Raya</small></b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="panel.html">← Panel</a><a href="index.html">Laman utama</a></div>
+  </div>
+</header>
+<main>
+  <div id="pMuat" class="kad"><p class="lembut">Memuatkan...</p></div>
+  <div id="pLog" class="kad sembunyi"><h1>Sila log masuk dahulu</h1><a class="btn-link" href="log-masuk.html">Log masuk</a></div>
+  <div id="pTolak" class="kad sembunyi"><h1>Akses dihadkan</h1><p class="lembut">Anda tidak mempunyai kebenaran untuk melihat dashboard ini.</p><a class="btn-link" href="panel.html">Ke panel</a></div>
+  <div id="pApp" class="sembunyi">
+    <div id="mesej" class="mesej"></div>
+    <div class="baris" style="margin-bottom:12px"><div><label for="tahun">Tahun</label><select id="tahun"></select></div></div>
+    <div class="stat">
+      <div><b id="sJumaat">-</b><span>Jumlah kutipan Jumaat</span><small id="sJumaatBil"></small></div>
+      <div><b id="sPurata">-</b><span>Purata sehari Jumaat</span><small id="sTinggi"></small></div>
+      <div><b id="sBulan">-</b><span id="sBulanTajuk">Bulan ini</span><small id="sBanding"></small></div>
+      <div><b id="sRaya">-</b><span>Jumlah Hari Raya</span><small id="sRayaBil"></small></div>
+    </div>
+    <div class="kad"><h2>Kutipan Jumaat mengikut bulan</h2><div id="cBulan"></div></div>
+    <div class="kad"><h2>Kutipan Jumaat mingguan (12 Jumaat terkini)</h2><div id="cMinggu"></div></div>
+    <div class="kad"><h2>Kutipan Hari Raya mengikut tahun</h2><div id="cRaya"></div><div id="senaraiRaya" style="margin-top:10px"></div></div>
+    <p class="lembut">Termasuk semua rekod, juga yang tidak dipaparkan di laman utama.</p>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var cfg = window.SURAU_CONFIG || {};
+  var $ = function(id){ return document.getElementById(id); };
+  var BHG = ['pMuat','pLog','pTolak','pApp'];
+  function paparan(id){ BHG.forEach(function(b){ $(b).classList.toggle('sembunyi', b !== id); }); }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
+  var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  var BLN = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+  var data = [];
+  function rm(n){ return 'RM '+Number(n).toLocaleString('ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function rmk(n){ return n>=1000 ? (n/1000).toFixed(n>=10000?0:1)+'k' : String(Math.round(n)); }
+  var NS = 'http://www.w3.org/2000/svg';
+  function s(tag, a, txt){ var e=document.createElementNS(NS,tag); for(var k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; return e; }
+  function carta(bekas, label, nilai, warna){
+    bekas.textContent='';
+    if(!nilai.length || !nilai.some(function(v){return v>0;})){ bekas.appendChild(el('p','lembut','Tiada data.')); return; }
+    var W=640,H=240,kiri=10,bawah=34,atas=22, n=nilai.length, maks=Math.max.apply(null,nilai), lebar=(W-kiri*2)/n, bw=Math.min(40,lebar*0.62);
+    var sv=s('svg',{viewBox:'0 0 '+W+' '+H,'class':'carta',role:'img'});
+    sv.appendChild(s('line',{x1:kiri,x2:W-kiri,y1:H-bawah,y2:H-bawah,stroke:'#d5e8e5'}));
+    nilai.forEach(function(v,i){
+      var h = maks ? (v/maks)*(H-bawah-atas) : 0, x = kiri+i*lebar+(lebar-bw)/2, y = H-bawah-h;
+      var g = s('g',{});
+      var t = s('title',{},label[i]+': '+rm(v)); g.appendChild(t);
+      g.appendChild(s('rect',{x:x,y:y,width:bw,height:Math.max(h,v>0?2:0),rx:4,fill:warna||'#00857b'}));
+      if(v>0) g.appendChild(s('text',{x:x+bw/2,y:y-5,'text-anchor':'middle','font-size':11},rmk(v)));
+      g.appendChild(s('text',{x:x+bw/2,y:H-bawah+16,'text-anchor':'middle','font-size':11},label[i]));
+      sv.appendChild(g);
+    });
+    bekas.appendChild(sv);
+  }
+  function jum(arr){ return arr.reduce(function(a,x){ return a+ +x.jumlah; },0); }
+  function lukis(){
+    var th = +$('tahun').value;
+    var j = data.filter(function(x){ return x.jenis==='jumaat' && +String(x.tarikh).slice(0,4)===th; });
+    var h = data.filter(function(x){ return x.jenis==='hari_raya' && +String(x.tarikh).slice(0,4)===th; });
+    var tj = jum(j);
+    $('sJumaat').textContent = rm(tj); $('sJumaatBil').textContent = j.length+' Jumaat direkod';
+    $('sPurata').textContent = j.length ? rm(tj/j.length) : '-';
+    var top = j.slice().sort(function(a,b){ return b.jumlah-a.jumlah; })[0];
+    $('sTinggi').textContent = top ? 'Tertinggi '+rm(top.jumlah) : '';
+    var now = new Date(), bi = (th===now.getFullYear()) ? now.getMonth() : 11;
+    var bln = [0,0,0,0,0,0,0,0,0,0,0,0]; j.forEach(function(x){ bln[+String(x.tarikh).slice(5,7)-1] += +x.jumlah; });
+    $('sBulanTajuk').textContent = 'Jumaat '+BLN[bi]+' '+th; $('sBulan').textContent = rm(bln[bi]);
+    var sb = $('sBanding'); sb.className=''; sb.textContent='';
+    if(bi>0 && bln[bi-1]>0){ var p=(bln[bi]-bln[bi-1])/bln[bi-1]*100; sb.textContent=(p>=0?'▲ ':'▼ ')+Math.abs(p).toFixed(0)+'% berbanding '+BLN[bi-1]; sb.className=p>=0?'naik':'turun'; }
+    $('sRaya').textContent = rm(jum(h)); $('sRayaBil').textContent = h.length+' rekod';
+    carta($('cBulan'), BLN, bln, '#00857b');
+    var mg = data.filter(function(x){ return x.jenis==='jumaat'; }).sort(function(a,b){ return a.tarikh<b.tarikh?-1:1; }).slice(-12);
+    carta($('cMinggu'), mg.map(function(x){ return String(x.tarikh).slice(8)+'/'+String(x.tarikh).slice(5,7); }), mg.map(function(x){ return +x.jumlah; }), '#8dc63f');
+    var tahunRaya = {}; data.filter(function(x){return x.jenis==='hari_raya';}).forEach(function(x){ var y=String(x.tarikh).slice(0,4); tahunRaya[y]=(tahunRaya[y]||0)+ +x.jumlah; });
+    var ky = Object.keys(tahunRaya).sort();
+    carta($('cRaya'), ky, ky.map(function(y){return tahunRaya[y];}), '#06504b');
+    var sr = $('senaraiRaya'); sr.textContent='';
+    h.sort(function(a,b){ return a.tarikh<b.tarikh?1:-1; }).forEach(function(x){
+      var d=el('div','item'); var l=document.createElement('div'); l.appendChild(el('b',null,x.tajuk)); l.appendChild(el('small',null,String(x.tarikh).split('-').reverse().join('/')));
+      d.appendChild(l); d.appendChild(el('span','jumlah',rm(x.jumlah))); sr.appendChild(d);
+    });
+  }
+  async function muat(){
+    var ses = (await klien.auth.getSession()).data.session;
+    if(!ses){ paparan('pLog'); return; }
+    var kb = await klien.rpc('kebenaran_saya');
+    if(!kb.data || kb.data.dashboard_kutipan !== true){ paparan('pTolak'); return; }
+    var r = await klien.from('kutipan').select('jenis,tajuk,tarikh,jumlah').order('tarikh').limit(5000);
+    if(r.error){ $('pMuat').textContent='Gagal membaca data.'; paparan('pMuat'); return; }
+    data = r.data || [];
+    var ths = {}; data.forEach(function(x){ ths[String(x.tarikh).slice(0,4)] = 1; });
+    var sk = new Date().getFullYear(); ths[sk]=1;
+    Object.keys(ths).sort().reverse().forEach(function(y){ var o=el('option',null,y); o.value=y; $('tahun').appendChild(o); });
+    $('tahun').value = String(sk);
+    $('tahun').addEventListener('change', lukis);
+    paparan('pApp'); lukis();
+  }
+  muat();
+})();
+</script>
+</body>
+</html>

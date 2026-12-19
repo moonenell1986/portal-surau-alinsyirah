@@ -97,7 +97,16 @@ dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
   function butiran(e){ return e ? '  [Butiran teknikal: ' + [e.status,e.code,(e.message||'').slice(0,160)].filter(Boolean).join(' | ') + ']' : ''; }
   if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
   var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
-  var sesi=null, semua=[], tapis='aktif_semak';
+  var sesi=null, semua=[], tapis='aktif_semak', KB={};
+  var S = function(v){ return KB.lihat_butiran ? v : 'Disembunyikan'; };
+  async function gabung(rows){
+    if(!KB.lihat_butiran || !rows.length) return;
+    var ids=[]; rows.forEach(function(x){ if(x.ahli_id && ids.indexOf(x.ahli_id)<0) ids.push(x.ahli_id); });
+    if(!ids.length) return;
+    var r=await klien.rpc('ahli_butiran',{p_ids:ids}); if(r.error||!r.data) return;
+    var m={}; r.data.forEach(function(b){ m[b.id]=b; });
+    rows.forEach(function(x){ if(x.ahli && m[x.ahli_id]) Object.assign(x.ahli, m[x.ahli_id]); });
+  }
   var LABEL = { draf:'Draf', dihantar:'Menunggu semakan', dalam_semakan:'Sedang disemak', perlu_pembetulan:'Perlu pembetulan', diluluskan:'Diluluskan', ditolak:'Ditolak' };
   var TABS = [['aktif_semak','Perlu tindakan'],['perlu_pembetulan','Perlu pembetulan'],['diluluskan','Diluluskan'],['ditolak','Ditolak'],['semua','Semua']];
 
@@ -114,6 +123,7 @@ dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
     if(per !== 'ajk' && per !== 'super_admin'){ $('tPeranan').textContent = per; paparan('pTolak'); return; }
     $('hPengguna').textContent = (per==='super_admin'?'Super Admin':'AJK') + ' · ' + (sesi.user.email||'');
     paparan('pAdmin');
+    var kbr = await klien.rpc('kebenaran_saya'); KB = kbr.data || {};
     await muatSenarai();
     await muatTuntutan();
     await muatPermintaan();
@@ -121,10 +131,11 @@ dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
 
   async function muatSenarai(){
     var r = await klien.from('permohonan')
-      .select('id,no_rujukan,status,catatan_ajk,tarikh_hantar,created_at,pemohon_id,ahli:ahli_kariah(nama_penuh,no_mykad_akhir4,jantina,tarikh_lahir,no_telefon,emel,alamat_1,alamat_2,poskod,bandar,negeri,no_ahli,status_keahlian)')
+      .select('id,no_rujukan,status,catatan_ajk,tarikh_hantar,created_at,pemohon_id,ahli_id,ahli:ahli_kariah(nama_penuh,no_mykad_akhir4,no_ahli,status_keahlian)')
       .order('created_at',{ascending:false}).limit(200);
     if(r.error){ mesej('ralat','Gagal membaca senarai.'+butiran(r.error)); return; }
     semua = r.data || [];
+    await gabung(semua);
     var k = function(s){ return semua.filter(function(p){ return s.indexOf(p.status)>=0; }).length; };
     $('n1').textContent = k(['dihantar','dalam_semakan']);
     $('n2').textContent = k(['perlu_pembetulan']);
@@ -137,11 +148,12 @@ dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
   var MEDAN_P = { nama_penuh:'Nama', no_telefon:'Telefon', emel:'E-mel', alamat_1:'Alamat 1', alamat_2:'Alamat 2', poskod:'Poskod', bandar:'Bandar', negeri:'Negeri', jantina:'Jantina', tarikh_lahir:'Tarikh lahir' };
   async function muatPermintaan(){
     var r=await klien.from('permintaan_ahli')
-      .select('id,jenis,sebab,catatan,butiran,nama_pemohon,telefon_pemohon,created_at,ahli:ahli_kariah(nama_penuh,no_mykad_akhir4,no_ahli,no_telefon)')
+      .select('id,jenis,sebab,catatan,butiran,nama_pemohon,telefon_pemohon,created_at,ahli_id,ahli:ahli_kariah(nama_penuh,no_mykad_akhir4,no_ahli)')
       .eq('status','menunggu').order('created_at');
     var k=$('senaraiPermintaan'); k.textContent='';
     if(r.error || !r.data.length){ $('kPermintaan').classList.add('sembunyi'); return; }
     $('kPermintaan').classList.remove('sembunyi');
+    await gabung(r.data);
     r.data.forEach(function(q){
       var a=q.ahli||{}, d=el('div','catatan');
       d.appendChild(el('div',null,(q.jenis==='keluar'?'KELUAR: ':'PEMBETULAN: ')+(a.nama_penuh||'-')+' (MyKad ********'+(a.no_mykad_akhir4||'----')+(a.no_ahli?', No. ahli '+a.no_ahli:'')+')'));
@@ -149,8 +161,9 @@ dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
       Object.keys(q.butiran||{}).forEach(function(m){ d.appendChild(el('div',null,'Ubah '+(MEDAN_P[m]||m)+' kepada: '+q.butiran[m])); });
       if(q.catatan) d.appendChild(el('div',null,'Catatan ahli: '+q.catatan));
       if(q.nama_pemohon||q.telefon_pemohon) d.appendChild(el('div',null,'Pemohon: '+(q.nama_pemohon||'-')+' · '+(q.telefon_pemohon||'-')));
-      d.appendChild(el('div',null,'Telefon ahli berdaftar: '+(a.no_telefon||'-')));
+      d.appendChild(el('div',null,'Telefon ahli berdaftar: '+S(a.no_telefon||'-')));
       var ak=el('div','aksi');
+      if(!KB.semak_permohonan){ d.appendChild(el('div','lembut','Anda tidak mempunyai kebenaran untuk memutuskan permintaan.')); k.appendChild(d); return; }
       [['Luluskan','lulus',true],['Tolak','tolak',false]].forEach(function(x){
         var b=el('button',x[1],x[0]); b.type='button';
         b.addEventListener('click',async function(){
@@ -222,7 +235,7 @@ dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
       d.appendChild(h);
       var dl=el('dl');
       var alamat=[a.alamat_1,a.alamat_2,[a.poskod,a.bandar].filter(Boolean).join(' '),a.negeri].filter(Boolean).join(', ');
-      [['No. MyKad','********'+(a.no_mykad_akhir4||'----')],['Jantina',a.jantina||'-'],['Tarikh lahir',tarikh(a.tarikh_lahir)],['Telefon',a.no_telefon||'-'],['E-mel',a.emel||'-'],['Alamat',alamat||'-'],['Tarikh hantar',tarikh(p.tarikh_hantar||p.created_at)],['No. ahli',a.no_ahli||'Belum diberikan']].forEach(function(x){
+      [['No. MyKad','********'+(a.no_mykad_akhir4||'----')],['Jantina',S(a.jantina||'-')],['Tarikh lahir',S(tarikh(a.tarikh_lahir))],['Telefon',S(a.no_telefon||'-')],['E-mel',S(a.emel||'-')],['Alamat',S(alamat||'-')],['Tarikh hantar',tarikh(p.tarikh_hantar||p.created_at)],['No. ahli',a.no_ahli||'Belum diberikan']].forEach(function(x){
         dl.appendChild(el('dt',null,x[0])); dl.appendChild(el('dd',null,x[1]));
       });
       d.appendChild(dl);
@@ -233,8 +246,9 @@ dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
         b.addEventListener('click',function(){ tindakan(p,status,perluCatatan,b); });
         ak.appendChild(b);
       }
-      if(p.status==='dihantar') btn('Mula semakan','','dalam_semakan',false);
-      if(p.status==='dihantar'||p.status==='dalam_semakan'){
+      var boleh=!!KB.semak_permohonan;
+      if(boleh && p.status==='dihantar') btn('Mula semakan','','dalam_semakan',false);
+      if(boleh && (p.status==='dihantar'||p.status==='dalam_semakan')){
         btn('Luluskan','lulus','diluluskan',false);
         btn('Minta pembetulan','','perlu_pembetulan',true);
         btn('Tolak','tolak','ditolak',true);

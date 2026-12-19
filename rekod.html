@@ -90,7 +90,8 @@ button:disabled{opacity:.5;cursor:wait}
   function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
   if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
   var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
-  var sesi=null, peranan='pengguna', semua=[], buka=null;
+  var sesi=null, peranan='pengguna', semua=[], buka=null, KB={};
+  var S = function(v){ return KB.lihat_butiran ? v : 'Disembunyikan'; };
   var LABEL = { menunggu:'Menunggu', aktif:'Aktif', tidak_aktif:'Tidak aktif', digantung:'Digantung', ditolak:'Ditolak' };
   var JANTINA = { lelaki:'Lelaki', perempuan:'Perempuan' };
 
@@ -104,16 +105,22 @@ button:disabled{opacity:.5;cursor:wait}
     peranan = pf.data ? pf.data.peranan : 'pengguna';
     if(peranan !== 'ajk' && peranan !== 'super_admin'){ paparan('pTolak'); return; }
     $('hPengguna').textContent = (peranan==='super_admin'?'Super Admin':'AJK') + ' · ' + (sesi.user.email||'');
+    var kbr = await klien.rpc('kebenaran_saya'); KB = kbr.data || {};
     paparan('pAdmin');
     await muatSenarai();
   }
 
   async function muatSenarai(){
     var r = await klien.from('ahli_kariah')
-      .select('id,no_ahli,no_ahli_lama,kategori_ahli,jenis_id,nama_penuh,no_mykad_akhir4,jantina,tarikh_lahir,no_telefon,emel,alamat_1,alamat_2,poskod,bandar,negeri,status_keahlian,sumber,created_at')
+      .select('id,no_ahli,no_ahli_lama,kategori_ahli,jenis_id,nama_penuh,no_mykad_akhir4,status_keahlian,sumber,created_at')
       .order('created_at',{ascending:false}).limit(1000);
     if(r.error){ mesej('ralat','Gagal membaca senarai.'+butiran(r.error)); return; }
-    semua = r.data || []; lukis();
+    semua = r.data || [];
+    if(KB.lihat_butiran && semua.length){
+      var b = await klien.rpc('ahli_butiran',{p_ids:semua.map(function(x){return x.id;})});
+      if(!b.error && b.data){ var m={}; b.data.forEach(function(x){ m[x.id]=x; }); semua.forEach(function(x){ if(m[x.id]) Object.assign(x,m[x.id]); }); }
+    }
+    lukis();
   }
 
   function padan(a,q){
@@ -135,15 +142,15 @@ button:disabled{opacity:.5;cursor:wait}
       d.appendChild(h);
       var dl=el('dl');
       var alamat=[a.alamat_1,a.alamat_2,[a.poskod,a.bandar].filter(Boolean).join(' '),a.negeri].filter(Boolean).join(', ');
-      [[a.jenis_id==='pasport'?'No. pasport':'No. MyKad','********'+a.no_mykad_akhir4],['Kategori',a.kategori_ahli||'-'],['No. ahli lama',a.no_ahli_lama||'-'],['Jantina',JANTINA[a.jantina]||'-'],['Tarikh lahir',tarikh(a.tarikh_lahir)],['Telefon',a.no_telefon||'-'],['E-mel',a.emel||'-'],['Alamat',alamat||'-'],['Sumber',a.sumber==='import'?'Import':'Pendaftaran'],['Didaftar',tarikh(a.created_at)]].forEach(function(x){
+      [[a.jenis_id==='pasport'?'No. pasport':'No. MyKad','********'+a.no_mykad_akhir4],['Kategori',a.kategori_ahli||'-'],['No. ahli lama',a.no_ahli_lama||'-'],['Jantina',S(JANTINA[a.jantina]||'-')],['Tarikh lahir',S(tarikh(a.tarikh_lahir))],['Telefon',S(a.no_telefon||'-')],['E-mel',S(a.emel||'-')],['Alamat',S(alamat||'-')],['Sumber',a.sumber==='import'?'Import':'Pendaftaran'],['Didaftar',tarikh(a.created_at)]].forEach(function(x){
         dl.appendChild(el('dt',null,x[0])); dl.appendChild(el('dd',null,x[1]));
       });
       d.appendChild(dl);
       var ak=el('div','aksi');
       var b=el('button','sek', buka===a.id?'Tutup':'Kemas kini'); b.type='button';
       b.addEventListener('click',function(){ buka = (buka===a.id?null:a.id); lukis(); });
-      ak.appendChild(b); d.appendChild(ak);
-      if(buka===a.id) d.appendChild(borangEdit(a));
+      if(KB.urus_rekod){ ak.appendChild(b); d.appendChild(ak); }
+      if(KB.urus_rekod && buka===a.id) d.appendChild(borangEdit(a));
       s.appendChild(d);
     });
     if(hasil.length>100) s.appendChild(el('p','lembut','Memaparkan 100 pertama. Gunakan carian untuk menapis.'));
@@ -159,13 +166,16 @@ button:disabled{opacity:.5;cursor:wait}
     var f=el('form'); f.style.marginTop='14px'; f.noValidate=true;
     var g=el('div','grid'); f.appendChild(g);
     var nama=medan(g,'Nama penuh',a.nama_penuh,'text',150,true);
-    var tel=medan(g,'No. telefon',a.no_telefon,'tel',20);
-    var emel=medan(g,'E-mel',a.emel,'email',120);
-    var a1=medan(g,'Alamat baris 1',a.alamat_1,'text',150,true);
-    var a2=medan(g,'Alamat baris 2',a.alamat_2,'text',150,true);
-    var pk=medan(g,'Poskod',a.poskod,'text',5);
-    var bd=medan(g,'Bandar',a.bandar,'text',80);
-    var ng=medan(g,'Negeri',a.negeri,'text',80);
+    var lh=!!KB.lihat_butiran, tel,emel,a1,a2,pk,bd,ng;
+    if(lh){
+      tel=medan(g,'No. telefon',a.no_telefon,'tel',20);
+      emel=medan(g,'E-mel',a.emel,'email',120);
+      a1=medan(g,'Alamat baris 1',a.alamat_1,'text',150,true);
+      a2=medan(g,'Alamat baris 2',a.alamat_2,'text',150,true);
+      pk=medan(g,'Poskod',a.poskod,'text',5);
+      bd=medan(g,'Bandar',a.bandar,'text',80);
+      ng=medan(g,'Negeri',a.negeri,'text',80);
+    } else { var nt=el('div','penuh'); nt.appendChild(el('p','lembut','Butiran hubungan dan alamat hanya boleh diubah oleh pengguna yang dibenarkan melihat butiran lengkap.')); g.appendChild(nt); }
     var sel=null;
     var w=el('div','penuh'); w.appendChild(el('label',null,'Status keahlian'));
     var boleh = peranan==='super_admin' || (a.status_keahlian!=='menunggu' && a.status_keahlian!=='ditolak');
@@ -183,11 +193,10 @@ button:disabled{opacity:.5;cursor:wait}
     f.addEventListener('submit',async function(e){
       e.preventDefault();
       if(nama.value.trim().length<3){ mesej('ralat','Nama terlalu pendek.'); return; }
-      if(tel.value.trim() && !/^[0-9+ -]{8,20}$/.test(tel.value.trim())){ mesej('ralat','No. telefon tidak sah.'); return; }
-      if(pk.value.trim() && !/^[0-9]{5}$/.test(pk.value.trim())){ mesej('ralat','Poskod mesti 5 digit.'); return; }
-      var u={ nama_penuh:nama.value.trim(), no_telefon:tel.value.trim()||null, emel:emel.value.trim()||null,
-              alamat_1:a1.value.trim()||null, alamat_2:a2.value.trim()||null, poskod:pk.value.trim()||null,
-              bandar:bd.value.trim()||null, negeri:ng.value.trim()||null };
+      if(lh && tel.value.trim() && !/^[0-9+ -]{8,20}$/.test(tel.value.trim())){ mesej('ralat','No. telefon tidak sah.'); return; }
+      if(lh && pk.value.trim() && !/^[0-9]{5}$/.test(pk.value.trim())){ mesej('ralat','Poskod mesti 5 digit.'); return; }
+      var u={ nama_penuh:nama.value.trim() };
+      if(lh){ u.no_telefon=tel.value.trim()||null; u.emel=emel.value.trim()||null; u.alamat_1=a1.value.trim()||null; u.alamat_2=a2.value.trim()||null; u.poskod=pk.value.trim()||null; u.bandar=bd.value.trim()||null; u.negeri=ng.value.trim()||null; }
       if(sel && sel.value!==a.status_keahlian) u.status_keahlian=sel.value;
       bt.disabled=true;
       var r=await klien.from('ahli_kariah').update(u).eq('id',a.id).select('id');
