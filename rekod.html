@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekod Ahli | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#0b4d36">
+<meta name="robots" content="noindex">
+<style>
+:root{--hijau-tua:#073b29;--hijau:#0b4d36;--hijau-cair:#e8f3ee;--emas:#c9a227;--emas-cair:#f6edcc;--latar:#f5f8f6;--teks:#1b2b24;--lembut:#5a6b63;--garis:#dce6e0;--merah:#a12a2a;--merah-cair:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+.jalur{background:var(--emas-cair);color:#6b5510;font-size:.82rem;text-align:center;padding:8px 14px}
+header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
+.bar{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
+.bar a,.bar button{color:#dcebe3;font:inherit;font-size:.88rem;text-decoration:none;background:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px;cursor:pointer}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 56px}
+.kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:22px 18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
+h1{font-size:1.3rem;color:var(--hijau)}
+.lembut{color:var(--lembut);font-size:.9rem}
+.cari{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--garis);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid var(--emas);border-color:var(--emas)}
+label{display:block;font-size:.82rem;font-weight:600;margin:10px 0 3px;color:var(--hijau-tua)}
+.item{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.item h3{font-size:1rem;color:var(--hijau-tua);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.lencana{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.78rem;font-weight:700;background:var(--emas-cair);color:#7a6112}
+.lencana.aktif{background:#d9f0e4;color:#0b5a38}.lencana.bahaya{background:var(--merah-cair);color:var(--merah)}
+dl{display:grid;grid-template-columns:120px 1fr;gap:3px 12px;margin-top:8px;font-size:.87rem}
+dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
+.aksi{margin-top:12px}
+button.sek,.btn{font:inherit;font-size:.85rem;font-weight:600;padding:9px 14px;border-radius:9px;border:1px solid var(--garis);background:#fff;cursor:pointer}
+button.utama{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+button:disabled{opacity:.5;cursor:wait}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.penuh{grid-column:1/-1}
+.mesej{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
+.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}
+.mesej.ok{display:block;background:#d9f0e4;color:#0b5a38}
+.btnl{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font-weight:700;text-decoration:none}
+.sembunyi{display:none}
+@media (max-width:620px){.cari,.grid{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:5px}}
+</style>
+</head>
+<body>
+<div class="jalur"><strong>PERINGKAT UJIAN:</strong> data rekaan sahaja.</div>
+<header>
+  <div class="bar">
+    <b>Pengurusan Rekod Ahli<small id="hPengguna">Surau Al-Insyirah</small></b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="admin.html">Dashboard AJK</a>
+      <a href="index.html">Laman utama</a>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="pMuat" class="kad"><p class="lembut">Memuatkan...</p></div>
+  <div id="pLog" class="kad sembunyi"><h1>Sila log masuk dahulu</h1><a class="btnl" href="log-masuk.html">Log masuk</a></div>
+  <div id="pTolak" class="kad sembunyi"><h1>Akses dihadkan</h1><p class="lembut" style="margin-top:6px">Halaman ini untuk AJK dan Super Admin sahaja.</p><a class="btnl" href="ahli.html">Ke halaman ahli</a></div>
+
+  <div id="pAdmin" class="sembunyi">
+    <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
+    <div class="cari">
+      <input id="cCari" type="search" placeholder="Cari nama, no. ahli, telefon atau 4 digit akhir MyKad" autocomplete="off">
+      <select id="cStatus">
+        <option value="">Semua status</option>
+        <option value="menunggu">Menunggu</option>
+        <option value="aktif">Aktif</option>
+        <option value="tidak_aktif">Tidak aktif</option>
+        <option value="digantung">Digantung</option>
+        <option value="ditolak">Ditolak</option>
+      </select>
+    </div>
+    <p class="lembut" id="jumlah" style="margin-bottom:10px"></p>
+    <div id="senarai"></div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var cfg = window.SURAU_CONFIG || {};
+  var $ = function(id){ return document.getElementById(id); };
+  var BHG = ['pMuat','pLog','pTolak','pAdmin'];
+  function paparan(id){ BHG.forEach(function(b){ $(b).classList.toggle('sembunyi', b !== id); }); }
+  function mesej(j,t){ var m=$('mesej'); m.className='mesej '+j; m.textContent=t; window.scrollTo({top:0,behavior:'smooth'}); }
+  function butiran(e){ return e ? '  [Butiran teknikal: ' + [e.status,e.code,(e.message||'').slice(0,160)].filter(Boolean).join(' | ') + ']' : ''; }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
+  var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  var sesi=null, peranan='pengguna', semua=[], buka=null;
+  var LABEL = { menunggu:'Menunggu', aktif:'Aktif', tidak_aktif:'Tidak aktif', digantung:'Digantung', ditolak:'Ditolak' };
+  var JANTINA = { lelaki:'Lelaki', perempuan:'Perempuan' };
+
+  function tarikh(t){ if(!t) return '-'; try{ return new Date(t).toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return '-'; } }
+
+  async function muat(){
+    var r0 = await klien.auth.getSession(); sesi = r0.data.session;
+    if(!sesi){ paparan('pLog'); return; }
+    var pf = await klien.from('profiles').select('peranan').eq('id', sesi.user.id).maybeSingle();
+    if(pf.error){ $('pMuat').textContent='Gagal membaca profil.'+butiran(pf.error); paparan('pMuat'); return; }
+    peranan = pf.data ? pf.data.peranan : 'pengguna';
+    if(peranan !== 'ajk' && peranan !== 'super_admin'){ paparan('pTolak'); return; }
+    $('hPengguna').textContent = (peranan==='super_admin'?'Super Admin':'AJK') + ' · ' + (sesi.user.email||'');
+    paparan('pAdmin');
+    await muatSenarai();
+  }
+
+  async function muatSenarai(){
+    var r = await klien.from('ahli_kariah')
+      .select('id,no_ahli,nama_penuh,no_mykad_akhir4,jantina,tarikh_lahir,no_telefon,emel,alamat_1,alamat_2,poskod,bandar,negeri,status_keahlian,sumber,created_at')
+      .order('created_at',{ascending:false}).limit(1000);
+    if(r.error){ mesej('ralat','Gagal membaca senarai.'+butiran(r.error)); return; }
+    semua = r.data || []; lukis();
+  }
+
+  function padan(a,q){
+    if(!q) return true;
+    q = q.toLowerCase();
+    return [a.nama_penuh,a.no_ahli,a.no_telefon,a.no_mykad_akhir4,a.emel].some(function(v){ return v && String(v).toLowerCase().indexOf(q) >= 0; });
+  }
+
+  function lukis(){
+    var q=$('cCari').value.trim(), st=$('cStatus').value, s=$('senarai'); s.textContent='';
+    var hasil = semua.filter(function(a){ return (!st || a.status_keahlian===st) && padan(a,q); });
+    $('jumlah').textContent = hasil.length + ' rekod daripada ' + semua.length;
+    if(!hasil.length){ s.appendChild(el('p','lembut','Tiada rekod sepadan.')); return; }
+    hasil.slice(0,100).forEach(function(a){
+      var d=el('div','item');
+      var h=el('h3'); h.appendChild(el('span',null,a.nama_penuh+(a.no_ahli?' · '+a.no_ahli:'')));
+      var c=a.status_keahlian;
+      h.appendChild(el('span','lencana '+(c==='aktif'?'aktif':(c==='digantung'||c==='ditolak'?'bahaya':'')),LABEL[c]||c));
+      d.appendChild(h);
+      var dl=el('dl');
+      var alamat=[a.alamat_1,a.alamat_2,[a.poskod,a.bandar].filter(Boolean).join(' '),a.negeri].filter(Boolean).join(', ');
+      [['No. MyKad','********'+a.no_mykad_akhir4],['Jantina',JANTINA[a.jantina]||'-'],['Tarikh lahir',tarikh(a.tarikh_lahir)],['Telefon',a.no_telefon||'-'],['E-mel',a.emel||'-'],['Alamat',alamat||'-'],['Sumber',a.sumber==='import'?'Import':'Pendaftaran'],['Didaftar',tarikh(a.created_at)]].forEach(function(x){
+        dl.appendChild(el('dt',null,x[0])); dl.appendChild(el('dd',null,x[1]));
+      });
+      d.appendChild(dl);
+      var ak=el('div','aksi');
+      var b=el('button','sek', buka===a.id?'Tutup':'Kemas kini'); b.type='button';
+      b.addEventListener('click',function(){ buka = (buka===a.id?null:a.id); lukis(); });
+      ak.appendChild(b); d.appendChild(ak);
+      if(buka===a.id) d.appendChild(borangEdit(a));
+      s.appendChild(d);
+    });
+    if(hasil.length>100) s.appendChild(el('p','lembut','Memaparkan 100 pertama. Gunakan carian untuk menapis.'));
+  }
+
+  function medan(f,lbl,val,jenis,maks,pen){
+    var w=el('div',pen?'penuh':''); w.appendChild(el('label',null,lbl));
+    var i=document.createElement('input'); i.type=jenis||'text'; i.value=val||''; if(maks) i.maxLength=maks;
+    w.appendChild(i); f.appendChild(w); return i;
+  }
+
+  function borangEdit(a){
+    var f=el('form'); f.style.marginTop='14px'; f.noValidate=true;
+    var g=el('div','grid'); f.appendChild(g);
+    var nama=medan(g,'Nama penuh',a.nama_penuh,'text',150,true);
+    var tel=medan(g,'No. telefon',a.no_telefon,'tel',20);
+    var emel=medan(g,'E-mel',a.emel,'email',120);
+    var a1=medan(g,'Alamat baris 1',a.alamat_1,'text',150,true);
+    var a2=medan(g,'Alamat baris 2',a.alamat_2,'text',150,true);
+    var pk=medan(g,'Poskod',a.poskod,'text',5);
+    var bd=medan(g,'Bandar',a.bandar,'text',80);
+    var ng=medan(g,'Negeri',a.negeri,'text',80);
+    var sel=null;
+    var w=el('div','penuh'); w.appendChild(el('label',null,'Status keahlian'));
+    var boleh = peranan==='super_admin' || (a.status_keahlian!=='menunggu' && a.status_keahlian!=='ditolak');
+    if(boleh){
+      sel=document.createElement('select');
+      ['aktif','tidak_aktif','digantung'].concat(peranan==='super_admin'?['menunggu','ditolak']:[]).forEach(function(v){
+        var o=document.createElement('option'); o.value=v; o.textContent=LABEL[v]; if(v===a.status_keahlian) o.selected=true; sel.appendChild(o);
+      });
+      w.appendChild(sel);
+    } else {
+      w.appendChild(el('p','lembut','Status "'+LABEL[a.status_keahlian]+'" diuruskan melalui Dashboard AJK (kelulusan permohonan).'));
+    }
+    g.appendChild(w);
+    var bt=el('button','sek utama','Simpan'); bt.type='submit'; bt.style.marginTop='14px'; f.appendChild(bt);
+    f.addEventListener('submit',async function(e){
+      e.preventDefault();
+      if(nama.value.trim().length<3){ mesej('ralat','Nama terlalu pendek.'); return; }
+      if(tel.value.trim() && !/^[0-9+ -]{8,20}$/.test(tel.value.trim())){ mesej('ralat','No. telefon tidak sah.'); return; }
+      if(pk.value.trim() && !/^[0-9]{5}$/.test(pk.value.trim())){ mesej('ralat','Poskod mesti 5 digit.'); return; }
+      var u={ nama_penuh:nama.value.trim(), no_telefon:tel.value.trim()||null, emel:emel.value.trim()||null,
+              alamat_1:a1.value.trim()||null, alamat_2:a2.value.trim()||null, poskod:pk.value.trim()||null,
+              bandar:bd.value.trim()||null, negeri:ng.value.trim()||null };
+      if(sel && sel.value!==a.status_keahlian) u.status_keahlian=sel.value;
+      bt.disabled=true;
+      var r=await klien.from('ahli_kariah').update(u).eq('id',a.id).select('id');
+      bt.disabled=false;
+      if(r.error){ mesej('ralat',(r.error.code==='42501'||r.error.code==='23514')?r.error.message:'Tidak berjaya.'+butiran(r.error)); return; }
+      if(!r.data||!r.data.length){ mesej('ralat','Tiada perubahan dibuat (tiada kebenaran).'); return; }
+      buka=null; await muatSenarai(); mesej('ok','Rekod dikemas kini.');
+    });
+    return f;
+  }
+
+  $('cCari').addEventListener('input',lukis);
+  $('cStatus').addEventListener('change',lukis);
+  muat();
+})();
+</script>
+</body>
+</html>
