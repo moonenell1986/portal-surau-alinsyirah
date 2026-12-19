@@ -151,6 +151,12 @@ section{padding:64px 0}
 .ik-h svg{width:18px;height:18px}
 .maklumat-baris b{display:block;color:var(--hijau-tua);font-size:.92rem}
 .maklumat-baris span{font-size:.9rem;color:var(--teks-lembut)}
+.item-pengumuman .tarikh-kotak{align-self:flex-start}
+.poster-kecil{display:block;max-width:100%;max-height:340px;margin-top:10px;border-radius:12px;border:1px solid var(--garis);box-shadow:0 4px 14px rgba(6,80,75,.15);cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:12px}
+.lightbox img{max-width:100%;max-height:82vh;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb-tutup{position:absolute;top:10px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--hijau-tua);font-size:1.7rem;line-height:1;cursor:pointer}
+.lb-muat{background:var(--emas);color:var(--hijau-tua);font-weight:700;padding:10px 18px;border-radius:10px}
 .sosial{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .sosial a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:transform .15s,box-shadow .15s;box-shadow:0 3px 8px rgba(0,0,0,.18)}
 .sosial a:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.25)}
@@ -638,6 +644,16 @@ footer a:hover{color:#fff}
     });
     kl.rpc('pengumuman_awam').then(function(r){
       var BLN = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+      function bukaPoster(src, tajuk){
+        var o=document.createElement('div'); o.className='lightbox'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','Poster '+tajuk);
+        var im=document.createElement('img'); im.src=src; im.alt='Poster '+tajuk;
+        var t=document.createElement('button'); t.type='button'; t.className='lb-tutup'; t.setAttribute('aria-label','Tutup'); t.textContent='×';
+        var m=document.createElement('a'); m.className='lb-muat'; m.href=src; m.download='Poster-'+String(tajuk).replace(/[^A-Za-z0-9]+/g,'-')+'.jpg'; m.textContent='⬇ Simpan gambar';
+        function tutup(){ o.remove(); document.removeEventListener('keydown',kd); }
+        function kd(e){ if(e.key==='Escape') tutup(); }
+        o.addEventListener('click', function(e){ if(e.target===o) tutup(); }); t.addEventListener('click', tutup); document.addEventListener('keydown', kd);
+        o.appendChild(im); o.appendChild(t); o.appendChild(m); document.body.appendChild(o);
+      }
       function lukis(id, arr, kosongMsg){
         var b = document.getElementById(id); b.textContent='';
         if(!arr.length){ var p=document.createElement('p'); p.className='nota-kecil'; p.textContent=kosongMsg; b.appendChild(p); return; }
@@ -650,6 +666,13 @@ footer a:hover{color:#fff}
           if(x.penceramah){ var pc=document.createElement('div'); pc.className='penceramah'; pc.textContent=x.penceramah; d.appendChild(pc); }
           if(x.masa){ var m=document.createElement('p'); m.textContent=x.masa; d.appendChild(m); }
           if(x.isi){ var q=document.createElement('p'); q.textContent=x.isi; d.appendChild(q); }
+          if(x.ada_gambar && x.id){
+            var im=document.createElement('img'); im.className='poster-kecil'; im.alt='Poster '+x.tajuk; im.loading='lazy'; im.style.display='none'; d.appendChild(im);
+            kl.rpc('pengumuman_gambar_awam',{p_id:x.id}).then(function(g){
+              if(g.error || typeof g.data!=='string' || !/^data:image\/(jpeg|png|webp);base64,/.test(g.data)) return;
+              im.src=g.data; im.style.display=''; im.addEventListener('click', function(){ bukaPoster(g.data, x.tajuk); });
+            });
+          }
           it.appendChild(k); it.appendChild(d); b.appendChild(it);
         });
       }

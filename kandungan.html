@@ -197,6 +197,11 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
             <div><label for="pPapar">Papar di laman utama</label><select id="pPapar"><option value="1">Ya</option><option value="0">Tidak</option></select></div>
           </div>
           <label for="pIsi">Butiran (pilihan)</label><textarea id="pIsi" maxlength="1000"></textarea>
+          <label for="pGambar">Gambar / poster (pilihan)</label>
+          <input id="pGambar" type="file" accept="image/png,image/jpeg,image/webp">
+          <div id="pGambarInfo" class="lembut" style="margin:6px 0"></div>
+          <img id="pGambarPrev" alt="Pratonton gambar" style="display:none;max-width:220px;max-height:300px;border-radius:10px;border:1px solid var(--garis);margin:6px 0">
+          <label id="wBuangGambar" class="sembunyi" style="display:flex;align-items:center;gap:6px;font-weight:600"><input type="checkbox" id="pBuangGambar" style="width:auto;margin:0"> Buang gambar sedia ada</label>
           <button class="btn utama" type="submit" id="btnP">Simpan</button>
           <button class="btn sembunyi" type="button" id="btnPBatal">Batal edit</button>
         </form>
@@ -569,22 +574,48 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
     $('lTarikh').textContent = u==='tiada' ? 'Tarikh (kosong = tiada tarikh)' : 'Mula daripada tarikh (pilihan)';
   }
   $('pUlang').addEventListener('change', paparUlang);
-  function resetP(){ pEdit=null; $('fP').reset(); paparUlang(); $('pTajuk').textContent='Tambah pengumuman / ceramah'; $('btnPBatal').classList.add('sembunyi'); }
+  var pGambarBaru = null, pAdaGambar = {};
+  function kecilkanGambar(fail){
+    return new Promise(function(ok, gagal){
+      var u = URL.createObjectURL(fail), im = new Image();
+      im.onload = function(){
+        var M = 1600, s = Math.min(1, M/Math.max(im.naturalWidth, im.naturalHeight));
+        var c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth*s); c.height = Math.round(im.naturalHeight*s);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+        URL.revokeObjectURL(u);
+        var q = 0.86, d = c.toDataURL('image/jpeg', q);
+        while(d.length > 1100000 && q > 0.45){ q -= 0.08; d = c.toDataURL('image/jpeg', q); }
+        if(d.length > 1400000){ gagal(new Error('Gambar terlalu besar.')); return; }
+        ok(d);
+      };
+      im.onerror = function(){ URL.revokeObjectURL(u); gagal(new Error('Fail bukan gambar yang sah.')); };
+      im.src = u;
+    });
+  }
+  $('pGambar').addEventListener('change', async function(){
+    pGambarBaru = null; $('pGambarPrev').style.display = 'none'; $('pGambarInfo').textContent = '';
+    var f = this.files[0]; if(!f) return;
+    if(f.size > 15*1024*1024){ mesej('ralat','Gambar terlalu besar (maksimum 15 MB).'); this.value=''; return; }
+    try{ pGambarBaru = await kecilkanGambar(f); $('pGambarPrev').src = pGambarBaru; $('pGambarPrev').style.display = ''; $('pGambarInfo').textContent = 'Gambar dikecilkan secara automatik ('+Math.round(pGambarBaru.length*0.75/1024)+' KB).'; $('pBuangGambar').checked = false; }
+    catch(e){ mesej('ralat', e.message); this.value=''; }
+  });
+  function resetP(){ pEdit=null; pGambarBaru=null; $('pGambarPrev').style.display='none'; $('pGambarInfo').textContent=''; $('wBuangGambar').classList.add('sembunyi'); $('pBuangGambar').checked=false; $('fP').reset(); paparUlang(); $('pTajuk').textContent='Tambah pengumuman / ceramah'; $('btnPBatal').classList.add('sembunyi'); }
   async function muatP(){
     var r = await klien.from('pengumuman').select('*').order('tarikh',{ascending:false,nullsFirst:true}).limit(200);
     var b = $('senaraiP'); b.textContent='';
     if(r.error){ b.appendChild(el('p','lembut','Gagal membaca.'+butiran(r.error))); return; }
     pData = r.data||[];
+    var rg = await klien.from('pengumuman_gambar').select('pengumuman_id'); pAdaGambar = {}; (rg.data||[]).forEach(function(g){ pAdaGambar[g.pengumuman_id]=1; });
     if(!pData.length){ b.appendChild(el('p','lembut','Belum ada pengumuman.')); return; }
     pData.forEach(function(x){
       var d = el('div','item'), kiri = document.createElement('div');
       var h = el('b',null,x.tajuk+' '); h.appendChild(el('span','lencana',JENIS[x.jenis])); kiri.appendChild(h);
       var ulangTeks = x.ulang==='bulanan' ? 'Setiap '+HARI_N[x.ulang_hari]+' minggu '+MINGGU_N[x.ulang_minggu]+' setiap bulan' : (x.ulang==='mingguan' ? 'Setiap '+HARI_N[x.ulang_hari] : null);
-      kiri.appendChild(el('small',null,[ulangTeks || (x.tarikh?tarMY(x.tarikh):'Tiada tarikh'), x.masa, x.penceramah, x.papar?'Dipaparkan':'Tidak dipaparkan'].filter(Boolean).join(' · ')));
+      kiri.appendChild(el('small',null,[ulangTeks || (x.tarikh?tarMY(x.tarikh):'Tiada tarikh'), x.masa, x.penceramah, pAdaGambar[x.id]?'📷 Ada gambar':null, x.papar?'Dipaparkan':'Tidak dipaparkan'].filter(Boolean).join(' · ')));
       d.appendChild(kiri);
       var a = el('div','aks'), be = el('button',null,'Edit'), bp = el('button',null,'Padam'); be.type=bp.type='button';
       be.addEventListener('click', function(){
-        pEdit=x.id; $('pJenis').value=x.jenis; $('pTajukIn').value=x.tajuk; $('pTarikh').value=x.tarikh||''; $('pUlang').value=x.ulang||'tiada'; $('pHari').value=String(x.ulang_hari==null?6:x.ulang_hari); $('pMinggu').value=String(x.ulang_minggu||1); $('pHingga').value=x.ulang_hingga||''; paparUlang(); $('pMasa').value=x.masa||''; $('pPenceramah').value=x.penceramah||''; $('pTempat').value=x.tempat||''; $('pIsi').value=x.isi||''; $('pPapar').value=x.papar?'1':'0';
+        pEdit=x.id; $('pJenis').value=x.jenis; $('pTajukIn').value=x.tajuk; $('pTarikh').value=x.tarikh||''; $('pUlang').value=x.ulang||'tiada'; $('pHari').value=String(x.ulang_hari==null?6:x.ulang_hari); $('pMinggu').value=String(x.ulang_minggu||1); $('pHingga').value=x.ulang_hingga||''; paparUlang(); $('pMasa').value=x.masa||''; $('pPenceramah').value=x.penceramah||''; $('pTempat').value=x.tempat||''; $('pIsi').value=x.isi||''; $('pPapar').value=x.papar?'1':'0'; pGambarBaru=null; $('pGambar').value=''; $('pGambarPrev').style.display='none'; $('pBuangGambar').checked=false; $('pGambarInfo').textContent = pAdaGambar[x.id] ? 'Gambar sedia ada akan dikekalkan. Pilih fail baharu untuk menggantikannya.' : ''; $('wBuangGambar').classList.toggle('sembunyi', !pAdaGambar[x.id]);
         $('pTajuk').textContent='Edit pengumuman'; $('btnPBatal').classList.remove('sembunyi'); window.scrollTo({top:0,behavior:'smooth'});
       });
       bp.addEventListener('click', async function(){
@@ -613,9 +644,13 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
     var o = { jenis:$('pJenis').value, tajuk:$('pTajukIn').value.trim(), tarikh:$('pTarikh').value||null, ulang:$('pUlang').value, ulang_hari:$('pUlang').value==='tiada'?null:parseInt($('pHari').value,10), ulang_minggu:$('pUlang').value==='bulanan'?parseInt($('pMinggu').value,10):null, ulang_hingga:($('pUlang').value!=='tiada' && $('pHingga').value)?$('pHingga').value:null, masa:$('pMasa').value.trim()||null, penceramah:$('pPenceramah').value.trim()||null, tempat:$('pTempat').value.trim()||null, isi:$('pIsi').value.trim()||null, papar:$('pPapar').value==='1' };
     if(o.tajuk.length<3){ mesej('ralat','Tajuk terlalu pendek.'); return; }
     $('btnP').disabled = true;
-    var r = pEdit ? await klien.from('pengumuman').update(o).eq('id', pEdit) : await klien.from('pengumuman').insert(o);
+    var r = pEdit ? await klien.from('pengumuman').update(o).eq('id', pEdit).select('id').single() : await klien.from('pengumuman').insert(o).select('id').single();
+    if(r.error){ $('btnP').disabled = false; mesej('ralat','Gagal menyimpan.'+butiran(r.error)); return; }
+    var pid = r.data.id, rg = null;
+    if(pGambarBaru) rg = await klien.from('pengumuman_gambar').upsert({pengumuman_id:pid, gambar:pGambarBaru},{onConflict:'pengumuman_id'});
+    else if($('pBuangGambar').checked) rg = await klien.from('pengumuman_gambar').delete().eq('pengumuman_id', pid);
     $('btnP').disabled = false;
-    if(r.error){ mesej('ralat','Gagal menyimpan.'+butiran(r.error)); return; }
+    if(rg && rg.error){ mesej('ralat','Pengumuman disimpan tetapi gambar gagal disimpan.'+butiran(rg.error)); muatP(); return; }
     mesej('ok', pEdit?'Dikemas kini.':'Ditambah.'); resetP(); muatP();
   });
 
