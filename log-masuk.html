@@ -56,8 +56,8 @@ input:focus{outline:2px solid var(--emas);border-color:var(--emas)}
       </div>
 
       <form id="borangMasuk" novalidate>
-        <label for="masukEmel">E-mel</label>
-        <input id="masukEmel" type="email" autocomplete="email" required>
+        <label for="masukEmel">E-mel atau ID pengguna</label>
+        <input id="masukEmel" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
         <label for="masukKata">Kata laluan</label>
         <input id="masukKata" type="password" autocomplete="current-password" required>
         <button class="btn" type="submit" id="btnMasuk">Log Masuk</button>
@@ -203,11 +203,23 @@ input:focus{outline:2px solid var(--emas);border-color:var(--emas)}
   $('borangMasuk').addEventListener('submit', async function(e){
     e.preventDefault(); kosongMesej();
     var emel = $('masukEmel').value.trim(), kata = $('masukKata').value;
-    if(!emel || !kata){ mesej('ralat', 'Sila isi e-mel dan kata laluan.'); return; }
+    if(!emel || !kata){ mesej('ralat', 'Sila isi e-mel atau ID pengguna dan kata laluan.'); return; }
     var b = $('btnMasuk'); b.disabled = true;
-    var r = await klien.auth.signInWithPassword({ email: emel, password: kata });
-    b.disabled = false;
-    if(r.error){ mesej('ralat', terjemah(r.error) + butiran(r.error)); return; }
+    var r;
+    if(emel.indexOf('@') < 0){
+      // Log masuk dengan ID pengguna: dikendalikan oleh fungsi pelayan (e-mel tidak didedahkan).
+      var f = await klien.functions.invoke('cipta-ajk', { body: { tindakan:'log_masuk', id: emel, kata_laluan: kata } });
+      var d = f.data, msg = null;
+      if(f.error && !d){ try{ d = await f.error.context.json(); }catch(x){} }
+      if(!d || !d.access_token){ msg = (d && d.ralat) || 'Gagal menghubungi pelayan. Cuba e-mel anda, atau hubungi Super Admin.'; }
+      else { var ss = await klien.auth.setSession({ access_token:d.access_token, refresh_token:d.refresh_token }); if(ss.error) msg = 'Gagal memulakan sesi. Cuba lagi.'; }
+      b.disabled = false;
+      if(msg){ mesej('ralat', msg); return; }
+    } else {
+      r = await klien.auth.signInWithPassword({ email: emel, password: kata });
+      b.disabled = false;
+      if(r.error){ mesej('ralat', terjemah(r.error) + butiran(r.error)); return; }
+    }
     $('masukKata').value = '';
   });
 
