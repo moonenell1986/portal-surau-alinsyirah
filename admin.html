@@ -69,6 +69,11 @@ dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
       <div><b id="n3">0</b><span>Diluluskan</span></div>
       <div><b id="n4">0</b><span>Ditolak</span></div>
     </div>
+    <div id="kPermintaan" class="item sembunyi">
+      <h3><span>Permintaan ahli (pembetulan / keluar)</span></h3>
+      <p class="lembut" style="margin-top:4px">Dihantar oleh ahli melalui halaman Semak Status. Hubungi ahli jika perlu mengesahkan, terutama untuk permintaan keluar kerana meninggal dunia.</p>
+      <div id="senaraiPermintaan"></div>
+    </div>
     <div id="kTuntutan" class="item sembunyi">
       <h3><span>Tuntutan akaun (ahli import)</span></h3>
       <p class="lembut" style="margin-top:4px">Pengguna menuntut rekod import dengan No. MyKad. Sahkan identiti mereka dahulu (contoh: tanya nama dan 4 digit akhir MyKad secara berasingan) sebelum meluluskan.</p>
@@ -110,6 +115,7 @@ dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
     paparan('pAdmin');
     await muatSenarai();
     await muatTuntutan();
+    await muatPermintaan();
   }
 
   async function muatSenarai(){
@@ -124,6 +130,42 @@ dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
     $('n3').textContent = k(['diluluskan']);
     $('n4').textContent = k(['ditolak']);
     lukisTab(); lukis();
+  }
+
+  var SEBAB_P = { berpindah:'Berpindah', meninggal_dunia:'Meninggal dunia', tidak_berminat:'Tidak berminat lagi', lain_lain:'Lain-lain' };
+  var MEDAN_P = { nama_penuh:'Nama', no_telefon:'Telefon', emel:'E-mel', alamat_1:'Alamat 1', alamat_2:'Alamat 2', poskod:'Poskod', bandar:'Bandar', negeri:'Negeri', jantina:'Jantina', tarikh_lahir:'Tarikh lahir' };
+  async function muatPermintaan(){
+    var r=await klien.from('permintaan_ahli')
+      .select('id,jenis,sebab,catatan,butiran,nama_pemohon,telefon_pemohon,created_at,ahli:ahli_kariah(nama_penuh,no_mykad_akhir4,no_ahli,no_telefon)')
+      .eq('status','menunggu').order('created_at');
+    var k=$('senaraiPermintaan'); k.textContent='';
+    if(r.error || !r.data.length){ $('kPermintaan').classList.add('sembunyi'); return; }
+    $('kPermintaan').classList.remove('sembunyi');
+    r.data.forEach(function(q){
+      var a=q.ahli||{}, d=el('div','catatan');
+      d.appendChild(el('div',null,(q.jenis==='keluar'?'KELUAR: ':'PEMBETULAN: ')+(a.nama_penuh||'-')+' (MyKad ********'+(a.no_mykad_akhir4||'----')+(a.no_ahli?', No. ahli '+a.no_ahli:'')+')'));
+      if(q.jenis==='keluar') d.appendChild(el('div',null,'Sebab: '+(SEBAB_P[q.sebab]||q.sebab||'-')));
+      Object.keys(q.butiran||{}).forEach(function(m){ d.appendChild(el('div',null,'Ubah '+(MEDAN_P[m]||m)+' kepada: '+q.butiran[m])); });
+      if(q.catatan) d.appendChild(el('div',null,'Catatan ahli: '+q.catatan));
+      if(q.nama_pemohon||q.telefon_pemohon) d.appendChild(el('div',null,'Pemohon: '+(q.nama_pemohon||'-')+' · '+(q.telefon_pemohon||'-')));
+      d.appendChild(el('div',null,'Telefon ahli berdaftar: '+(a.no_telefon||'-')));
+      var ak=el('div','aksi');
+      [['Luluskan','lulus',true],['Tolak','tolak',false]].forEach(function(x){
+        var b=el('button',x[1],x[0]); b.type='button';
+        b.addEventListener('click',async function(){
+          var cat=null;
+          if(x[2]){ if(!window.confirm('Luluskan permintaan ini? Perubahan akan terus dilaksanakan.')) return; }
+          else { cat=window.prompt('Nyatakan sebab penolakan (wajib):',''); if(cat===null) return; cat=cat.trim(); if(!cat){ mesej('ralat','Catatan wajib diisi.'); return; } }
+          b.disabled=true;
+          var u=await klien.rpc('putuskan_permintaan',{p_id:q.id,p_lulus:x[2],p_catatan:cat});
+          b.disabled=false;
+          if(u.error){ mesej('ralat',(u.error.code==='42501'||u.error.code==='22023'||u.error.code==='23514')?u.error.message:'Tidak berjaya.'+butiran(u.error)); return; }
+          await muatPermintaan(); mesej('ok',x[2]?'Permintaan diluluskan dan dilaksanakan.':'Permintaan ditolak.');
+        });
+        ak.appendChild(b);
+      });
+      d.appendChild(ak); k.appendChild(d);
+    });
   }
 
   async function muatTuntutan(){

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendaftaran Ahli Kariah | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#0b4d36">
+<meta name="robots" content="noindex">
+<style>
+:root{--hijau-tua:#073b29;--hijau:#0b4d36;--hijau-sederhana:#12684a;--hijau-cair:#e8f3ee;--emas:#c9a227;--emas-cair:#f6edcc;--latar:#f5f8f6;--teks:#1b2b24;--lembut:#5a6b63;--garis:#dce6e0;--merah:#a12a2a;--merah-cair:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.55}
+header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
+.bar{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
+.bar a{color:#dcebe3;font-size:.88rem;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px}
+main{max-width:900px;margin:0 auto;padding:24px 16px 56px}
+.kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:24px 20px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:18px}
+h1{font-size:1.35rem;color:var(--hijau)}h2{font-size:1.1rem;color:var(--hijau);margin-bottom:4px}
+.lembut{color:var(--lembut);font-size:.9rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.penuh{grid-column:1/-1}
+label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 4px;color:var(--hijau-tua)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--garis);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--emas);border-color:var(--emas)}
+.bantu{font-size:.78rem;color:var(--lembut);margin-top:3px}
+.semak{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:.88rem}.semak input{width:auto;margin-top:4px}
+.btn{display:inline-block;margin-top:18px;padding:13px 22px;border:0;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:#dab72f}.btn:disabled{opacity:.6;cursor:wait}
+.btn.hijau{background:var(--hijau);color:#fff}.btn.garis{background:#fff;color:var(--hijau);border:1px solid var(--hijau)}
+.mesej{margin-top:14px;padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
+.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}
+.mesej.ok{display:block;background:#d9f0e4;color:#0b5a38}
+.mesej.amaran{display:block;background:var(--emas-cair);color:#6b5510}
+dl.maklumat{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;margin-top:14px;font-size:.93rem}
+dl.maklumat dt{color:var(--lembut)}dl.maklumat dd{font-weight:600;word-break:break-word}
+.lencana{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.82rem;font-weight:700;background:var(--emas-cair);color:#7a6112}
+.lencana.lulus{background:#d9f0e4;color:#0b5a38}.lencana.tolak{background:var(--merah-cair);color:var(--merah)}
+.catatan{margin-top:12px;padding:12px;border-radius:10px;background:var(--emas-cair);color:#5a4a0e;font-size:.9rem}
+.item{border:1px solid var(--garis);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.88rem;background:#fcfdfc}
+.sembunyi{display:none}
+@media (max-width:620px){.grid{grid-template-columns:1fr}dl.maklumat{grid-template-columns:1fr;gap:2px 0}dl.maklumat dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <b>Pendaftaran Ahli Kariah<small>Surau Al-Insyirah, Bandar Bukit Tinggi 2, Klang</small></b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="semak.html">Semak status</a><a href="index.html">Laman utama</a></div>
+  </div>
+</header>
+<main>
+  <div id="pBorang" class="kad">
+    <h1>Pendaftaran Ahli Kariah</h1>
+    <p class="lembut" style="margin-top:6px">Tidak perlu akaun atau kata laluan. Lengkapkan maklumat di bawah dan AJK akan menyemak permohonan anda. <b>Simpan No. MyKad dan No. telefon yang anda isi</b> kerana ia digunakan untuk menyemak status kemudian.</p>
+    <form id="borang" novalidate>
+      <div class="grid">
+        <div class="penuh"><label for="fNama">Nama penuh (seperti dalam MyKad)</label><input id="fNama" type="text" maxlength="150" autocomplete="name" required></div>
+        <div><label for="fIc">No. MyKad (12 digit) atau pasport</label><input id="fIc" type="text" maxlength="20" autocomplete="off" placeholder="12 digit tanpa sengkang" required><p class="bantu">Nombor penuh tidak disimpan. Hanya 4 digit akhir dipaparkan.</p></div>
+        <div><label for="fJantina">Jantina</label><select id="fJantina" required><option value="">Pilih</option><option value="lelaki">Lelaki</option><option value="perempuan">Perempuan</option></select></div>
+        <div><label for="fTarikh">Tarikh lahir</label><input id="fTarikh" type="date" required></div>
+        <div><label for="fTel">No. telefon</label><input id="fTel" type="tel" inputmode="tel" maxlength="20" placeholder="0123456789" autocomplete="tel" required><p class="bantu">Digunakan untuk mengesahkan anda semasa menyemak status.</p></div>
+        <div class="penuh"><label for="fEmel">E-mel (pilihan)</label><input id="fEmel" type="email" maxlength="120" autocomplete="email"></div>
+        <div class="penuh"><label for="fAl1">Alamat baris 1</label><input id="fAl1" type="text" maxlength="300" autocomplete="address-line1" required></div>
+        <div class="penuh"><label for="fAl2">Alamat baris 2 (pilihan)</label><input id="fAl2" type="text" maxlength="300" autocomplete="address-line2"></div>
+        <div><label for="fPoskod">Poskod</label><input id="fPoskod" type="text" inputmode="numeric" maxlength="5" value="41200" required></div>
+        <div><label for="fBandar">Bandar</label><input id="fBandar" type="text" maxlength="80" value="Klang" required></div>
+        <div class="penuh"><label for="fNegeri">Negeri</label><input id="fNegeri" type="text" maxlength="80" value="Selangor" required></div>
+      </div>
+      <label class="semak"><input id="fAkuan" type="checkbox"><span>Saya mengesahkan maklumat di atas adalah benar dan bersetuju ia disimpan dan disemak oleh AJK surau untuk urusan keahlian kariah.</span></label>
+      <button class="btn" type="submit" id="btnHantar">Hantar permohonan</button>
+    </form>
+    <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="pBerjaya" class="kad sembunyi">
+    <h1>Permohonan diterima</h1>
+    <p style="margin-top:10px">No. rujukan anda: <span class="lencana lulus" id="noRujukan" style="font-size:1rem">-</span></p>
+    <p class="lembut" style="margin-top:10px">AJK akan menyemak permohonan anda. Untuk melihat status, buka halaman <b>Semak Status</b> dan masukkan No. MyKad serta No. telefon yang anda isi tadi.</p>
+    <a class="btn hijau" href="semak.html">Semak status</a>
+    <a class="btn garis" href="index.html">Laman utama</a>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var cfg = window.SURAU_CONFIG || {};
+  var $ = function(id){ return document.getElementById(id); };
+  function mesej(j,t){ var m=$('mesej'); m.className='mesej '+j; m.textContent=t; }
+  function butiran(e){ return e ? '  [Butiran teknikal: ' + [e.status,e.code,(e.message||'').slice(0,160)].filter(Boolean).join(' | ') + ']' : ''; }
+  function idSah(v){ return /^[0-9]{12}$/.test(v) || (/^[A-Z0-9]{5,20}$/.test(v) && /[A-Z]/.test(v)); }
+  if(!cfg.SUPABASE_URL || !window.supabase){ mesej('ralat','Sambungan tidak tersedia. Cuba lagi sebentar.'); return; }
+  var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth:{ persistSession:false, autoRefreshToken:false } });
+
+  $('borang').addEventListener('submit', async function(e){
+    e.preventDefault(); $('mesej').className='mesej';
+    var nama=$('fNama').value.trim(), ic=$('fIc').value.replace(/[^0-9A-Za-z]/g,'').toUpperCase();
+    var jan=$('fJantina').value, tl=$('fTarikh').value, tel=$('fTel').value.trim(), emel=$('fEmel').value.trim();
+    var a1=$('fAl1').value.trim(), a2=$('fAl2').value.trim(), pk=$('fPoskod').value.trim(), bd=$('fBandar').value.trim(), ng=$('fNegeri').value.trim();
+    if(nama.length<3){ mesej('ralat','Sila isi nama penuh (sekurang-kurangnya 3 huruf).'); return; }
+    if(!idSah(ic)){ mesej('ralat','No. MyKad mesti 12 digit. Untuk pasport: 5 hingga 20 huruf/angka dengan sekurang-kurangnya satu huruf.'); return; }
+    if(!jan){ mesej('ralat','Sila pilih jantina.'); return; }
+    if(!tl){ mesej('ralat','Sila isi tarikh lahir.'); return; }
+    if(!/^[0-9+ -]{8,20}$/.test(tel)){ mesej('ralat','No. telefon tidak sah (8 hingga 20 aksara: nombor, +, - atau ruang).'); return; }
+    if(emel && !/^[^@ ]+@[^@ ]+$/.test(emel)){ mesej('ralat','Format e-mel tidak sah.'); return; }
+    if(!a1){ mesej('ralat','Sila isi alamat.'); return; }
+    if(!/^[0-9]{5}$/.test(pk)){ mesej('ralat','Poskod mesti 5 digit.'); return; }
+    if(!bd || !ng){ mesej('ralat','Sila isi bandar dan negeri.'); return; }
+    if(!$('fAkuan').checked){ mesej('amaran','Sila tandakan pengakuan sebelum menghantar.'); return; }
+    var b=$('btnHantar'); b.disabled=true;
+    var r=await klien.rpc('daftar_ahli_awam',{ p_nama_penuh:nama, p_no_mykad:ic, p_jantina:jan, p_tarikh_lahir:tl, p_no_telefon:tel,
+      p_emel:emel||null, p_alamat_1:a1, p_alamat_2:a2||null, p_poskod:pk, p_bandar:bd, p_negeri:ng });
+    b.disabled=false;
+    if(r.error){
+      var k=r.error.code;
+      mesej('ralat',(k==='22023'||k==='23505'||k==='55000')?r.error.message:'Tidak berjaya. Sila cuba lagi.'+butiran(r.error)); return;
+    }
+    $('fIc').value='';
+    $('noRujukan').textContent=(r.data&&r.data.no_rujukan)||'-';
+    $('pBorang').classList.add('sembunyi'); $('pBerjaya').classList.remove('sembunyi');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
