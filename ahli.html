@@ -79,14 +79,14 @@ dl.maklumat dd{font-weight:600;word-break:break-word}
     <details id="dTuntut" style="margin-top:16px;border:1px solid var(--garis);border-radius:10px;padding:12px 14px;background:var(--hijau-cair)">
       <summary style="cursor:pointer;font-weight:600;color:var(--hijau-tua)">Sudah didaftarkan oleh AJK? Tuntut rekod anda</summary>
       <p class="lembut" style="margin-top:8px">Jika nama anda sudah ada dalam senarai ahli surau, masukkan No. MyKad. AJK akan mengesahkan dan memautkan rekod itu ke akaun ini. Anda tidak perlu mendaftar semula.</p>
-      <label for="fTuntutIc">No. MyKad (12 digit)</label>
-      <input id="fTuntutIc" type="text" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="contoh: 900101015555">
+      <label for="fTuntutIc">No. MyKad (12 digit) atau pasport</label>
+      <input id="fTuntutIc" type="text" maxlength="20" autocomplete="off" placeholder="contoh: 900101015555">
       <button class="btn hijau" type="button" id="btnTuntut">Hantar tuntutan</button>
     </details>
     <form id="borang" novalidate>
       <div class="grid">
         <div class="penuh"><label for="fNama">Nama penuh (seperti dalam MyKad)</label><input id="fNama" type="text" maxlength="150" autocomplete="name" required></div>
-        <div><label for="fIc">No. MyKad (12 digit)</label><input id="fIc" type="text" inputmode="numeric" maxlength="14" placeholder="12 digit tanpa sengkang" autocomplete="off" required></div>
+        <div><label for="fIc">No. MyKad (12 digit) atau pasport</label><input id="fIc" type="text" maxlength="20" placeholder="12 digit tanpa sengkang" autocomplete="off" required></div>
         <div><label for="fJantina">Jantina</label><select id="fJantina" required><option value="">Pilih</option><option value="lelaki">Lelaki</option><option value="perempuan">Perempuan</option></select></div>
         <div><label for="fTarikh">Tarikh lahir</label><input id="fTarikh" type="date" required></div>
         <div><label for="fTel">No. telefon</label><input id="fTel" type="tel" inputmode="tel" placeholder="0123456789" autocomplete="tel" required></div>
@@ -140,6 +140,7 @@ dl.maklumat dd{font-weight:600;word-break:break-word}
   };
   var STATUS_AHLI = { menunggu:'Menunggu kelulusan', aktif:'Aktif', tidak_aktif:'Tidak aktif', digantung:'Digantung', ditolak:'Ditolak' };
 
+  function idSah(v){ return /^[0-9]{12}$/.test(v) || (/^[A-Z0-9]{5,20}$/.test(v) && /[A-Z]/.test(v)); }
   function paparan(id){ BAHAGIAN.forEach(function(b){ $(b).classList.toggle('sembunyi', b !== id); }); }
   function mesej(jenis, teks){ var m = $('mesej'); m.className = 'mesej ' + jenis; m.textContent = teks; }
   function kosongMesej(){ $('mesej').className = 'mesej'; $('mesej').textContent = ''; }
@@ -206,7 +207,7 @@ dl.maklumat dd{font-weight:600;word-break:break-word}
   $('borang').addEventListener('submit', async function(e){
     e.preventDefault(); kosongMesej();
     var nama = $('fNama').value.trim();
-    var ic = $('fIc').value.replace(/[^0-9]/g, '');
+    var ic = $('fIc').value.replace(/[^0-9A-Za-z]/g, '').toUpperCase();
     var jan = $('fJantina').value;
     var tl = $('fTarikh').value;
     var tel = $('fTel').value.trim();
@@ -215,7 +216,7 @@ dl.maklumat dd{font-weight:600;word-break:break-word}
     var pk = $('fPoskod').value.trim(), bd = $('fBandar').value.trim(), ng = $('fNegeri').value.trim();
 
     if(nama.length < 3){ mesej('ralat','Sila isi nama penuh (sekurang-kurangnya 3 huruf).'); return; }
-    if(ic.length !== 12){ mesej('ralat','No. MyKad mesti 12 digit.'); return; }
+    if(!idSah(ic)){ mesej('ralat','No. MyKad mesti 12 digit. Untuk pasport: 5 hingga 20 huruf/angka dengan sekurang-kurangnya satu huruf.'); return; }
     if(!jan){ mesej('ralat','Sila pilih jantina.'); return; }
     if(!tl){ mesej('ralat','Sila isi tarikh lahir.'); return; }
     if(!/^[0-9+ -]{8,20}$/.test(tel)){ mesej('ralat','No. telefon tidak sah (8 hingga 20 aksara: nombor, +, - atau ruang).'); return; }
@@ -239,8 +240,8 @@ dl.maklumat dd{font-weight:600;word-break:break-word}
 
   $('btnTuntut').addEventListener('click', async function(){
     kosongMesej();
-    var ic=$('fTuntutIc').value.replace(/[^0-9]/g,'');
-    if(ic.length!==12){ mesej('ralat','No. MyKad mesti 12 digit.'); return; }
+    var ic=$('fTuntutIc').value.replace(/[^0-9A-Za-z]/g,'').toUpperCase();
+    if(!idSah(ic)){ mesej('ralat','No. MyKad (12 digit) atau pasport tidak sah.'); return; }
     var b=$('btnTuntut'); b.disabled=true;
     var r=await klien.rpc('tuntut_rekod',{p_no_mykad:ic});
     b.disabled=false;

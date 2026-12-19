@@ -58,11 +58,12 @@ th{background:var(--hijau-cair);color:var(--hijau-tua)}
 
     <div class="kad">
       <h2>Langkah 1: Pilih fail</h2>
-      <p class="lembut">Fail .xlsx, .xls atau .csv. Baris pertama mesti tajuk lajur: <b>Nama Penuh, No MyKad, Jantina, Tarikh Lahir, No Telefon, Emel, Alamat 1, Alamat 2, Poskod, Bandar, Negeri</b>. Hanya Nama dan No MyKad wajib.</p>
+      <p class="lembut">Fail .xlsx, .xls atau .csv dengan baris pertama sebagai tajuk lajur. <b>Laporan "Ahli &amp; Tanggungan" daripada sistem lama diterima terus</b> (No Ahli, Nama Ahli, IC Ahli, Kategori Ahli, Status Ahli, Nama Tanggungan, IC Tanggungan, Pertalian, No Telefon, Alamat Penuh, Poskod, Bandar, Negeri). Format ringkas juga boleh: Nama Penuh, No MyKad, Jantina, Tarikh Lahir, No Telefon, Emel, Alamat 1, Alamat 2, Poskod, Bandar, Negeri. Hanya nama dan ID wajib.</p>
       <ol class="s">
-        <li>Format lajur <b>No MyKad sebagai Text</b> dalam Excel supaya sifar di depan tidak hilang.</li>
+        <li>Satu baris setiap ahli, atau satu baris setiap tanggungan (ulang No Ahli yang sama). Tanggungan dikumpulkan secara automatik.</li>
+        <li>ID selain 12 digit (contoh pasport) diterima jika 5 hingga 20 huruf/angka dan ada sekurang-kurangnya satu huruf.</li>
         <li>Maksimum 5000 baris sekali import.</li>
-        <li>Ahli diimport sebagai <b>menunggu semakan</b>. Tiada yang diluluskan secara automatik.</li>
+        <li>Ahli berstatus <b>Aktif</b> dalam fail masuk sebagai <b>menunggu</b>. Pengaktifan dibuat selepas itu oleh anda (Langkah 4). Ahli <b>Tidak Aktif</b> dimasukkan sebagai tidak aktif. Import sendiri tidak meluluskan sesiapa.</li>
       </ol>
       <input id="fail" type="file" accept=".xlsx,.xls,.csv">
       <p id="infoFail" class="lembut" style="margin-top:8px"></p>
@@ -82,6 +83,12 @@ th{background:var(--hijau-cair);color:var(--hijau-tua)}
       <div class="jadual"><table id="tStaging"></table></div>
       <button class="btn hijau" id="btnSemakan" type="button">Hantar baris sah ke semakan AJK</button>
       <p class="lembut" style="margin-top:6px">Baris ralat dan pendua tidak diimport. Ahli sah dicipta berstatus <b>Menunggu</b> dan AJK perlu meluluskan di Dashboard AJK.</p>
+    </div>
+
+    <div id="kPukal" class="kad sembunyi">
+      <h2>Langkah 4: Pengaktifan pukal</h2>
+      <p class="lembut">Ahli yang berstatus Aktif dalam fail lama kini menunggu. Semak senarai di <a href="rekod.html">Rekod Ahli</a> dahulu. Menekan butang di bawah akan mengaktifkan mereka dan memberi no. ahli baharu mengikut susunan fail. Tindakan ini direkodkan dalam log audit.</p>
+      <div id="senaraiBatch"></div>
     </div>
 
     <div id="kSiap" class="kad sembunyi">
@@ -112,10 +119,12 @@ th{background:var(--hijau-cair);color:var(--hijau-tua)}
   var MAKS = 5000, SAIZ = 500;
 
   var ALIAS = {
-    nama_penuh:['nama','namapenuh','namaahli'], no_mykad:['nomykad','mykad','noic','ic','nokadpengenalan','nomykadic'],
+    nama_penuh:['nama','namapenuh','namaahli'], no_mykad:['nomykad','mykad','noic','ic','icahli','nokadpengenalan','nomykadic'],
+    no_ahli_lama:['noahli','nomborahli'], kategori_ahli:['kategoriahli','kategori'], status_asal:['statusahli','status'],
+    nama_tang:['namatanggungan'], ic_tang:['ictanggungan'], pertalian:['pertalian','hubungan'],
     jantina:['jantina','jantinaahli'], tarikh_lahir:['tarikhlahir','tkhlahir','dob'],
     no_telefon:['notelefon','telefon','notel','nohp','nophone','telefonbimbit'], emel:['emel','email','emailaddress'],
-    alamat_1:['alamat1','alamat','alamatbaris1'], alamat_2:['alamat2','alamatbaris2'],
+    alamat_1:['alamat1','alamat','alamatbaris1','alamatpenuh'], alamat_2:['alamat2','alamatbaris2'],
     poskod:['poskod','kodpos','postcode'], bandar:['bandar','bandarpekan','city'], negeri:['negeri','state']
   };
   function kunci(h){ return String(h||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
@@ -136,9 +145,28 @@ th{background:var(--hijau-cair);color:var(--hijau-tua)}
     return '';
   }
   function mykadNorm(v){
-    var d=teks(v).replace(/[^0-9]/g,'');
-    if(d.length===11) d='0'+d;
+    var d=teks(v).replace(/[^0-9A-Za-z]/g,'').toUpperCase();
+    if(/^[0-9]{11}$/.test(d)) d='0'+d;
     return d;
+  }
+  function hubNorm(v){
+    var s=teks(v).toLowerCase();
+    if(/(pasangan|isteri|suami)/.test(s)) return 'pasangan';
+    if(/anak/.test(s)) return 'anak';
+    return 'lain';
+  }
+  function pecahAlamat(a,pk,bd,ng){
+    var s=teks(a).replace(/\s+/g,' '), r={alamat:s,poskod:teks(pk),bandar:teks(bd),negeri:teks(ng)};
+    var m=s.match(/,?\s*(\d{5})\s+([A-Za-z ]+?)\s*,\s*([A-Za-z ]+?)\s*(?:,\s*MALAYSIA)?\s*\.?$/i);
+    if(m){
+      r.alamat=s.slice(0,m.index).replace(/[,\s]+$/,'');
+      if(!r.poskod) r.poskod=m[1];
+      if(!r.bandar) r.bandar=m[2].trim();
+      if(!r.negeri) r.negeri=m[3].trim();
+    } else if(!r.poskod){
+      var p=s.match(/\b(\d{5})\b/); if(p) r.poskod=p[1];
+    }
+    return r;
   }
 
   async function muat(){
@@ -149,6 +177,7 @@ th{background:var(--hijau-cair);color:var(--hijau-tua)}
     if(!pf.data || pf.data.peranan!=='super_admin'){ paparan('pTolak'); return; }
     $('hPengguna').textContent='Super Admin · '+(sesi.user.email||'');
     paparan('pAdmin');
+    muatBatch();
   }
 
   $('fail').addEventListener('change', function(e){
@@ -169,16 +198,32 @@ th{background:var(--hijau-cair);color:var(--hijau-tua)}
           tajuk.forEach(function(t){ if(!pemetaan[medan] && ALIAS[medan].indexOf(kunci(t))>=0) pemetaan[medan]=t; });
         });
         if(!pemetaan.nama_penuh || !pemetaan.no_mykad){ mesej('ralat','Lajur "Nama Penuh" dan "No MyKad" tidak ditemui dalam baris tajuk.'); return; }
-        baris = mentah.map(function(r){
+        var kumpul={}, urutan=[];
+        mentah.forEach(function(r){
           var o={};
           Object.keys(ALIAS).forEach(function(m){ o[m] = pemetaan[m] ? r[pemetaan[m]] : ''; });
-          return {
-            nama_penuh:teks(o.nama_penuh), no_mykad:mykadNorm(o.no_mykad), jantina:jantinaNorm(o.jantina),
-            tarikh_lahir:tarikhIso(o.tarikh_lahir), no_telefon:teks(o.no_telefon), emel:teks(o.emel),
-            alamat_1:teks(o.alamat_1), alamat_2:teks(o.alamat_2), poskod:teks(o.poskod), bandar:teks(o.bandar), negeri:teks(o.negeri)
-          };
-        }).filter(function(b){ return b.nama_penuh || b.no_mykad; });
-        $('infoFail').textContent = namaFail + ' · ' + baris.length + ' baris dikesan';
+          var nama=teks(o.nama_penuh), ic=mykadNorm(o.no_mykad);
+          if(!nama && !ic) return;
+          var kunciAhli = teks(o.no_ahli_lama) ? 'N'+teks(o.no_ahli_lama) : 'I'+ic;
+          var b=kumpul[kunciAhli];
+          if(!b){
+            var a=pecahAlamat(o.alamat_1,o.poskod,o.bandar,o.negeri);
+            b=kumpul[kunciAhli]={
+              nama_penuh:nama, no_mykad:ic, jantina:jantinaNorm(o.jantina),
+              tarikh_lahir:tarikhIso(o.tarikh_lahir), no_telefon:teks(o.no_telefon), emel:teks(o.emel),
+              alamat_1:a.alamat, alamat_2:teks(o.alamat_2), poskod:a.poskod, bandar:a.bandar, negeri:a.negeri,
+              kategori_ahli:teks(o.kategori_ahli), no_ahli_lama:teks(o.no_ahli_lama),
+              status_asal:teks(o.status_asal), tanggungan:[]
+            };
+            urutan.push(kunciAhli);
+          }
+          if(teks(o.nama_tang)){
+            b.tanggungan.push({ nama_penuh:teks(o.nama_tang), no_id:mykadNorm(o.ic_tang), hubungan:hubNorm(o.pertalian) });
+          }
+        });
+        baris = urutan.map(function(k){ return kumpul[k]; });
+        var jumTang=baris.reduce(function(n,b){ return n+b.tanggungan.length; },0);
+        $('infoFail').textContent = namaFail + ' · ' + baris.length + ' ahli, ' + jumTang + ' tanggungan dikesan';
         lukisPraton();
       }catch(err){ mesej('ralat','Fail tidak dapat dibaca. Pastikan ia fail Excel atau CSV yang sah.'); }
     };
@@ -187,13 +232,13 @@ th{background:var(--hijau-cair);color:var(--hijau-tua)}
 
   function lukisPraton(){
     var t=$('tPraton'); t.textContent='';
-    var hd=el('tr'); ['#','Nama','No MyKad','Jantina','Tarikh lahir','Telefon','Poskod'].forEach(function(x){ hd.appendChild(el('th',x)); }); t.appendChild(hd);
+    var hd=el('tr'); ['#','No lama','Nama','ID','Kategori','Status','Tanggungan','Telefon','Poskod'].forEach(function(x){ hd.appendChild(el('th',x)); }); t.appendChild(hd);
     baris.slice(0,10).forEach(function(b,i){
       var tr=el('tr');
-      [i+1,b.nama_penuh,b.no_mykad?'********'+b.no_mykad.slice(-4):'-',b.jantina||'-',b.tarikh_lahir||'-',b.no_telefon||'-',b.poskod||'-'].forEach(function(x){ tr.appendChild(el('td',x)); });
+      [i+1,b.no_ahli_lama||'-',b.nama_penuh,b.no_mykad?'********'+b.no_mykad.slice(-4):'-',b.kategori_ahli||'-',b.status_asal||'-',b.tanggungan.length,b.no_telefon||'-',b.poskod||'-'].forEach(function(x){ tr.appendChild(el('td',x)); });
       t.appendChild(tr);
     });
-    $('ringkasPraton').textContent='Menunjukkan '+Math.min(10,baris.length)+' daripada '+baris.length+' baris. MyKad ditutup dalam pratonton.';
+    $('ringkasPraton').textContent='Menunjukkan '+Math.min(10,baris.length)+' daripada '+baris.length+' baris. ID ditutup dalam pratonton.';
     $('kPratonton').classList.remove('sembunyi');
   }
 
@@ -243,7 +288,42 @@ th{background:var(--hijau-cair);color:var(--hijau-tua)}
     var x=r.data||{};
     $('siapTeks').textContent=(x.dihantar_ke_semakan||0)+' ahli dihantar ke semakan AJK (status Menunggu). '+(x.pendua||0)+' pendua dilangkau. Tiada ahli diluluskan secara automatik.';
     $('kSiap').classList.remove('sembunyi');
+    muatBatch();
   });
+
+  async function muatBatch(){
+    var r=await klien.from('import_staging')
+      .select('batch_id,nama_fail,ahli:ahli_kariah(status_keahlian)')
+      .eq('status_baris','diimport').eq('status_asal','aktif').limit(5000);
+    var k=$('senaraiBatch'); k.textContent='';
+    if(r.error){ $('kPukal').classList.add('sembunyi'); return; }
+    var bt={};
+    r.data.forEach(function(x){
+      if(x.ahli && x.ahli.status_keahlian==='menunggu'){
+        var o=bt[x.batch_id]||(bt[x.batch_id]={nama:x.nama_fail||'fail',n:0}); o.n++;
+      }
+    });
+    var ids=Object.keys(bt);
+    if(!ids.length){ $('kPukal').classList.add('sembunyi'); return; }
+    $('kPukal').classList.remove('sembunyi');
+    ids.forEach(function(id){
+      var d=el('div',null,'jadual'); d.style.marginTop='10px';
+      d.appendChild(el('p',bt[id].nama+': '+bt[id].n+' ahli menunggu pengaktifan'));
+      var b=el('button','Aktifkan '+bt[id].n+' ahli','btn hijau'); b.type='button';
+      b.addEventListener('click',async function(){
+        var j=window.prompt('Tindakan ini mengaktifkan '+bt[id].n+' ahli. Taip AKTIFKAN untuk meneruskan:','');
+        if(j===null) return;
+        if(j.trim()!=='AKTIFKAN'){ mesej('amaran','Dibatalkan. Anda perlu menaip AKTIFKAN.'); return; }
+        b.disabled=true; kosong();
+        var u=await klien.rpc('aktifkan_import_pukal',{p_batch_id:id});
+        b.disabled=false;
+        if(u.error){ mesej('ralat',(u.error.code==='42501')?u.error.message:'Tidak berjaya.'+butiran(u.error)); return; }
+        mesej('ok',((u.data&&u.data.diaktifkan)||0)+' ahli berjaya diaktifkan.');
+        muatBatch();
+      });
+      d.appendChild(b); k.appendChild(d);
+    });
+  }
 
   muat();
 })();

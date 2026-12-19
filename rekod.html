@@ -109,7 +109,7 @@ button:disabled{opacity:.5;cursor:wait}
 
   async function muatSenarai(){
     var r = await klien.from('ahli_kariah')
-      .select('id,no_ahli,nama_penuh,no_mykad_akhir4,jantina,tarikh_lahir,no_telefon,emel,alamat_1,alamat_2,poskod,bandar,negeri,status_keahlian,sumber,created_at')
+      .select('id,no_ahli,no_ahli_lama,kategori_ahli,jenis_id,nama_penuh,no_mykad_akhir4,jantina,tarikh_lahir,no_telefon,emel,alamat_1,alamat_2,poskod,bandar,negeri,status_keahlian,sumber,created_at')
       .order('created_at',{ascending:false}).limit(1000);
     if(r.error){ mesej('ralat','Gagal membaca senarai.'+butiran(r.error)); return; }
     semua = r.data || []; lukis();
@@ -134,7 +134,7 @@ button:disabled{opacity:.5;cursor:wait}
       d.appendChild(h);
       var dl=el('dl');
       var alamat=[a.alamat_1,a.alamat_2,[a.poskod,a.bandar].filter(Boolean).join(' '),a.negeri].filter(Boolean).join(', ');
-      [['No. MyKad','********'+a.no_mykad_akhir4],['Jantina',JANTINA[a.jantina]||'-'],['Tarikh lahir',tarikh(a.tarikh_lahir)],['Telefon',a.no_telefon||'-'],['E-mel',a.emel||'-'],['Alamat',alamat||'-'],['Sumber',a.sumber==='import'?'Import':'Pendaftaran'],['Didaftar',tarikh(a.created_at)]].forEach(function(x){
+      [[a.jenis_id==='pasport'?'No. pasport':'No. MyKad','********'+a.no_mykad_akhir4],['Kategori',a.kategori_ahli||'-'],['No. ahli lama',a.no_ahli_lama||'-'],['Jantina',JANTINA[a.jantina]||'-'],['Tarikh lahir',tarikh(a.tarikh_lahir)],['Telefon',a.no_telefon||'-'],['E-mel',a.emel||'-'],['Alamat',alamat||'-'],['Sumber',a.sumber==='import'?'Import':'Pendaftaran'],['Didaftar',tarikh(a.created_at)]].forEach(function(x){
         dl.appendChild(el('dt',null,x[0])); dl.appendChild(el('dd',null,x[1]));
       });
       d.appendChild(dl);
