@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil Ahli | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#0b4d36">
+<meta name="robots" content="noindex">
+<style>
+:root{--hijau-tua:#073b29;--hijau:#0b4d36;--hijau-cair:#e8f3ee;--emas:#c9a227;--emas-cair:#f6edcc;--latar:#f5f8f6;--teks:#1b2b24;--lembut:#5a6b63;--garis:#dce6e0;--merah:#a12a2a;--merah-cair:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+.jalur{background:var(--emas-cair);color:#6b5510;font-size:.82rem;text-align:center;padding:8px 14px}
+header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
+.bar{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
+.bar a{color:#dcebe3;font-size:.88rem;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px}
+main{max-width:900px;margin:0 auto;padding:22px 16px 56px}
+.kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:22px 18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
+h1{font-size:1.3rem;color:var(--hijau)}h2{font-size:1.1rem;color:var(--hijau);margin-bottom:4px}
+.lembut{color:var(--lembut);font-size:.9rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.penuh{grid-column:1/-1}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px;color:var(--hijau-tua)}
+input,select{width:100%;padding:11px;border:1px solid var(--garis);border-radius:10px;font:inherit;background:#fff}
+input[readonly]{background:var(--hijau-cair);color:var(--lembut)}
+input:focus,select:focus{outline:2px solid var(--emas);border-color:var(--emas)}
+.btn{display:inline-block;margin-top:16px;padding:12px 20px;border:0;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.hijau{background:var(--hijau);color:#fff}.btn:disabled{opacity:.5;cursor:wait}
+.sek{font:inherit;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--garis);background:#fff;cursor:pointer;margin-left:4px}
+.sek.bahaya{color:var(--merah);border-color:#e6bcbc}
+.t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:12px;border:1px solid var(--garis);border-radius:10px;margin-top:10px;background:#fcfdfc}
+.t b{color:var(--hijau-tua)}.t small{display:block;color:var(--lembut)}
+.lencana{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.75rem;font-weight:700;background:var(--hijau-cair);color:var(--hijau)}
+.mesej{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
+.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}
+.mesej.ok{display:block;background:#d9f0e4;color:#0b5a38}
+.sembunyi{display:none}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="jalur"><strong>PERINGKAT UJIAN:</strong> gunakan data rekaan sahaja.</div>
+<header>
+  <div class="bar">
+    <b>Profil Ahli<small>Surau Al-Insyirah, Bandar Bukit Tinggi 2, Klang</small></b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="ahli.html">Status permohonan</a><a href="index.html">Laman utama</a></div>
+  </div>
+</header>
+<main>
+  <div id="pMuat" class="kad"><p class="lembut">Memuatkan...</p></div>
+  <div id="pLog" class="kad sembunyi"><h1>Sila log masuk dahulu</h1><a class="btn" href="log-masuk.html">Log masuk</a></div>
+  <div id="pTiada" class="kad sembunyi"><h1>Belum berdaftar sebagai ahli</h1><p class="lembut" style="margin-top:6px">Sila daftar sebagai ahli kariah dahulu.</p><a class="btn" href="ahli.html">Daftar ahli kariah</a></div>
+
+  <div id="pAhli" class="sembunyi">
+    <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
+
+    <div class="kad">
+      <h2>Maklumat Peribadi</h2>
+      <p class="lembut">Nama dan No. MyKad tidak boleh diubah sendiri. Hubungi AJK jika ada kesilapan.</p>
+      <form id="fProfil" novalidate>
+        <div class="grid">
+          <div class="penuh"><label>Nama penuh</label><input id="pNama" readonly></div>
+          <div><label>No. MyKad</label><input id="pIc" readonly></div>
+          <div><label>No. ahli</label><input id="pNoAhli" readonly></div>
+          <div><label for="pTel">No. telefon</label><input id="pTel" type="tel" maxlength="20"></div>
+          <div><label for="pEmel">E-mel</label><input id="pEmel" type="email" maxlength="120"></div>
+          <div class="penuh"><label for="pA1">Alamat baris 1</label><input id="pA1" maxlength="150"></div>
+          <div class="penuh"><label for="pA2">Alamat baris 2</label><input id="pA2" maxlength="150"></div>
+          <div><label for="pPk">Poskod</label><input id="pPk" maxlength="5" inputmode="numeric"></div>
+          <div><label for="pBd">Bandar</label><input id="pBd" maxlength="80"></div>
+          <div class="penuh"><label for="pNg">Negeri</label><input id="pNg" maxlength="80"></div>
+        </div>
+        <button class="btn hijau" type="submit" id="btnProfil">Simpan maklumat</button>
+      </form>
+    </div>
+
+    <div class="kad">
+      <h2>Pasangan dan Tanggungan</h2>
+      <p class="lembut">Hanya 4 digit terakhir MyKad/MyKid disimpan untuk tanggungan.</p>
+      <div id="senaraiT"></div>
+      <form id="fT" novalidate style="margin-top:18px;border-top:1px solid var(--garis);padding-top:6px">
+        <h2 id="tTajuk" style="margin-top:12px;font-size:1rem">Tambah tanggungan</h2>
+        <div class="grid">
+          <div><label for="tHub">Hubungan</label><select id="tHub"><option value="pasangan">Pasangan</option><option value="anak">Anak</option><option value="lain">Lain-lain</option></select></div>
+          <div class="penuh"><label for="tNama">Nama penuh</label><input id="tNama" maxlength="150"></div>
+          <div><label for="tIc">4 digit akhir MyKad/MyKid (pilihan)</label><input id="tIc" maxlength="4" inputmode="numeric" placeholder="contoh: 5555"></div>
+          <div><label for="tJan">Jantina</label><select id="tJan"><option value="">Pilih</option><option value="lelaki">Lelaki</option><option value="perempuan">Perempuan</option></select></div>
+          <div><label for="tTl">Tarikh lahir</label><input id="tTl" type="date"></div>
+          <div><label for="tPek">Pekerjaan / sekolah</label><input id="tPek" maxlength="120"></div>
+        </div>
+        <button class="btn hijau" type="submit" id="btnT">Simpan tanggungan</button>
+        <button class="sek sembunyi" type="button" id="btnBatalT" style="margin-top:16px">Batal edit</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var cfg = window.SURAU_CONFIG || {};
+  var $ = function(id){ return document.getElementById(id); };
+  var BHG = ['pMuat','pLog','pTiada','pAhli'];
+  function paparan(id){ BHG.forEach(function(b){ $(b).classList.toggle('sembunyi', b !== id); }); }
+  function mesej(j,t){ var m=$('mesej'); m.className='mesej '+j; m.textContent=t; window.scrollTo({top:0,behavior:'smooth'}); }
+  function kosong(){ $('mesej').className='mesej'; }
+  function butiran(e){ return e ? '  [Butiran teknikal: ' + [e.status,e.code,(e.message||'').slice(0,160)].filter(Boolean).join(' | ') + ']' : ''; }
+  function el(tag,txt,cls){ var e=document.createElement(tag); if(txt!=null) e.textContent=txt; if(cls) e.className=cls; return e; }
+  if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
+  var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  var sesi=null, ahli=null, edit=null;
+  var HUB = { pasangan:'Pasangan', anak:'Anak', lain:'Lain-lain' };
+
+  function tarikh(t){ if(!t) return '-'; try{ return new Date(t).toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return '-'; } }
+
+  async function muat(){
+    var r0=await klien.auth.getSession(); sesi=r0.data.session;
+    if(!sesi){ paparan('pLog'); return; }
+    var a=await klien.from('ahli_kariah').select('id,no_ahli,nama_penuh,no_mykad_akhir4,no_telefon,emel,alamat_1,alamat_2,poskod,bandar,negeri').eq('user_id',sesi.user.id).maybeSingle();
+    if(a.error){ $('pMuat').textContent='Gagal membaca rekod.'+butiran(a.error); paparan('pMuat'); return; }
+    if(!a.data){ paparan('pTiada'); return; }
+    ahli=a.data;
+    $('pNama').value=ahli.nama_penuh; $('pIc').value='********'+ahli.no_mykad_akhir4; $('pNoAhli').value=ahli.no_ahli||'Belum diberikan';
+    $('pTel').value=ahli.no_telefon||''; $('pEmel').value=ahli.emel||''; $('pA1').value=ahli.alamat_1||''; $('pA2').value=ahli.alamat_2||'';
+    $('pPk').value=ahli.poskod||''; $('pBd').value=ahli.bandar||''; $('pNg').value=ahli.negeri||'';
+    paparan('pAhli');
+    await muatT();
+  }
+
+  $('fProfil').addEventListener('submit', async function(e){
+    e.preventDefault(); kosong();
+    var tel=$('pTel').value.trim(), pk=$('pPk').value.trim();
+    if(tel && !/^[0-9+ -]{8,20}$/.test(tel)){ mesej('ralat','No. telefon tidak sah (8 hingga 20 aksara: nombor, +, - atau ruang).'); return; }
+    if(pk && !/^[0-9]{5}$/.test(pk)){ mesej('ralat','Poskod mesti 5 digit.'); return; }
+    var b=$('btnProfil'); b.disabled=true;
+    var r=await klien.from('ahli_kariah').update({
+      no_telefon:tel||null, emel:$('pEmel').value.trim()||null, alamat_1:$('pA1').value.trim()||null, alamat_2:$('pA2').value.trim()||null,
+      poskod:pk||null, bandar:$('pBd').value.trim()||null, negeri:$('pNg').value.trim()||null
+    }).eq('id',ahli.id).select('id');
+    b.disabled=false;
+    if(r.error){ mesej('ralat',(r.error.code==='42501')?r.error.message:'Tidak berjaya.'+butiran(r.error)); return; }
+    if(!r.data||!r.data.length){ mesej('ralat','Tiada perubahan dibuat (tiada kebenaran).'); return; }
+    mesej('ok','Maklumat berjaya dikemas kini.');
+  });
+
+  async function muatT(){
+    var r=await klien.from('tanggungan').select('id,hubungan,nama_penuh,no_mykad_akhir4,jantina,tarikh_lahir,pekerjaan_sekolah').eq('ahli_id',ahli.id).order('created_at');
+    var k=$('senaraiT'); k.textContent='';
+    if(r.error){ k.appendChild(el('p','Gagal membaca senarai.'+butiran(r.error),'lembut')); return; }
+    if(!r.data.length){ k.appendChild(el('p','Belum ada tanggungan didaftarkan.','lembut')); return; }
+    r.data.forEach(function(t){
+      var d=el('div',null,'t'), kiri=el('div');
+      var b=el('b',t.nama_penuh); kiri.appendChild(b); kiri.appendChild(document.createTextNode(' '));
+      kiri.appendChild(el('span',HUB[t.hubungan]||t.hubungan,'lencana'));
+      kiri.appendChild(el('small',[t.no_mykad_akhir4?'MyKad ********'+t.no_mykad_akhir4:null,t.tarikh_lahir?'Lahir '+tarikh(t.tarikh_lahir):null,t.pekerjaan_sekolah].filter(Boolean).join(' · ')||'-'));
+      d.appendChild(kiri);
+      var kanan=el('div');
+      var e1=el('button','Edit','sek'); e1.type='button'; e1.addEventListener('click',function(){ mulaEdit(t); });
+      var e2=el('button','Padam','sek bahaya'); e2.type='button'; e2.addEventListener('click',function(){ padam(t); });
+      kanan.appendChild(e1); kanan.appendChild(e2); d.appendChild(kanan); k.appendChild(d);
+    });
+  }
+
+  function mulaEdit(t){
+    edit=t.id; $('tTajuk').textContent='Edit tanggungan';
+    $('tHub').value=t.hubungan; $('tNama').value=t.nama_penuh; $('tIc').value=t.no_mykad_akhir4||''; $('tJan').value=t.jantina||'';
+    $('tTl').value=t.tarikh_lahir||''; $('tPek').value=t.pekerjaan_sekolah||'';
+    $('btnBatalT').classList.remove('sembunyi'); $('fT').scrollIntoView({behavior:'smooth'});
+  }
+  function resetT(){
+    edit=null; $('tTajuk').textContent='Tambah tanggungan'; $('fT').reset(); $('btnBatalT').classList.add('sembunyi');
+  }
+  $('btnBatalT').addEventListener('click',resetT);
+
+  $('fT').addEventListener('submit', async function(e){
+    e.preventDefault(); kosong();
+    var nama=$('tNama').value.trim(), ic=$('tIc').value.trim();
+    if(nama.length<2){ mesej('ralat','Sila isi nama (sekurang-kurangnya 2 huruf).'); return; }
+    if(ic && !/^[0-9]{4}$/.test(ic)){ mesej('ralat','Isi tepat 4 digit akhir sahaja, atau kosongkan.'); return; }
+    var data={ hubungan:$('tHub').value, nama_penuh:nama, no_mykad_akhir4:ic||null, jantina:$('tJan').value||null,
+               tarikh_lahir:$('tTl').value||null, pekerjaan_sekolah:$('tPek').value.trim()||null };
+    var b=$('btnT'); b.disabled=true;
+    var r;
+    if(edit){ r=await klien.from('tanggungan').update(data).eq('id',edit).select('id'); }
+    else { data.ahli_id=ahli.id; r=await klien.from('tanggungan').insert(data).select('id'); }
+    b.disabled=false;
+    if(r.error){ mesej('ralat','Tidak berjaya.'+butiran(r.error)); return; }
+    if(!r.data||!r.data.length){ mesej('ralat','Tiada perubahan dibuat (tiada kebenaran).'); return; }
+    resetT(); await muatT(); mesej('ok','Tanggungan disimpan.');
+  });
+
+  async function padam(t){
+    if(!window.confirm('Padam '+t.nama_penuh+'?')) return;
+    kosong();
+    var r=await klien.from('tanggungan').delete().eq('id',t.id);
+    if(r.error){ mesej('ralat','Gagal memadam.'+butiran(r.error)); return; }
+    if(edit===t.id) resetT();
+    await muatT(); mesej('ok','Tanggungan dipadam.');
+  }
+
+  muat();
+})();
+</script>
+</body>
+</html>
