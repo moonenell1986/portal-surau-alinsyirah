@@ -192,7 +192,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
             <div><label for="pTarikh" id="lTarikh">Tarikh (kosong = tiada tarikh)</label><input id="pTarikh" type="date"></div>
             <div><label for="pMasa">Masa</label><input id="pMasa" maxlength="40" placeholder="Lepas Maghrib / 8.30 malam"></div>
             <div><label for="pPenceramah">Penceramah</label><input id="pPenceramah" maxlength="120"></div>
-            <div><label for="pTempat">Tempat</label><input id="pTempat" maxlength="120" placeholder="Surau Al-Insyirah"></div>
+            <div style="display:none"><label for="pTempat">Tempat</label><input id="pTempat" maxlength="120" placeholder="Surau Al-Insyirah"></div>
             <div><label for="pPapar">Papar di laman utama</label><select id="pPapar"><option value="1">Ya</option><option value="0">Tidak</option></select></div>
           </div>
           <label for="pIsi">Butiran (pilihan)</label><textarea id="pIsi" maxlength="1000"></textarea>
@@ -498,7 +498,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
       var d = el('div','item'), kiri = document.createElement('div');
       var h = el('b',null,x.tajuk+' '); h.appendChild(el('span','lencana',JENIS[x.jenis])); kiri.appendChild(h);
       var ulangTeks = x.ulang==='bulanan' ? 'Setiap '+HARI_N[x.ulang_hari]+' minggu '+MINGGU_N[x.ulang_minggu]+' setiap bulan' : (x.ulang==='mingguan' ? 'Setiap '+HARI_N[x.ulang_hari] : null);
-      kiri.appendChild(el('small',null,[ulangTeks || (x.tarikh?tarMY(x.tarikh):'Tiada tarikh'), x.masa, x.penceramah, x.tempat, x.papar?'Dipaparkan':'Tidak dipaparkan'].filter(Boolean).join(' · ')));
+      kiri.appendChild(el('small',null,[ulangTeks || (x.tarikh?tarMY(x.tarikh):'Tiada tarikh'), x.masa, x.penceramah, x.papar?'Dipaparkan':'Tidak dipaparkan'].filter(Boolean).join(' · ')));
       d.appendChild(kiri);
       var a = el('div','aks'), be = el('button',null,'Edit'), bp = el('button',null,'Padam'); be.type=bp.type='button';
       be.addEventListener('click', function(){
