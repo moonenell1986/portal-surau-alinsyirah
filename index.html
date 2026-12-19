@@ -144,7 +144,10 @@ section{padding:64px 0}
 /* Hubungi */
 .grid-hubungi{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .maklumat-baris{display:flex;gap:14px;margin-bottom:16px}
-.maklumat-baris .ikon-kecil{flex:none;width:40px;height:40px;border-radius:10px;background:var(--hijau-cair);display:grid;place-items:center}
+.maklumat-baris .ikon-kecil{flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--hijau-tua),var(--hijau));color:#fff;display:grid;place-items:center}
+.ikon-kecil svg{width:21px;height:21px}
+.ik-h{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--hijau-tua),var(--hijau));color:#fff;display:inline-grid;place-items:center}
+.ik-h svg{width:18px;height:18px}
 .maklumat-baris b{display:block;color:var(--hijau-tua);font-size:.92rem}
 .maklumat-baris span{font-size:.9rem;color:var(--teks-lembut)}
 .sosial{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
@@ -358,12 +361,12 @@ footer a:hover{color:#fff}
         <p>Maklumat terkini daripada AJK surau.</p>
       </div>
       <div class="panel" id="panelPengumuman" style="margin-bottom:24px;display:none">
-        <h3>📢 Pengumuman</h3>
+        <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h2l8 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg></span> Pengumuman</h3>
         <div id="senaraiPengumuman"></div>
       </div>
       <div class="dua-lajur dua-sama">
         <div class="panel" id="kutipan">
-          <h3>💰 Kutipan</h3>
+          <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h11v4"/><path d="M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor"/></svg></span> Kutipan</h3>
           <p class="nota-kecil" id="jumlahJumaat" style="margin:0 0 6px"></p>
           <h4 style="color:var(--hijau-tua);font-size:.95rem">Kutipan Jumaat</h4>
           <select class="pilih-bulan" id="pilihBulan" aria-label="Pilih bulan"></select>
@@ -373,7 +376,7 @@ footer a:hover{color:#fff}
           <ul class="jadual-aktiviti" id="senaraiRaya"><li><span>Memuatkan...</span></li></ul>
         </div>
         <div class="panel">
-          <h3>📖 Ceramah &amp; Aktiviti</h3>
+          <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/></svg></span> Ceramah &amp; Aktiviti</h3>
           <div id="senaraiCeramah"><p class="nota-kecil">Memuatkan...</p></div>
         </div>
       </div>
@@ -424,11 +427,11 @@ footer a:hover{color:#fff}
       </div>
       <div class="grid-hubungi">
         <div class="panel">
-          <div class="maklumat-baris"><div class="ikon-kecil">📍</div><div><b>Alamat</b><span>Surau Al-Insyirah, Bandar Bukit Tinggi 2,<br>Jalan Batu Nilam 34, 41200 Klang, Selangor</span></div></div>
-          <div class="maklumat-baris"><div class="ikon-kecil">☎️</div><div><b>Telefon</b><span id="hbTel">Akan dikemas kini oleh AJK</span></div></div>
-          <div class="maklumat-baris"><div class="ikon-kecil">✉️</div><div><b>E-mel</b><span id="hbEmel">Akan dikemas kini oleh AJK</span></div></div>
-          <div class="maklumat-baris"><div class="ikon-kecil">🕐</div><div><b>Waktu Pejabat AJK</b><span id="hbWaktu">Akan dikemas kini oleh AJK</span></div></div>
-          <div class="maklumat-baris" id="hbSosialBaris" style="display:none"><div class="ikon-kecil">🌐</div><div><b>Ikuti Kami</b><div class="sosial" id="hbSosial"></div></div></div>
+          <div class="maklumat-baris"><div class="ikon-kecil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Alamat</b><span>Surau Al-Insyirah, Bandar Bukit Tinggi 2,<br>Jalan Batu Nilam 34, 41200 Klang, Selangor</span></div></div>
+          <div class="maklumat-baris"><div class="ikon-kecil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><div><b>Telefon</b><span id="hbTel">Akan dikemas kini oleh AJK</span></div></div>
+          <div class="maklumat-baris"><div class="ikon-kecil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div><div><b>E-mel</b><span id="hbEmel">Akan dikemas kini oleh AJK</span></div></div>
+          <div class="maklumat-baris"><div class="ikon-kecil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><div><b>Waktu Pejabat AJK</b><span id="hbWaktu">Akan dikemas kini oleh AJK</span></div></div>
+          <div class="maklumat-baris" id="hbSosialBaris" style="display:none"><div class="ikon-kecil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4 5.6 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.6-4-9s1.2-6.4 4-9z"/></svg></div><div><b>Ikuti Kami</b><div class="sosial" id="hbSosial"></div></div></div>
         </div>
         <div class="peta-ruang">
           <iframe title="Lokasi Surau Al-Insyirah" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Surau+Al-Insyirah+Bandar+Bukit+Tinggi+2+Klang&hl=ms&z=16&output=embed"></iframe>
