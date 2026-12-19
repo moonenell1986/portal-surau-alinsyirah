@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard AJK | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#0b4d36">
+<meta name="robots" content="noindex">
+<style>
+:root{--hijau-tua:#073b29;--hijau:#0b4d36;--hijau-cair:#e8f3ee;--emas:#c9a227;--emas-cair:#f6edcc;--latar:#f5f8f6;--teks:#1b2b24;--lembut:#5a6b63;--garis:#dce6e0;--merah:#a12a2a;--merah-cair:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+.jalur{background:var(--emas-cair);color:#6b5510;font-size:.82rem;text-align:center;padding:8px 14px}
+header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
+.bar{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
+.bar a,.bar button{color:#dcebe3;font:inherit;font-size:.88rem;text-decoration:none;background:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px;cursor:pointer}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 56px}
+.kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:22px 18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
+h1{font-size:1.3rem;color:var(--hijau)}
+.lembut{color:var(--lembut);font-size:.9rem}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat div{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.6rem;color:var(--hijau)}
+.stat span{font-size:.8rem;color:var(--lembut)}
+.tab{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab button{font:inherit;font-size:.85rem;padding:8px 14px;border-radius:20px;border:1px solid var(--garis);background:#fff;cursor:pointer}
+.tab button.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.item{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:16px;margin-bottom:12px}
+.item h3{font-size:1rem;color:var(--hijau-tua);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.lencana{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.78rem;font-weight:700;background:var(--emas-cair);color:#7a6112}
+.lencana.lulus{background:#d9f0e4;color:#0b5a38}.lencana.tolak{background:var(--merah-cair);color:var(--merah)}
+dl{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin-top:10px;font-size:.88rem}
+dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
+.aksi{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.aksi button{font:inherit;font-size:.85rem;font-weight:600;padding:9px 14px;border-radius:9px;border:1px solid var(--garis);background:#fff;cursor:pointer}
+.aksi .lulus{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.aksi .tolak{color:var(--merah);border-color:#e6bcbc}
+.aksi button:disabled{opacity:.5;cursor:wait}
+.catatan{margin-top:10px;padding:10px;border-radius:8px;background:var(--emas-cair);font-size:.85rem;color:#5a4a0e}
+.mesej{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
+.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}
+.mesej.ok{display:block;background:#d9f0e4;color:#0b5a38}
+.btn{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font-weight:700;text-decoration:none}
+.sembunyi{display:none}
+@media (max-width:620px){.stat{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:6px}}
+</style>
+</head>
+<body>
+<div class="jalur"><strong>PERINGKAT UJIAN:</strong> data rekaan sahaja. Kelulusan di sini mengubah pangkalan data sebenar projek ujian.</div>
+<header>
+  <div class="bar">
+    <b>Dashboard AJK<small id="hPengguna">Surau Al-Insyirah, Bandar Bukit Tinggi 2, Klang</small></b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="index.html">Laman utama</a>
+      <button type="button" id="btnKeluar" class="sembunyi">Log keluar</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="pMuat" class="kad"><p class="lembut">Memuatkan...</p></div>
+  <div id="pLog" class="kad sembunyi"><h1>Sila log masuk dahulu</h1><a class="btn" href="log-masuk.html">Log masuk</a></div>
+  <div id="pTolak" class="kad sembunyi"><h1>Akses dihadkan</h1><p class="lembut" style="margin-top:6px">Halaman ini untuk AJK dan Super Admin sahaja. Peranan anda: <b id="tPeranan">-</b>.</p><a class="btn" href="ahli.html">Ke halaman ahli</a></div>
+
+  <div id="pAdmin" class="sembunyi">
+    <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
+    <div class="stat">
+      <div><b id="n1">0</b><span>Menunggu semakan</span></div>
+      <div><b id="n2">0</b><span>Perlu pembetulan</span></div>
+      <div><b id="n3">0</b><span>Diluluskan</span></div>
+      <div><b id="n4">0</b><span>Ditolak</span></div>
+    </div>
+    <div class="tab" id="tab"></div>
+    <div id="senarai"></div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var cfg = window.SURAU_CONFIG || {};
+  var $ = function(id){ return document.getElementById(id); };
+  var BHG = ['pMuat','pLog','pTolak','pAdmin'];
+  function paparan(id){ BHG.forEach(function(b){ $(b).classList.toggle('sembunyi', b !== id); }); }
+  function mesej(j,t){ var m=$('mesej'); m.className='mesej '+j; m.textContent=t; window.scrollTo({top:0,behavior:'smooth'}); }
+  function butiran(e){ return e ? '  [Butiran teknikal: ' + [e.status,e.code,(e.message||'').slice(0,160)].filter(Boolean).join(' | ') + ']' : ''; }
+  if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
+  var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  var sesi=null, semua=[], tapis='aktif_semak';
+  var LABEL = { draf:'Draf', dihantar:'Menunggu semakan', dalam_semakan:'Sedang disemak', perlu_pembetulan:'Perlu pembetulan', diluluskan:'Diluluskan', ditolak:'Ditolak' };
+  var TABS = [['aktif_semak','Perlu tindakan'],['perlu_pembetulan','Perlu pembetulan'],['diluluskan','Diluluskan'],['ditolak','Ditolak'],['semua','Semua']];
+
+  function tarikh(t){ if(!t) return '-'; try{ return new Date(t).toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return '-'; } }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+
+  async function muat(){
+    var r0 = await klien.auth.getSession(); sesi = r0.data.session;
+    if(!sesi){ $('btnKeluar').classList.add('sembunyi'); paparan('pLog'); return; }
+    $('btnKeluar').classList.remove('sembunyi');
+    var pf = await klien.from('profiles').select('peranan').eq('id', sesi.user.id).maybeSingle();
+    if(pf.error){ $('pMuat').textContent='Gagal membaca profil.'+butiran(pf.error); paparan('pMuat'); return; }
+    var per = pf.data ? pf.data.peranan : 'pengguna';
+    if(per !== 'ajk' && per !== 'super_admin'){ $('tPeranan').textContent = per; paparan('pTolak'); return; }
+    $('hPengguna').textContent = (per==='super_admin'?'Super Admin':'AJK') + ' · ' + (sesi.user.email||'');
+    paparan('pAdmin');
+    await muatSenarai();
+  }
+
+  async function muatSenarai(){
+    var r = await klien.from('permohonan')
+      .select('id,no_rujukan,status,catatan_ajk,tarikh_hantar,created_at,pemohon_id,ahli:ahli_kariah(nama_penuh,no_mykad_akhir4,jantina,tarikh_lahir,no_telefon,emel,alamat_1,alamat_2,poskod,bandar,negeri,no_ahli,status_keahlian)')
+      .order('created_at',{ascending:false}).limit(200);
+    if(r.error){ mesej('ralat','Gagal membaca senarai.'+butiran(r.error)); return; }
+    semua = r.data || [];
+    var k = function(s){ return semua.filter(function(p){ return s.indexOf(p.status)>=0; }).length; };
+    $('n1').textContent = k(['dihantar','dalam_semakan']);
+    $('n2').textContent = k(['perlu_pembetulan']);
+    $('n3').textContent = k(['diluluskan']);
+    $('n4').textContent = k(['ditolak']);
+    lukisTab(); lukis();
+  }
+
+  function lukisTab(){
+    var t=$('tab'); t.textContent='';
+    TABS.forEach(function(x){
+      var b=el('button',x[0]===tapis?'aktif':'',x[1]); b.type='button';
+      b.addEventListener('click',function(){ tapis=x[0]; lukisTab(); lukis(); });
+      t.appendChild(b);
+    });
+  }
+
+  function lukis(){
+    var s=$('senarai'); s.textContent='';
+    var senarai = semua.filter(function(p){
+      if(tapis==='semua') return true;
+      if(tapis==='aktif_semak') return p.status==='dihantar'||p.status==='dalam_semakan';
+      return p.status===tapis;
+    });
+    if(!senarai.length){ s.appendChild(el('p','lembut','Tiada permohonan dalam paparan ini.')); return; }
+    senarai.forEach(function(p){
+      var a=p.ahli||{}, d=el('div','item');
+      var h=el('h3'); h.appendChild(el('span',null,(a.nama_penuh||'-')+' · '+p.no_rujukan));
+      h.appendChild(el('span','lencana '+(p.status==='diluluskan'?'lulus':(p.status==='ditolak'||p.status==='perlu_pembetulan'?'tolak':'')),LABEL[p.status]||p.status));
+      d.appendChild(h);
+      var dl=el('dl');
+      var alamat=[a.alamat_1,a.alamat_2,[a.poskod,a.bandar].filter(Boolean).join(' '),a.negeri].filter(Boolean).join(', ');
+      [['No. MyKad','********'+(a.no_mykad_akhir4||'----')],['Jantina',a.jantina||'-'],['Tarikh lahir',tarikh(a.tarikh_lahir)],['Telefon',a.no_telefon||'-'],['E-mel',a.emel||'-'],['Alamat',alamat||'-'],['Tarikh hantar',tarikh(p.tarikh_hantar||p.created_at)],['No. ahli',a.no_ahli||'Belum diberikan']].forEach(function(x){
+        dl.appendChild(el('dt',null,x[0])); dl.appendChild(el('dd',null,x[1]));
+      });
+      d.appendChild(dl);
+      if(p.catatan_ajk) d.appendChild(el('div','catatan','Catatan AJK: '+p.catatan_ajk));
+      var ak=el('div','aksi');
+      function btn(txt,cls,status,perluCatatan){
+        var b=el('button',cls,txt); b.type='button';
+        b.addEventListener('click',function(){ tindakan(p,status,perluCatatan,b); });
+        ak.appendChild(b);
+      }
+      if(p.status==='dihantar') btn('Mula semakan','','dalam_semakan',false);
+      if(p.status==='dihantar'||p.status==='dalam_semakan'){
+        btn('Luluskan','lulus','diluluskan',false);
+        btn('Minta pembetulan','','perlu_pembetulan',true);
+        btn('Tolak','tolak','ditolak',true);
+      }
+      if(ak.children.length) d.appendChild(ak);
+      s.appendChild(d);
+    });
+  }
+
+  async function tindakan(p,status,perluCatatan,b){
+    var catatan=null;
+    if(perluCatatan){
+      catatan = window.prompt('Nyatakan catatan untuk pemohon (wajib):','');
+      if(catatan===null) return;
+      catatan = catatan.trim();
+      if(!catatan){ mesej('ralat','Catatan wajib diisi.'); return; }
+    } else if(status==='diluluskan'){
+      if(!window.confirm('Luluskan permohonan '+p.no_rujukan+'?')) return;
+    }
+    b.disabled=true;
+    var u={status:status}; if(catatan!==null) u.catatan_ajk=catatan;
+    var r=await klien.from('permohonan').update(u).eq('id',p.id).select('id');
+    b.disabled=false;
+    if(r.error){ mesej('ralat', (r.error.code==='42501'||r.error.code==='23514') ? r.error.message : 'Tidak berjaya.'+butiran(r.error)); return; }
+    if(!r.data||!r.data.length){ mesej('ralat','Tiada perubahan dibuat (tiada kebenaran).'); return; }
+    await muatSenarai();
+    mesej('ok','Status dikemas kini: '+(LABEL[status]||status)+'.');
+  }
+
+  $('btnKeluar').addEventListener('click',async function(){ await klien.auth.signOut(); muat(); });
+  muat();
+})();
+</script>
+</body>
+</html>
