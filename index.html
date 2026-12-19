@@ -227,8 +227,9 @@ footer a:hover{color:#fff}
     <nav id="menuUtama" aria-label="Menu utama">
       <ul>
         <li><a href="#laman-utama" class="aktif">Laman Utama</a></li>
-        <li><a href="#pengumuman">Pengumuman</a></li>
+        <li><a href="#kutipan">Kutipan</a></li>
         <li><a href="#komuniti">Jawatankuasa</a></li>
+        <li><a href="#pengumuman">Pengumuman</a></li>
         <li><a href="#infaq" class="btn-log" style="background:#fff;color:var(--hijau-tua)!important">💚 Infaq</a></li>
         <li><a href="#proses">Cara Mendaftar</a></li>
         <li><a href="#hubungi">Hubungi</a></li>
@@ -325,6 +326,47 @@ footer a:hover{color:#fff}
     </div>
   </section>
 
+  <!-- KUTIPAN -->
+  <section id="kutipan" class="latar-hijau-cair">
+    <div class="bekas">
+      <div class="tajuk-seksyen">
+        <span class="label">Maklumat Surau</span>
+        <h2>Kutipan Surau</h2>
+        <p>Dikemas kini oleh AJK surau.</p>
+      </div>
+      <div class="susun-komuniti">
+        <div class="panel">
+          <h3>💰 Kutipan</h3>
+          <p class="nota-kecil" id="jumlahJumaat" style="margin:0 0 6px"></p>
+          <h4 style="color:var(--hijau-tua);font-size:.95rem">Kutipan Jumaat</h4>
+          <select class="pilih-bulan" id="pilihBulan" aria-label="Pilih bulan"></select>
+          <p class="nota-kecil" id="jumlahBulan" style="margin:8px 0 0"></p>
+          <div class="grid-minggu" id="senaraiJumaat"><span class="nota-kecil">Memuatkan...</span></div>
+          <h4 style="color:var(--hijau-tua);font-size:.95rem;margin-top:14px">Kutipan Hari Raya</h4>
+          <ul class="jadual-aktiviti" id="senaraiRaya"><li><span>Memuatkan...</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JAWATANKUASA & KUTIPAN -->
+  <section id="komuniti">
+    <div class="bekas">
+      <div class="tajuk-seksyen">
+        <span class="label">Maklumat Surau</span>
+        <h2>Carta Organisasi</h2>
+        <p>Maklumat dikemas kini oleh AJK surau.</p>
+      </div>
+      <div class="susun-komuniti">
+        <div class="panel">
+          <h3 style="justify-content:center">🧑‍🤝‍🧑 Carta Organisasi Surau Al-Insyirah Bandar Bukit Tinggi 2 Klang Selangor Sesi 2027-2031 <span class="lencana" id="sesiJk" style="display:none"></span></h3>
+          <div class="carta-jk" id="cartaJk"><p class="nota-kecil" style="text-align:center">Memuatkan...</p></div>
+          <div style="text-align:center;margin-top:16px"><button type="button" class="btn btn-hijau" id="btnSimpanCarta" style="display:none">🖼️ Simpan carta sebagai imej (untuk cetak)</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- PENGUMUMAN -->
   <section id="pengumuman" class="latar-hijau-cair">
     <div class="bekas">
@@ -341,33 +383,6 @@ footer a:hover{color:#fff}
         <div class="panel">
           <h3>🎙️ Ceramah &amp; Aktiviti</h3>
           <div id="senaraiCeramah"><p class="nota-kecil">Memuatkan...</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- JAWATANKUASA & KUTIPAN -->
-  <section id="komuniti">
-    <div class="bekas">
-      <div class="tajuk-seksyen">
-        <span class="label">Maklumat Surau</span>
-        <h2>Jawatankuasa &amp; Kutipan</h2>
-        <p>Maklumat dikemas kini oleh AJK surau.</p>
-      </div>
-      <div class="susun-komuniti">
-        <div class="panel">
-          <h3 style="justify-content:center">🧑‍🤝‍🧑 Carta Jawatankuasa <span class="lencana" id="sesiJk" style="display:none"></span></h3>
-          <div class="carta-jk" id="cartaJk"><p class="nota-kecil" style="text-align:center">Memuatkan...</p></div>
-        </div>
-        <div class="panel">
-          <h3>💰 Kutipan</h3>
-          <p class="nota-kecil" id="jumlahJumaat" style="margin:0 0 6px"></p>
-          <h4 style="color:var(--hijau-tua);font-size:.95rem">Kutipan Jumaat</h4>
-          <select class="pilih-bulan" id="pilihBulan" aria-label="Pilih bulan"></select>
-          <p class="nota-kecil" id="jumlahBulan" style="margin:8px 0 0"></p>
-          <div class="grid-minggu" id="senaraiJumaat"><span class="nota-kecil">Memuatkan...</span></div>
-          <h4 style="color:var(--hijau-tua);font-size:.95rem;margin-top:14px">Kutipan Hari Raya</h4>
-          <ul class="jadual-aktiviti" id="senaraiRaya"><li><span>Memuatkan...</span></li></ul>
         </div>
       </div>
     </div>
@@ -426,8 +441,9 @@ footer a:hover{color:#fff}
       <div>
         <h4>Pautan Pantas</h4>
         <ul>
-            <li><a href="#pengumuman">Pengumuman</a></li>
+            <li><a href="#kutipan">Kutipan</a></li>
         <li><a href="#komuniti">Jawatankuasa</a></li>
+        <li><a href="#pengumuman">Pengumuman</a></li>
         <li><a href="#infaq" class="btn-log" style="background:#fff;color:var(--hijau-tua)!important">💚 Infaq</a></li>
           <li><a href="#proses">Cara Mendaftar</a></li>
           <li><a href="#hubungi">Hubungi</a></li>
@@ -547,6 +563,65 @@ footer a:hover{color:#fff}
       });
       nota.textContent = 'Zon '+d.zon+' (JAKIM). Rujuk e-solat.gov.my untuk waktu rasmi.';
     }).catch(function(){ document.getElementById('notaSolat').textContent='Waktu solat tidak dapat dimuatkan.'; });
+    function simpanCarta(){
+      var M = window.__cartaModel||[]; if(!M.length) return;
+      var W=2480, PAD=120, BW=520, BH=190, GX=40, GY=30, TG=90, Y0=470;
+      var maxC = 1; M.forEach(function(r){ maxC=Math.max(maxC,r.length); });
+      var tinggi = Y0; M.forEach(function(r){ var h=0; r.forEach(function(c){ h=Math.max(h,c.length); }); tinggi += h*BH+(h-1)*GY+TG; });
+      var H = Math.max(3508, tinggi+260);
+      var c=document.createElement('canvas'); c.width=W; c.height=H; var g=c.getContext('2d');
+      g.fillStyle='#fff'; g.fillRect(0,0,W,H);
+      g.fillStyle='#06504b'; g.fillRect(0,0,W,40); g.fillStyle='#8dc63f'; g.fillRect(0,40,W,12);
+      function rr(x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+      function teks(t,cx,cy,maxw,font,warna){ var sz=parseInt(font.match(/(\d+)px/)[1],10); g.fillStyle=warna; g.textAlign='center'; while(true){ g.font=font.replace(/\d+px/,sz+'px'); if(g.measureText(t).width<=maxw||sz<=18)break; sz-=2; } g.fillText(t,cx,cy); }
+      function lukis(logo){
+        var ty=130;
+        if(logo){ var lw=200, lh=lw*logo.naturalHeight/logo.naturalWidth; g.drawImage(logo,W/2-lw/2,90,lw,lh); ty=90+lh+70; }
+        teks('CARTA ORGANISASI',W/2,ty,W-2*PAD,'800 84px sans-serif','#06504b');
+        teks('SURAU AL-INSYIRAH',W/2,ty+90,W-2*PAD,'800 84px sans-serif','#00857b');
+        teks('Bandar Bukit Tinggi 2, Klang, Selangor',W/2,ty+160,W-2*PAD,'500 46px sans-serif','#333');
+        teks('Sesi 2027-2031',W/2,ty+225,W-2*PAD,'700 58px sans-serif','#06504b');
+        var y=Math.max(Y0,ty+300), centres=[];
+        var ch=0; M.forEach(function(r){ var h=0; r.forEach(function(cc){ h=Math.max(h,cc.length); }); ch+=h*BH+(h-1)*GY+TG; });
+        var sk=Math.min(1.5,(H-260-y)/ch,(W-2*PAD)/(maxC*(BW+2*GX))); if(sk<1)sk=1;
+        g.save(); g.translate(W/2,y); g.scale(sk,sk); g.translate(-W/2,-y);
+        M.forEach(function(row,ri){
+          var n=row.length, tw=n*BW+(n-1)*GX*2, x0=(W-tw)/2, maxh=0, cs=[];
+          row.forEach(function(col,ci){
+            var cx=x0+ci*(BW+GX*2)+BW/2; cs.push(cx);
+            col.forEach(function(it,k){
+              var x=it[0], kls=it[1], by=y+k*(BH+GY), bx=cx-BW/2;
+              g.save(); g.shadowColor='rgba(0,0,0,.18)'; g.shadowBlur=18; g.shadowOffsetY=6;
+              rr(bx,by,BW,BH,22); g.fillStyle = kls==='utama' ? '#06504b' : (kls==='kecil' ? '#e6f5f3' : '#fff'); g.fill(); g.restore();
+              rr(bx,by,BW,BH,22); g.lineWidth=3; g.strokeStyle='#d5e8e5'; g.stroke();
+              g.fillStyle = kls==='kedua' ? '#8dc63f' : (kls==='utama' ? '#8dc63f' : '#00857b'); g.fillRect(bx+22,by,BW-44,10);
+              teks(x.jawatan.toUpperCase(),cx,by+68,BW-40,'700 34px sans-serif', kls==='utama'?'#cdeaa0':'#00857b');
+              teks(x.nama,cx,by+140,BW-40,'800 46px sans-serif', kls==='utama'?'#fff':'#06504b');
+              if(k>0){ g.fillStyle='#b9d7d2'; g.fillRect(cx-2,by-GY,4,GY); }
+            });
+            maxh=Math.max(maxh,col.length);
+          });
+          centres.push([cs,y,maxh]);
+          y += maxh*BH+(maxh-1)*GY+TG;
+        });
+        // penyambung
+        g.fillStyle='#b9d7d2';
+        for(var i=1;i<centres.length;i++){
+          var prev=centres[i-1], cur=centres[i], py=prev[1]+prev[2]*BH+(prev[2]-1)*GY, cy=cur[1];
+          var midY=(py+cy)/2, px=prev[0].reduce(function(a,b){return a+b;},0)/prev[0].length;
+          g.fillRect(px-2,py,4,midY-py);
+          var xs=cur[0].concat([px]), mn=Math.min.apply(null,xs), mx=Math.max.apply(null,xs);
+          g.fillRect(mn,midY-2,mx-mn,4);
+          cur[0].forEach(function(cx){ g.fillRect(cx-2,midY,4,cy-midY); });
+        }
+        g.restore();
+        teks('Portal Surau Al-Insyirah',W/2,H-90,W-2*PAD,'500 36px sans-serif','#7a9a96');
+        c.toBlob(function(b){ var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='Carta-Organisasi-Surau-Al-Insyirah-2027-2031.png'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500); },'image/png');
+      }
+      var im=document.querySelector('.jenama img'), L=new Image();
+      if(im){ L.onload=function(){ lukis(L); }; L.onerror=function(){ lukis(null); }; L.src=im.src; } else lukis(null);
+    }
+    document.getElementById('btnSimpanCarta').addEventListener('click', simpanCarta);
     function lukisCarta(a){
       var b = document.getElementById('cartaJk'); b.textContent='';
       if(!a.length){ var p=document.createElement('p'); p.className='nota-kecil'; p.style.textAlign='center'; p.textContent='Belum dikemas kini.'; b.appendChild(p); return; }
@@ -562,6 +637,17 @@ footer a:hover{color:#fff}
       });
       function kotak(x, kelas){ var d=document.createElement('div'); d.className='kotak '+(kelas||''); var s=document.createElement('small'); s.textContent=x.jawatan; var n=document.createElement('b'); n.textContent=x.nama; d.appendChild(s); d.appendChild(n); return d; }
       function baris(items, kelas){ if(!items.length) return; var t=document.createElement('div'); t.className='tier'; items.forEach(function(x){ t.appendChild(kotak(x,kelas)); }); b.appendChild(t); }
+      var M = [];
+      T.pengerusi.forEach(function(){}); 
+      if(T.pengerusi.length) M.push(T.pengerusi.map(function(x){return [[x,'utama']];}));
+      if(T.timbalan.length) M.push(T.timbalan.map(function(x){return [[x,'kedua']];}));
+      var rs=[];
+      [[T.setiausaha,K.setiausaha],[T.bendahari,K.bendahari]].forEach(function(g){ if(g[0].length||g[1].length) rs.push(g[0].map(function(x){return [x,''];}).concat(g[1].map(function(x){return [x,'kecil'];}))); });
+      if(rs.length) M.push(rs);
+      if(T.imam.length) M.push(T.imam.map(function(x){return [[x,'']];}));
+      if(T.lain.length) M.push(T.lain.map(function(x){return [[x,'']];}));
+      window.__cartaModel = M;
+      document.getElementById('btnSimpanCarta').style.display='';
       baris(T.pengerusi,'utama'); baris(T.timbalan,'kedua');
       if(T.setiausaha.length || T.bendahari.length || K.setiausaha.length || K.bendahari.length){
         var t=document.createElement('div'); t.className='tier';
