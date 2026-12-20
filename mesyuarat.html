@@ -314,6 +314,12 @@ textarea{resize:vertical}
       var r=await klien.rpc('sahkan_minit',{p_mesyuarat:m.id,p_sah:false});
       if(r.error){ mesej('ralat',r.error.message||'Tidak berjaya.'); return; } mesej('ok','Minit dibuka semula.'); kotak.textContent=''; muatMinit(m,kotak);
     });
+    if(mn.wujud){
+      var sw=el('div'); sw.style.cssText='margin:10px 0'; var sl=el('label','Disokong oleh (untuk dicetak pada minit)'); sl.htmlFor='mSokong'; sw.appendChild(sl);
+      var ss=document.createElement('select'); ss.id='mSokong'; var o0=document.createElement('option'); o0.value=''; o0.textContent='— Pilih ahli jawatankuasa —'; ss.appendChild(o0);
+      ros.forEach(function(x){ var o=document.createElement('option'); o.value=x.nama; o.textContent=x.nama+' ('+x.jawatan+')'; ss.appendChild(o); });
+      sw.appendChild(ss); kotak.appendChild(sw);
+    }
     if(mn.wujud) b2('Cetak / simpan PDF','',function(){ cetakMinit(m,ros,mn); });
     kotak.appendChild(ak);
   }
@@ -334,8 +340,13 @@ textarea{resize:vertical}
     c.appendChild(el('h2','Perbincangan dan keputusan')); c.appendChild(el('div',mn.kandungan,'tp'));
     if(mn.tindakan_susulan){ c.appendChild(el('h2','Tindakan susulan')); c.appendChild(el('div',mn.tindakan_susulan,'tp')); }
     var st=el('p', mn.disahkan?('Minit disahkan oleh '+(mn.disahkan_oleh||'-')+' pada '+tm(mn.tarikh_sah)+'.'):'Status: DRAF (belum disahkan).'); st.style.marginTop='12px'; st.style.fontSize='10pt'; c.appendChild(st);
-    var sg=el('div'); sg.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:50px;font-size:10.5pt';
-    ['Disediakan oleh (Setiausaha)','Disahkan oleh (Pengerusi)'].forEach(function(x){ var d=el('div',x); d.style.cssText='border-top:1px solid #000;padding-top:4px;text-align:center'; sg.appendChild(d); }); c.appendChild(sg);
+    function cariJ(j){ var f=ros.filter(function(x){ return String(x.jawatan||'').trim().toLowerCase()===j; })[0]; return f?f.nama:''; }
+    var sokongEl=document.getElementById('mSokong'), nmSokong=sokongEl?sokongEl.value:'';
+    var sg=el('div'); sg.style.cssText='display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:50px;font-size:10.5pt;page-break-inside:avoid';
+    [['Disediakan oleh',cariJ('setiausaha'),'Setiausaha'],['Disokong oleh',nmSokong,'Ahli Jawatankuasa'],['Disahkan oleh',cariJ('pengerusi'),'Pengerusi']].forEach(function(x){
+      var d=el('div'); d.style.cssText='border-top:1px solid #000;padding-top:4px;text-align:center';
+      var h=el('div',x[0]); d.appendChild(h); var n=el('div',x[1]||'(                              )'); n.style.cssText='font-weight:700;margin-top:2px'; d.appendChild(n); d.appendChild(el('div',x[2])); sg.appendChild(d); });
+    c.appendChild(sg);
     var bersih=function(){ c.textContent=''; window.removeEventListener('afterprint',bersih); }; window.addEventListener('afterprint',bersih);
     tungguGambar($('cetak')).then(function(){ window.print(); });
   }
