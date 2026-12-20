@@ -86,7 +86,7 @@ table.jadual tr.jum td{font-weight:800;background:#f7fbfa}
 <header>
   <div class="bar">
     <b>Kewangan Surau<small>Surau Al-Insyirah, Bandar Bukit Tinggi 2, Klang</small></b>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="panel.html">&larr; Panel</a><a href="index.html">Laman utama</a></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="admin.html">&larr; Dashboard AJK</a><a href="invois.html">Invois</a><a href="index.html">Laman utama</a></div>
   </div>
 </header>
 <main>
@@ -508,11 +508,17 @@ table.jadual tr.jum td{font-weight:800;background:#f7fbfa}
   function tandatangan(kiri, tengah, kanan){
     var s = el('div','sign'); [kiri,tengah,kanan].forEach(function(x){ s.appendChild(el('div',null,x)); }); return s;
   }
+  function tungguGambar(c){
+    var ps=[].slice.call(c.querySelectorAll('img')).map(function(im){
+      return new Promise(function(ok){ if(im.complete && im.naturalWidth){ ok(); return; } im.onload=im.onerror=function(){ ok(); }; setTimeout(ok,4000); });
+    });
+    return Promise.all(ps).then(function(){ return new Promise(function(ok){ setTimeout(ok,120); }); });
+  }
   function cetakKandungan(node){
     var c = $('cetak'); c.textContent=''; c.appendChild(node);
     var bersih = function(){ c.textContent=''; window.removeEventListener('afterprint', bersih); };
     window.addEventListener('afterprint', bersih);
-    setTimeout(function(){ window.print(); }, 150);
+    tungguGambar(c).then(function(){ window.print(); });
   }
   function jadual(kepala, baris, kelas){
     var tb = el('table','jadual'), th = document.createElement('thead'), tr = document.createElement('tr');

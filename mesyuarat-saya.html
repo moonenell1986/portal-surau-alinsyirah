@@ -33,7 +33,7 @@ h1{font-size:1.3rem;color:var(--hijau)}h2{font-size:1.1rem;color:var(--hijau);ma
 </style>
 </head>
 <body>
-<header><div class="bar"><b>Mesyuarat Saya<small id="hNama">Panggilan, kehadiran dan minit</small></b><div style="display:flex;gap:8px;flex-wrap:wrap"><a href="panel.html">&larr; Panel</a><a href="index.html">Laman utama</a></div></div></header>
+<header><div class="bar"><b>Mesyuarat Saya<small id="hNama">Panggilan, kehadiran dan minit</small></b><div style="display:flex;gap:8px;flex-wrap:wrap"><a href="admin.html">&larr; Dashboard AJK</a><a href="index.html">Laman utama</a></div></div></header>
 <main>
   <div id="pMuat" class="kad"><p class="lembut">Memuatkan...</p></div>
   <div id="pLog" class="kad sembunyi"><h1>Sila log masuk dahulu</h1><a class="btn" href="log-masuk.html">Log masuk</a></div>
@@ -49,6 +49,13 @@ h1{font-size:1.3rem;color:var(--hijau)}h2{font-size:1.1rem;color:var(--hijau);ma
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
+  function tungguGambar(c){
+    var ps=[].slice.call(c.querySelectorAll('img')).map(function(im){
+      return new Promise(function(ok){ if(im.complete && im.naturalWidth){ ok(); return; } im.onload=im.onerror=function(){ ok(); }; setTimeout(ok,4000); });
+    });
+    return Promise.all(ps).then(function(){ return new Promise(function(ok){ setTimeout(ok,120); }); });
+  }
+
   var cfg=window.SURAU_CONFIG||{}, $=function(i){ return document.getElementById(i); };
   function paparan(id){ ['pMuat','pLog','pTolak','pApp'].forEach(function(b){ $(b).classList.toggle('sembunyi', b!==id); }); }
   function el(tag,txt,cls){ var e=document.createElement(tag); if(txt!=null) e.textContent=txt; if(cls) e.className=cls; return e; }
@@ -137,7 +144,7 @@ h1{font-size:1.3rem;color:var(--hijau)}h2{font-size:1.1rem;color:var(--hijau);ma
     if(n.tindakan_susulan){ c.appendChild(el('h2','Tindakan susulan')); c.appendChild(el('div',n.tindakan_susulan,'tp')); }
     c.appendChild(el('p',n.disahkan?'Minit disahkan.':'Status: DRAF (belum disahkan).'));
     var bersih=function(){ c.textContent=''; window.removeEventListener('afterprint',bersih); }; window.addEventListener('afterprint',bersih);
-    setTimeout(function(){ window.print(); },150);
+    tungguGambar($('cetak')).then(function(){ window.print(); });
   }
   muat();
 })();

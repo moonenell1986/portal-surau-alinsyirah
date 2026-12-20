@@ -70,7 +70,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
 <header>
   <div class="bar">
     <b>Tetapan<small id="hPengguna">AJK &amp; infaq</small></b>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="panel.html">← Panel</a><a href="index.html">Laman utama</a></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="admin.html">&larr; Dashboard AJK</a><a href="index.html">Laman utama</a></div>
   </div>
 </header>
 <main>
@@ -95,7 +95,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
           <div><label for="cTel">No. telefon (pilihan)</label><input id="cTel" maxlength="20" inputmode="tel" placeholder="0123456789"></div>
           <div><label for="cPass">Kata laluan sementara</label><input id="cPass" type="text" maxlength="72" autocomplete="off" placeholder="Sekurang-kurangnya 8 aksara, huruf dan nombor"><button type="button" class="btn" id="btnJana" style="margin-top:8px">Jana kata laluan</button></div>
         </div>
-        <div class="baris"><div><label for="cJawatan">Jawatan / peranan</label><select id="cJawatan"><option value="biasa">AJK biasa</option><option value="bendahari">Bendahari (merekod kewangan)</option><option value="pengerusi">Pengerusi (meluluskan kewangan, semak permohonan, daftar ahli)</option></select></div></div>
+        <div class="baris"><div><label for="cJawatan">Jawatan / peranan</label><select id="cJawatan"><option value="biasa">AJK biasa</option><option value="bendahari">Bendahari (merekod kewangan, invois)</option><option value="setiausaha">Setiausaha (invois, mesyuarat, pengumuman)</option><option value="pengerusi">Pengerusi (meluluskan kewangan, invois, semak permohonan, daftar ahli)</option></select></div></div>
         <p class="lembut">Memilih jawatan menandakan akses yang sesuai secara automatik. Anda masih boleh menambah atau mengurangkan tanda di bawah.</p>
         <h3 style="font-size:.98rem;color:var(--hijau-tua);margin:18px 0 2px">Akses AJK ini</h3>
         <p class="lembut">Tandakan apa yang AJK ini boleh buat. Pada mulanya mengikut Kebenaran AJK umum; ubah jika perlu. Boleh diubah kemudian di Senarai AJK &rarr; Edit akses.</p>
@@ -181,9 +181,9 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
   var sayaId = null, qrBaru = null, qrAda = false;
 
 
-  var SUSUN_AKSES = ['semak_permohonan','urus_rekod','lihat_butiran','mesyuarat','solat','jawatankuasa','kutipan','dashboard_kutipan','pengumuman','kewangan_lihat','kewangan_rekod','kewangan_lulus','daftar_ahli'];
-  var NOTA_AKSES = {lihat_butiran:'Maklumat peribadi ahli: disyorkan hanya untuk Super Admin.', daftar_ahli:'Ahli yang didaftarkan terus aktif tanpa semakan lain. Beri kepada AJK yang dipercayai sahaja.'};
-  var JAWATAN = {biasa:[], bendahari:['kewangan_lihat','kewangan_rekod','dashboard_kutipan'], pengerusi:['kewangan_lihat','kewangan_lulus','semak_permohonan','daftar_ahli','dashboard_kutipan']};
+  var SUSUN_AKSES = ['semak_permohonan','urus_rekod','lihat_butiran','mesyuarat','solat','jawatankuasa','kutipan','dashboard_kutipan','pengumuman','kewangan_lihat','kewangan_rekod','kewangan_lulus','invois','daftar_ahli'];
+  var NOTA_AKSES = {lihat_butiran:'Maklumat peribadi ahli: disyorkan hanya untuk Super Admin.', invois:'Sediakan invois (jenazah, sewaan dll.). Merekod bayaran invois masih memerlukan akses Rekod kewangan.', daftar_ahli:'Ahli yang didaftarkan terus aktif tanpa semakan lain. Beri kepada AJK yang dipercayai sahaja.'};
+  var JAWATAN = {biasa:[], bendahari:['kewangan_lihat','kewangan_rekod','invois','dashboard_kutipan'], setiausaha:['invois','mesyuarat','pengumuman','kewangan_lihat'], pengerusi:['kewangan_lihat','kewangan_lulus','invois','semak_permohonan','daftar_ahli','dashboard_kutipan']};
   async function bukaAkses(d, x, btn){
     var ada = d.querySelector('.panel-akses');
     if(ada){ ada.remove(); btn.textContent='Edit akses'; return; }
@@ -228,7 +228,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
     var v = this.value.trim().toLowerCase(), x = senaraiJk.filter(function(y){ return y.nama.toLowerCase()===v; })[0];
     cJkId = x ? x.id : null;
     if(!x) return;
-    var j = /^\s*pengerusi\s*$/i.test(x.jawatan) ? 'pengerusi' : (/^\s*bendahari\s*$/i.test(x.jawatan) ? 'bendahari' : 'biasa');
+    var j = /^\s*pengerusi\s*$/i.test(x.jawatan) ? 'pengerusi' : (/^\s*bendahari\s*$/i.test(x.jawatan) ? 'bendahari' : (/^\s*(setiausaha|penolong setiausaha)\s*$/i.test(x.jawatan) ? 'setiausaha' : 'biasa'));
     $('cJawatan').value = j; tetapCiptaAkses();
     if(!$('cTel').value && x.no_telefon) $('cTel').value = x.no_telefon;
   });
@@ -474,7 +474,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
   async function muatKebenaran(){
     var r = await klien.from('kebenaran_ajk').select('kunci,tajuk,dibenarkan').order('tajuk'), b = $('senaraiKebenaran'); b.textContent='';
     if(r.error){ b.appendChild(el('p','lembut','Gagal membaca.'+butiran(r.error))); return; }
-    var susun = ['semak_permohonan','urus_rekod','lihat_butiran','mesyuarat','solat','jawatankuasa','kutipan','dashboard_kutipan','pengumuman','kewangan_lihat','kewangan_rekod','kewangan_lulus','daftar_ahli'];
+    var susun = ['semak_permohonan','urus_rekod','lihat_butiran','mesyuarat','solat','jawatankuasa','kutipan','dashboard_kutipan','pengumuman','kewangan_lihat','kewangan_rekod','kewangan_lulus','invois','daftar_ahli'];
     r.data.sort(function(a,c){ return susun.indexOf(a.kunci)-susun.indexOf(c.kunci); }).forEach(function(x){
       var d = el('label','item'); d.style.cursor='pointer'; d.style.margin='8px 0 0'; d.style.fontWeight='400'; d.style.color='inherit';
       var k = document.createElement('div'); k.appendChild(el('b',null,x.tajuk));

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invois | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png">
+<meta name="robots" content="noindex">
+<style>
+:root{--hijau-tua:#06504b;--hijau:#00857b;--hijau-cair:#e6f5f3;--emas:#8dc63f;--emas-cair:#eaf5d6;--latar:#f4f9f8;--teks:#1b2b24;--lembut:#5a6b63;--garis:#d5e8e5;--merah:#a12a2a;--merah-cair:#fbeaea;--biru:#1f5fa8;--biru-cair:#e5eefa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
+.bar{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
+.bar a{color:#dcebe3;font:inherit;font-size:.88rem;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 56px}
+.kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
+h1{font-size:1.3rem;color:var(--hijau)}h2{font-size:1.1rem;color:var(--hijau);margin-bottom:6px}h3{font-size:.98rem;color:var(--hijau-tua);margin:14px 0 6px}
+.lembut{color:var(--lembut);font-size:.9rem}
+.tab{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:0 0 12px;background:var(--latar);-webkit-overflow-scrolling:touch}
+.tab button{flex:none;white-space:nowrap;font:inherit;font-size:.9rem;font-weight:600;padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--garis);color:var(--hijau-tua);cursor:pointer}
+.tab button.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px;color:var(--hijau-tua)}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--garis);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--emas);border-color:var(--emas)}
+.baris{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px}
+.btn{font:inherit;font-size:.9rem;font-weight:700;padding:10px 18px;border-radius:10px;border:1px solid var(--garis);background:#fff;cursor:pointer;margin:12px 8px 0 0;color:var(--teks)}
+.btn.utama{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.btn.emas{background:var(--emas);color:var(--hijau-tua);border-color:var(--emas)}
+.btn.bahaya{color:var(--merah);border-color:#e6bcbc}
+.btn.kecil{padding:6px 11px;font-size:.8rem;margin:0 0 0 6px}
+.btn:disabled{opacity:.5;cursor:wait}
+.mesej{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
+.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}
+.mesej.ok{display:block;background:#d7f0ec;color:#00695f}
+.sembunyi{display:none!important}
+.grid-baki{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.baki{border:1px solid var(--garis);border-radius:12px;padding:14px;background:#fff;border-top:4px solid var(--hijau)}
+.baki small{display:block;color:var(--lembut);font-size:.78rem;text-transform:uppercase;letter-spacing:.6px}
+.baki b{display:block;font-size:1.45rem;color:var(--hijau-tua);margin-top:2px}
+.baki.jumlah{background:var(--hijau-tua);border-top-color:var(--emas)}.baki.jumlah small{color:#cdeaa0}.baki.jumlah b{color:#fff}
+.t{border:1px solid var(--garis);border-radius:12px;padding:12px 14px;margin-top:10px;background:#fff}
+.t .atas{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.t .no{font-weight:800;color:var(--hijau-tua)}
+.t .jum{font-weight:800;font-size:1.1rem;white-space:nowrap}
+.t .jum.masuk{color:#1d7a3a}.t .jum.keluar{color:var(--merah)}.t .jum.pindah{color:var(--biru)}
+.t small{color:var(--lembut);display:block}
+.t .aks{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.t .aks .btn{margin:0}
+.lencana{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.74rem;font-weight:700;background:var(--hijau-cair);color:var(--hijau);margin-left:6px;vertical-align:middle}
+.lencana.menunggu{background:#fff4d6;color:#8a6500}.lencana.diluluskan{background:#d7f0ec;color:#00695f}.lencana.ditolak{background:var(--merah-cair);color:var(--merah)}.lencana.dibatalkan{background:#ececec;color:#555}
+.lencana.terimaan{background:#d7f0ec;color:#00695f}.lencana.bayaran{background:var(--merah-cair);color:var(--merah)}.lencana.pindahan{background:var(--biru-cair);color:var(--biru)}
+.t.dibatalkan{opacity:.65}.t.dibatalkan .no,.t.dibatalkan .jum{text-decoration:line-through}
+.lamp{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.lamp figure{width:96px}.lamp img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--garis);cursor:zoom-in;display:block}
+.lamp figcaption{font-size:.7rem;color:var(--lembut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table.jadual{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
+table.jadual th,table.jadual td{border:1px solid var(--garis);padding:6px 8px;text-align:left;vertical-align:top}
+table.jadual th{background:var(--hijau-cair);color:var(--hijau-tua)}
+table.jadual td.n,table.jadual th.n{text-align:right;white-space:nowrap}
+table.jadual tr.jum td{font-weight:800;background:#f7fbfa}
+.skrol{overflow-x:auto}
+.mod{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px}
+.mod img{max-width:100%;max-height:90vh;border-radius:8px}
+.tutup-mod{position:absolute;top:10px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--hijau-tua);font-size:1.7rem;cursor:pointer}
+.sign{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px;font-size:.85rem}
+.sign div{border-top:1px solid #333;padding-top:4px;text-align:center}
+#cetak{display:none}
+.bulan-kad{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}
+.bk{border:1px solid var(--garis);border-radius:12px;padding:12px;background:#fff}
+.bk.tutup{background:#f2f7f6;border-top:4px solid var(--hijau)}
+.bk b{color:var(--hijau-tua)}.bk small{display:block;color:var(--lembut)}
+@media (max-width:640px){.baris{grid-template-columns:1fr}.sign{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff}
+  body>*:not(#cetak){display:none!important}
+  #cetak{display:block!important;padding:0;font-size:11pt;color:#000}
+  #cetak h1{color:#000;font-size:15pt}#cetak h2{color:#000;font-size:12pt}
+  table.jadual th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:14mm}
+}
+
+.item{display:grid;grid-template-columns:1fr 80px 110px 100px 34px;gap:8px;align-items:end;margin-top:8px}
+.item .jm{padding:10px 4px;font-weight:700;text-align:right;white-space:nowrap}
+.item .x{height:40px;border-radius:10px;border:1px solid #e6bcbc;background:#fff;color:var(--merah);cursor:pointer;font-size:1.1rem}
+.item label{margin:0 0 2px;font-size:.72rem;color:var(--lembut)}
+.jumlah-besar{text-align:right;font-size:1.3rem;font-weight:800;color:var(--hijau-tua);margin-top:12px}
+.chip{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.chip button{font:inherit;font-size:.85rem;font-weight:600;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--garis);color:var(--hijau-tua);cursor:pointer}
+.chip button.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.lencana.draf{background:#ececec;color:#555}.lencana.dikeluarkan{background:#fff4d6;color:#8a6500}.lencana.dibayar{background:#d7f0ec;color:#00695f}
+.panel-bayar{background:var(--emas-cair);border:1px solid #cfe5a5;border-radius:12px;padding:12px;margin-top:10px}
+@media (max-width:640px){.item{grid-template-columns:1fr 1fr;}.item .butir{grid-column:1/-1}.item .jm{text-align:left}}
+#cetak .inv-kep{display:flex;align-items:center;gap:14px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px}
+#cetak .cap{position:absolute;right:40px;top:150px;transform:rotate(-14deg);border:4px solid #1d7a3a;color:#1d7a3a;font-weight:800;font-size:26pt;padding:2px 16px;opacity:.55}
+#cetak .cap.d{border-color:#777;color:#777}#cetak .cap.b{border-color:#a12a2a;color:#a12a2a}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <b>Invois Surau<small>Pengurusan jenazah, sewaan dan perkhidmatan lain</small></b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="admin.html">&larr; Dashboard AJK</a><a href="kewangan.html" id="pKew" class="sembunyi">Kewangan</a></div>
+  </div>
+</header>
+<main>
+  <div id="pMuat" class="kad"><p class="lembut">Memuatkan...</p></div>
+  <div id="pLog" class="kad sembunyi"><h1>Sila log masuk dahulu</h1><p style="margin-top:10px"><a class="btn emas" href="log-masuk.html" style="text-decoration:none;display:inline-block">Log masuk</a></p></div>
+  <div id="pTolak" class="kad sembunyi"><h1>Akses dihadkan</h1><p class="lembut" style="margin-top:6px">Invois hanya untuk Bendahari, Setiausaha dan Pengerusi yang diberi akses oleh Super Admin (Tetapan &rarr; Edit akses &rarr; Sediakan invois).</p></div>
+
+  <div id="pApp" class="sembunyi">
+    <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
+
+    <div id="vSenarai">
+      <div class="kad">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+          <div><h1>Senarai invois</h1><p class="lembut">Draf boleh diedit. Selepas dikeluarkan, invois dikunci. Bayaran direkod oleh Bendahari dan masuk ke Kewangan untuk kelulusan Pengerusi.</p></div>
+          <button class="btn utama sembunyi" id="btnBaru" type="button" style="margin:0">+ Invois baharu</button>
+        </div>
+        <div class="chip" id="tapis">
+          <button type="button" data-s="" class="aktif">Semua</button><button type="button" data-s="draf">Draf</button><button type="button" data-s="dikeluarkan">Belum bayar</button><button type="button" data-s="dibayar">Dibayar</button><button type="button" data-s="dibatalkan">Dibatalkan</button>
+        </div>
+        <div id="senarai"></div>
+      </div>
+    </div>
+
+    <div id="vBorang" class="sembunyi">
+      <div class="kad">
+        <h1 id="tajukBorang">Invois baharu</h1>
+        <form id="borang" autocomplete="off">
+          <div class="baris">
+            <div><label for="iJenis">Jenis invois</label><input id="iJenis" list="dlJenis" maxlength="60" required placeholder="cth: Pengurusan jenazah"><datalist id="dlJenis"></datalist></div>
+            <div><label for="iTarikh">Tarikh invois</label><input id="iTarikh" type="date" required></div>
+            <div><label for="iAkhir">Tarikh akhir bayaran (pilihan)</label><input id="iAkhir" type="date"></div>
+          </div>
+          <div class="baris">
+            <div><label for="iNama">Nama pelanggan / waris</label><input id="iNama" maxlength="120" required></div>
+            <div><label for="iTel">No. telefon (pilihan)</label><input id="iTel" maxlength="30" inputmode="tel"></div>
+          </div>
+          <label for="iAlamat">Alamat (pilihan)</label><input id="iAlamat" maxlength="300">
+          <label for="iPerkara">Perkara / Nama si mati / Tarikh program (pilihan)</label><input id="iPerkara" maxlength="200" placeholder="cth: Pengurusan jenazah Allahyarham ...">
+          <h3>Item</h3>
+          <div id="itemWrap"></div>
+          <button class="btn" type="button" id="btnItem">+ Tambah item</button>
+          <div class="jumlah-besar">Jumlah: <span id="iJumlah">RM 0.00</span></div>
+          <label for="iNota">Nota / cara pembayaran (pilihan)</label><textarea id="iNota" rows="4" maxlength="600"></textarea>
+          <button class="btn utama" type="submit" id="btnSimpan">Simpan draf</button>
+          <button class="btn" type="button" id="btnBatalBorang">Batal</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="cetak"></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var cfg = window.SURAU_CONFIG || {};
+  var $ = function(id){ return document.getElementById(id); };
+  var BHG = ['pMuat','pLog','pTolak','pApp'];
+  if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
+  var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  var SA=false, uid=null, KB={}, edit=null, tapis='', infaq=null;
+  function boleh(k){ return SA || KB[k]===true; }
+  var STS = {draf:'Draf', dikeluarkan:'Belum dibayar', dibayar:'Dibayar', dibatalkan:'Dibatalkan'};
+  var TEMPLAT = {
+    'Pengurusan jenazah': ['Mandi dan kafan jenazah','Pengangkutan van jenazah','Penggalian dan pengurusan liang lahad','Solat jenazah dan talqin'],
+    'Sewaan dewan / surau': ['Sewaan dewan','Penggunaan penghawa dingin dan elektrik','Kebersihan'],
+    'Yuran kelas / program': ['Yuran penyertaan'],
+    'Lain-lain': []
+  };
+  function paparan(id){ BHG.forEach(function(b){ $(b).classList.toggle('sembunyi', b !== id); }); }
+  function mesej(j,t){ var m=$('mesej'); m.className='mesej '+j; m.textContent=t; window.scrollTo({top:0,behavior:'smooth'}); }
+  function butiran(e){ return e ? '  [Butiran teknikal: ' + [e.status,e.code,(e.message||'').slice(0,200)].filter(Boolean).join(' | ') + ']' : ''; }
+  function ralat(e){ return (e && e.message) ? e.message : 'Ralat tidak diketahui.'; }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function rm(n){ return 'RM '+Number(n||0).toLocaleString('ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function num(n){ return Number(n||0).toLocaleString('ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function tm(t){ if(!t) return '-'; var p=String(t).slice(0,10).split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+  function hariIni(){ return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kuala_Lumpur'}); }
+  function tungguGambar(c){
+    var ps=[].slice.call(c.querySelectorAll('img')).map(function(im){
+      return new Promise(function(ok){ if(im.complete && im.naturalWidth){ ok(); return; } im.onload=im.onerror=function(){ ok(); }; setTimeout(ok,4000); });
+    });
+    return Promise.all(ps).then(function(){ return new Promise(function(ok){ setTimeout(ok,120); }); });
+  }
+
+  // ---- Senarai ----
+  async function muatSenarai(){
+    var r = await klien.rpc('invois_senarai',{p_status:tapis||null});
+    var w = $('senarai'); w.textContent='';
+    if(r.error){ w.appendChild(el('p','lembut','Gagal memuatkan senarai.'+butiran(r.error))); return; }
+    if(!r.data.length){ w.appendChild(el('p','lembut','Tiada invois.')); return; }
+    r.data.forEach(function(i){
+      var d = el('div','t'+(i.status==='dibatalkan'?' dibatalkan':''));
+      var at = el('div','atas'), kiri = el('div');
+      var no = el('span','no',i.no); kiri.appendChild(no); kiri.appendChild(el('span','lencana '+i.status,STS[i.status]));
+      if(i.status==='dibayar' && i.status_bayaran) kiri.appendChild(el('span','lencana '+(i.status_bayaran==='diluluskan'?'diluluskan':'menunggu'), i.status_bayaran==='diluluskan'?'Bayaran diluluskan':'Bayaran menunggu kelulusan'));
+      kiri.appendChild(el('small',null,i.nama+' · '+i.jenis)); kiri.appendChild(el('small',null,tm(i.tarikh)+' · disediakan oleh '+(i.dicipta_oleh||'-')));
+      at.appendChild(kiri); at.appendChild(el('div','jum',rm(i.jumlah))); d.appendChild(at);
+      var ak = el('div','aks');
+      function btn(t,c,f){ var b=el('button','btn kecil '+c,t); b.type='button'; b.addEventListener('click',f); ak.appendChild(b); }
+      btn('Cetak invois','',function(){ cetak(i.id); });
+      var pemilik = SA || i.dicipta_oleh_id===uid;
+      if(i.status==='draf' && boleh('invois') && pemilik){ btn('Edit','',function(){ bukaBorang(i.id); }); btn('Keluarkan','utama',function(){ keluarkan(i); }); }
+      if(i.status==='dikeluarkan' && boleh('kewangan_rekod')) btn('Rekod bayaran','utama',function(){ panelBayar(d,i); });
+      if((i.status==='draf'||i.status==='dikeluarkan') && (boleh('kewangan_lulus') || (boleh('invois') && pemilik))) btn('Batalkan','bahaya',function(){ batal(i); });
+      d.appendChild(ak); w.appendChild(d);
+    });
+  }
+  $('tapis').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; tapis=b.dataset.s; document.querySelectorAll('#tapis button').forEach(function(x){ x.classList.toggle('aktif',x===b); }); muatSenarai(); });
+
+  async function keluarkan(i){
+    if(!window.confirm('Keluarkan invois '+i.no+'? Selepas ini invois dikunci dan tidak boleh diedit.')) return;
+    var r = await klien.rpc('invois_keluarkan',{p_id:i.id}); if(r.error){ mesej('ralat',ralat(r.error)+butiran(r.error)); return; }
+    mesej('ok','Invois '+i.no+' telah dikeluarkan. Anda boleh mencetaknya.'); muatSenarai();
+  }
+  async function batal(i){
+    var s = window.prompt('Sebab membatalkan invois '+i.no+' (sekurang-kurangnya 5 aksara):'); if(s===null) return;
+    var r = await klien.rpc('invois_batal',{p_id:i.id,p_sebab:s}); if(r.error){ mesej('ralat',ralat(r.error)); return; }
+    mesej('ok','Invois dibatalkan.'); muatSenarai();
+  }
+  async function panelBayar(kad,i){
+    if(kad.querySelector('.panel-bayar')){ kad.querySelector('.panel-bayar').remove(); return; }
+    var a = await klien.from('kew_akaun').select('id,nama,aktif').order('urutan').order('nama');
+    var k = await klien.from('kew_kategori').select('id,nama,jenis,aktif').eq('jenis','terimaan').order('urutan').order('nama');
+    if(a.error||k.error){ mesej('ralat','Gagal memuatkan akaun/kategori.'+butiran(a.error||k.error)); return; }
+    var p = el('div','panel-bayar'); p.appendChild(el('b',null,'Rekod bayaran '+i.no+' ('+rm(i.jumlah)+')'));
+    var g = el('div','baris');
+    function medan(lbl,node){ var d=el('div'); d.appendChild(el('label',null,lbl)); d.appendChild(node); g.appendChild(d); return node; }
+    function pilih(arr){ var s=document.createElement('select'); arr.forEach(function(x){ if(x.aktif===false) return; var o=el('option',null,x.nama); o.value=x.id; s.appendChild(o); }); return s; }
+    var sA = medan('Akaun diterima',pilih(a.data||[])), sK = medan('Kategori',pilih(k.data||[]));
+    var kd = document.createElement('select'); [['tunai','Tunai'],['bank','Pindahan bank / DuitNow'],['kod_qr','Kod QR'],['cek','Cek']].forEach(function(x){ var o=el('option',null,x[1]); o.value=x[0]; kd.appendChild(o); }); medan('Kaedah',kd);
+    var tk = document.createElement('input'); tk.type='date'; tk.value=hariIni(); medan('Tarikh diterima',tk);
+    var rj = document.createElement('input'); rj.maxLength=60; medan('No. rujukan (pilihan)',rj);
+    p.appendChild(g);
+    var b = el('button','btn utama','Sahkan bayaran diterima'); b.type='button';
+    b.addEventListener('click',async function(){
+      b.disabled=true;
+      var r = await klien.rpc('invois_bayar',{p_id:i.id,p_akaun:sA.value,p_kategori:sK.value,p_kaedah:kd.value,p_tarikh:tk.value,p_rujukan:rj.value.trim()||null});
+      b.disabled=false; if(r.error){ mesej('ralat',ralat(r.error)+butiran(r.error)); return; }
+      mesej('ok','Bayaran direkod. Terimaan telah dihantar ke Kewangan untuk kelulusan Pengerusi.'); muatSenarai();
+    });
+    var c = el('button','btn','Tutup'); c.type='button'; c.addEventListener('click',function(){ p.remove(); });
+    p.appendChild(b); p.appendChild(c); kad.appendChild(p);
+  }
+
+  // ---- Borang ----
+  function baris(b,q,h){
+    var d = el('div','item');
+    function sel(lbl,cls,node){ var w=el('div',cls); w.appendChild(el('label',null,lbl)); w.appendChild(node); d.appendChild(w); return node; }
+    var iB = document.createElement('input'); iB.maxLength=200; iB.value=b||''; iB.className='ib'; sel('Butiran','butir',iB);
+    var iQ = document.createElement('input'); iQ.type='number'; iQ.min='0.01'; iQ.step='any'; iQ.value=q||1; iQ.className='iq'; sel('Kuantiti','',iQ);
+    var iH = document.createElement('input'); iH.type='number'; iH.min='0'; iH.step='0.01'; iH.value=(h==null?'':h); iH.placeholder='0.00'; iH.className='ih'; sel('Harga seunit (RM)','',iH);
+    var jm = el('div','jm','RM 0.00'); d.appendChild(jm);
+    var x = el('button','x','×'); x.type='button'; x.title='Buang baris'; x.addEventListener('click',function(){ d.remove(); kira(); }); d.appendChild(x);
+    [iQ,iH].forEach(function(n){ n.addEventListener('input',kira); });
+    $('itemWrap').appendChild(d); kira(); return d;
+  }
+  function bacaItem(){
+    return [].slice.call(document.querySelectorAll('#itemWrap .item')).map(function(d){
+      return {butiran:d.querySelector('.ib').value.trim(), kuantiti:Number(d.querySelector('.iq').value), harga:Number(d.querySelector('.ih').value||0)};
+    });
+  }
+  function kira(){
+    var t=0; document.querySelectorAll('#itemWrap .item').forEach(function(d){ var j=Math.round(Number(d.querySelector('.iq').value||0)*Number(d.querySelector('.ih').value||0)*100)/100; d.querySelector('.jm').textContent=rm(j); t+=j; });
+    $('iJumlah').textContent=rm(t);
+  }
+  $('btnItem').addEventListener('click',function(){ baris(); });
+  function isiTemplat(){
+    var t = TEMPLAT[$('iJenis').value.trim()]; if(!t) return;
+    var ada = bacaItem().some(function(x){ return x.butiran || x.harga; }); if(ada) return;
+    $('itemWrap').textContent=''; if(t.length) t.forEach(function(b){ baris(b,1,null); }); else baris();
+  }
+  $('iJenis').addEventListener('change',isiTemplat);
+  function notaBayaran(){
+    if(!infaq || !infaq.no_akaun) return '';
+    return 'Pembayaran boleh dibuat kepada: '+(infaq.nama_akaun||'Surau Al-Insyirah')+', '+(infaq.bank||'')+' '+infaq.no_akaun+'. Sila nyatakan no. invois sebagai rujukan.';
+  }
+  async function bukaBorang(id){
+    edit = id||null; $('borang').reset(); $('itemWrap').textContent='';
+    $('tajukBorang').textContent = id ? 'Edit draf invois' : 'Invois baharu';
+    if(id){
+      var r = await klien.rpc('invois_butiran',{p_id:id}); if(r.error){ mesej('ralat',ralat(r.error)); return; }
+      var v=r.data; $('iJenis').value=v.jenis; $('iTarikh').value=v.tarikh; $('iAkhir').value=v.tarikh_akhir||''; $('iNama').value=v.nama; $('iTel').value=v.telefon||''; $('iAlamat').value=v.alamat||''; $('iPerkara').value=v.perkara||''; $('iNota').value=v.nota||'';
+      (v.item||[]).forEach(function(x){ baris(x.butiran,x.kuantiti,x.harga); });
+    } else { $('iTarikh').value=hariIni(); $('iNota').value=notaBayaran(); baris(); }
+    $('vSenarai').classList.add('sembunyi'); $('vBorang').classList.remove('sembunyi'); window.scrollTo({top:0});
+  }
+  function tutupBorang(){ $('vBorang').classList.add('sembunyi'); $('vSenarai').classList.remove('sembunyi'); edit=null; }
+  $('btnBaru').addEventListener('click',function(){ bukaBorang(null); });
+  $('btnBatalBorang').addEventListener('click',tutupBorang);
+  $('borang').addEventListener('submit',async function(e){
+    e.preventDefault(); var it = bacaItem();
+    if(!it.length){ mesej('ralat','Sila masukkan sekurang-kurangnya satu item.'); return; }
+    if(it.some(function(x){ return x.butiran.length<2 || !(x.kuantiti>0); })){ mesej('ralat','Setiap item perlu butiran dan kuantiti.'); return; }
+    $('btnSimpan').disabled=true;
+    var r = await klien.rpc('invois_simpan',{p_id:edit,p_tarikh:$('iTarikh').value,p_tarikh_akhir:$('iAkhir').value||null,p_jenis:$('iJenis').value.trim(),p_nama:$('iNama').value.trim(),
+      p_telefon:$('iTel').value.trim(),p_alamat:$('iAlamat').value.trim(),p_perkara:$('iPerkara').value.trim(),p_item:it,p_nota:$('iNota').value.trim()});
+    $('btnSimpan').disabled=false;
+    if(r.error){ mesej('ralat',ralat(r.error)+butiran(r.error)); return; }
+    tutupBorang(); mesej('ok','Draf invois disimpan. Tekan "Keluarkan" bila sedia untuk diberikan kepada pelanggan.'); muatSenarai();
+  });
+
+  // ---- Cetak ----
+  async function cetak(id){
+    var r = await klien.rpc('invois_butiran',{p_id:id}); if(r.error){ mesej('ralat',ralat(r.error)); return; }
+    var v = r.data, c = $('cetak'); c.textContent='';
+    var kep = el('div','inv-kep'); var im=document.createElement('img'); im.src='logo.png'; im.alt=''; im.style.height='62px'; kep.appendChild(im);
+    var kk = el('div'); var a1=el('div',null,'SURAU AL-INSYIRAH'); a1.style.cssText='font-weight:800;font-size:15pt'; kk.appendChild(a1);
+    var a2=el('div',null,'Jalan Batu Nilam 34, Bandar Bukit Tinggi 2, 41200 Klang, Selangor'); a2.style.fontSize='9.5pt'; kk.appendChild(a2); kep.appendChild(kk); c.appendChild(kep);
+    var h=el('h1',null,'INVOIS'); h.style.textAlign='center'; c.appendChild(h);
+    if(v.status==='dibayar') c.appendChild(el('div','cap','TELAH DIBAYAR')); else if(v.status==='draf') c.appendChild(el('div','cap d','DRAF')); else if(v.status==='dibatalkan') c.appendChild(el('div','cap b','DIBATALKAN'));
+    var tb = el('table','jadual'); tb.style.marginBottom='10px';
+    function sb(a,b2){ var tr=el('tr'); var x=el('td',null,a); x.style.cssText='width:150px;font-weight:700'; tr.appendChild(x); tr.appendChild(el('td',null,b2||'-')); tb.appendChild(tr); }
+    sb('No. invois',v.no); sb('Tarikh',tm(v.tarikh)); if(v.tarikh_akhir) sb('Bayar sebelum',tm(v.tarikh_akhir)); sb('Jenis',v.jenis);
+    sb('Kepada',v.nama); if(v.telefon) sb('Telefon',v.telefon); if(v.alamat) sb('Alamat',v.alamat); if(v.perkara) sb('Perkara',v.perkara);
+    c.appendChild(tb);
+    var t2 = el('table','jadual'); var th=el('thead'), tr0=el('tr'); ['Bil','Butiran','Kuantiti','Harga (RM)','Jumlah (RM)'].forEach(function(x,k){ var e2=el('th',k>=2?'n':'',x); tr0.appendChild(e2); }); th.appendChild(tr0); t2.appendChild(th);
+    var tbd=el('tbody'); (v.item||[]).forEach(function(x,k){ var tr=el('tr'); [String(k+1),x.butiran,String(Number(x.kuantiti)),num(x.harga),num(x.jumlah)].forEach(function(s,n){ tr.appendChild(el('td',n>=2?'n':'',s)); }); tbd.appendChild(tr); });
+    var tj=el('tr','jum'); var cj=el('td',null,'JUMLAH KESELURUHAN'); cj.colSpan=4; cj.style.textAlign='right'; tj.appendChild(cj); tj.appendChild(el('td','n',rm(v.jumlah))); tbd.appendChild(tj);
+    t2.appendChild(tbd); c.appendChild(t2);
+    if(v.nota){ var n=el('p',null,v.nota); n.style.cssText='margin-top:12px;font-size:10.5pt;white-space:pre-wrap'; c.appendChild(n); }
+    if(v.status==='dibayar' && v.tarikh_bayar){ var pb=el('p',null,'Bayaran diterima pada '+tm(v.tarikh_bayar)+(v.no_resit?' (rujukan '+v.no_resit+')':'')+'.'); pb.style.cssText='margin-top:8px;font-size:10.5pt'; c.appendChild(pb); }
+    if(v.status==='dibatalkan'){ var pc=el('p',null,'Invois ini dibatalkan. '+(v.sebab_batal||'')); pc.style.cssText='margin-top:8px;font-size:10.5pt'; c.appendChild(pc); }
+    var s=el('div','sign'); ['Disediakan oleh ('+(v.dicipta_oleh||'AJK')+')','Disahkan oleh (Pengerusi / Setiausaha)','Diterima oleh (Pelanggan)'].forEach(function(x){ s.appendChild(el('div',null,x)); }); c.appendChild(s);
+    var f=el('p',null,'Ini adalah dokumen cetakan komputer. Terima kasih.'); f.style.cssText='margin-top:18px;font-size:9pt;text-align:center;color:#444'; c.appendChild(f);
+    var bersih=function(){ c.textContent=''; window.removeEventListener('afterprint',bersih); }; window.addEventListener('afterprint',bersih);
+    tungguGambar(c).then(function(){ window.print(); });
+  }
+
+  // ---- Mula ----
+  async function muat(){
+    var s = (await klien.auth.getSession()).data.session;
+    if(!s){ paparan('pLog'); return; }
+    uid = s.user.id;
+    var pf = await klien.from('profiles').select('peranan').eq('id', uid).maybeSingle();
+    SA = !!(pf.data && pf.data.peranan==='super_admin');
+    var kb = await klien.rpc('kebenaran_saya'); KB = kb.data || {};
+    if(!SA && !(KB.invois || KB.kewangan_lihat || KB.kewangan_lulus)){ paparan('pTolak'); return; }
+    paparan('pApp');
+    if(boleh('invois')) $('btnBaru').classList.remove('sembunyi');
+    if(SA || KB.kewangan_lihat || KB.kewangan_rekod || KB.kewangan_lulus) $('pKew').classList.remove('sembunyi');
+    Object.keys(TEMPLAT).forEach(function(k){ var o=document.createElement('option'); o.value=k; $('dlJenis').appendChild(o); });
+    klien.rpc('infaq_awam').then(function(r){ infaq = r.data || null; });
+    muatSenarai();
+  }
+  muat();
+})();
+</script>
+</body>
+</html>

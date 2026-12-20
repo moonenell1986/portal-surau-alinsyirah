@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mesyuarat | Surau Al-Insyirah</title>
+<title>Mesyuarat, Minit &amp; Kehadiran | Surau Al-Insyirah</title>
 <meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png">
 <meta name="robots" content="noindex">
 <style>
@@ -55,8 +55,8 @@ textarea{resize:vertical}
 <body>
 <header>
   <div class="bar">
-    <b>Mesyuarat &amp; Kehadiran QR<small id="hPengguna">AJK dan Super Admin</small></b>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="admin.html">Dashboard AJK</a><a href="panel.html">Panel</a>
+    <b>Mesyuarat, Minit &amp; Kehadiran<small id="hPengguna">AJK dan Super Admin</small></b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="admin.html">Dashboard AJK</a>
       <a href="index.html">Laman utama</a></div>
   </div>
 </header>
@@ -81,6 +81,7 @@ textarea{resize:vertical}
     </div>
     <div class="kad">
       <h2>Senarai Mesyuarat</h2>
+      <p class="lembut">Setiap mesyuarat ada butang: <b>Hebahan mesyuarat</b>, <b>Minit &amp; kehadiran AJK</b>, <b>Lihat kehadiran</b> dan kod QR. Cipta mesyuarat di atas dahulu jika senarai kosong.</p>
       <div id="senarai"></div>
     </div>
   </div>
@@ -92,6 +93,13 @@ textarea{resize:vertical}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (function(){
+  function tungguGambar(c){
+    var ps=[].slice.call(c.querySelectorAll('img')).map(function(im){
+      return new Promise(function(ok){ if(im.complete && im.naturalWidth){ ok(); return; } im.onload=im.onerror=function(){ ok(); }; setTimeout(ok,4000); });
+    });
+    return Promise.all(ps).then(function(){ return new Promise(function(ok){ setTimeout(ok,120); }); });
+  }
+
   var cfg = window.SURAU_CONFIG || {};
   var $ = function(id){ return document.getElementById(id); };
   var BHG = ['pMuat','pLog','pTolak','pAdmin'];
@@ -244,7 +252,7 @@ textarea{resize:vertical}
     var n=el('p','Kehadiran semua ahli jawatankuasa amat dituntut. Jika berhalangan, sila maklumkan kepada Setiausaha.'); n.style.marginTop='22px'; c.appendChild(n);
     var sg=el('div','Setiausaha / Pengerusi'); sg.style.cssText='width:260px;margin-top:70px;border-top:1px solid #000;padding-top:4px;text-align:center'; c.appendChild(sg);
     var bersih=function(){ c.textContent=''; window.removeEventListener('afterprint',bersih); }; window.addEventListener('afterprint',bersih);
-    setTimeout(function(){ window.print(); },150);
+    tungguGambar($('cetak')).then(function(){ window.print(); });
   }
 
   // ---- Minit & kehadiran AJK ----
@@ -324,7 +332,7 @@ textarea{resize:vertical}
     var sg=el('div'); sg.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:50px;font-size:10.5pt';
     ['Disediakan oleh (Setiausaha)','Disahkan oleh (Pengerusi)'].forEach(function(x){ var d=el('div',x); d.style.cssText='border-top:1px solid #000;padding-top:4px;text-align:center'; sg.appendChild(d); }); c.appendChild(sg);
     var bersih=function(){ c.textContent=''; window.removeEventListener('afterprint',bersih); }; window.addEventListener('afterprint',bersih);
-    setTimeout(function(){ window.print(); },150);
+    tungguGambar($('cetak')).then(function(){ window.print(); });
   }
 
   async function ubahStatus(m,st){
