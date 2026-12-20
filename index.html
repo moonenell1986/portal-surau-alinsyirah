@@ -324,14 +324,14 @@ footer a:hover{color:#fff}
       <aside class="kad-solat" aria-label="Waktu solat">
         <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-8a8 8 0 0 1 16 0v8"/><path d="M12 5V2M10.5 3.5h3"/><path d="M9 21v-4a3 3 0 0 1 6 0v4M2 21h20"/></svg></span> Waktu Solat <span class="lencana" id="zonSolat"></span></h3>
         <div class="tarikh" id="tarikhHari">—</div>
-        <div class="jam" id="jamSemasa">--:--:--</div>
+        <div class="jam" id="jamSemasa">-</div>
         <ul class="senarai-solat" id="senaraiSolat">
-          <li data-m="" data-k="subuh"><span>Subuh</span><b>--:--</b></li>
-          <li data-m="" data-k="syuruk"><span>Syuruk</span><b>--:--</b></li>
-          <li data-m="" data-k="zohor"><span>Zohor</span><b>--:--</b></li>
-          <li data-m="" data-k="asar"><span>Asar</span><b>--:--</b></li>
-          <li data-m="" data-k="maghrib"><span>Maghrib</span><b>--:--</b></li>
-          <li data-m="" data-k="isyak"><span>Isyak</span><b>--:--</b></li>
+          <li data-m="" data-k="subuh"><span>Subuh</span><b>-</b></li>
+          <li data-m="" data-k="syuruk"><span>Syuruk</span><b>-</b></li>
+          <li data-m="" data-k="zohor"><span>Zohor</span><b>-</b></li>
+          <li data-m="" data-k="asar"><span>Asar</span><b>-</b></li>
+          <li data-m="" data-k="maghrib"><span>Maghrib</span><b>-</b></li>
+          <li data-m="" data-k="isyak"><span>Isyak</span><b>-</b></li>
         </ul>
         <p class="nota-kecil" id="notaSolat">Memuatkan waktu solat...</p>
       </aside>
@@ -575,9 +575,11 @@ footer a:hover{color:#fff}
   var hari = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
   var bulan = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
   function dua(n){ return n < 10 ? '0'+n : ''+n; }
+  function jam12(h,m){ var a = h>=12 ? 'PTG' : 'PG'; var j = h%12; if(j===0) j=12; return j+':'+dua(m)+' '+a; }
+  function waktu12(t){ var p=String(t).split(':'); if(p.length<2) return t; return jam12(parseInt(p[0],10), parseInt(p[1],10)); }
   function kemasJam(){
     var s = new Date();
-    document.getElementById('jamSemasa').textContent = dua(s.getHours())+':'+dua(s.getMinutes())+':'+dua(s.getSeconds());
+    document.getElementById('jamSemasa').textContent = jam12(s.getHours(), s.getMinutes()).replace(' ', ':'+dua(s.getSeconds())+' ');
     document.getElementById('tarikhHari').textContent = hari[s.getDay()]+', '+s.getDate()+' '+bulan[s.getMonth()]+' '+s.getFullYear();
     // Serlahkan waktu solat seterusnya
     var kini = s.getHours()*60 + s.getMinutes();
@@ -613,7 +615,7 @@ footer a:hover{color:#fff}
       document.getElementById('zonSolat').textContent = d.zon;
       if(!d.ada){ nota.textContent='Waktu solat hari ini belum dikemas kini oleh AJK.'; return; }
       document.querySelectorAll('#senaraiSolat li').forEach(function(li){
-        var v = d[li.getAttribute('data-k')]; li.setAttribute('data-m', v); li.querySelector('b').textContent = v;
+        var v = d[li.getAttribute('data-k')]; li.setAttribute('data-m', v); li.querySelector('b').textContent = waktu12(v);
       });
       nota.textContent = 'Zon '+d.zon+' (JAKIM). Rujuk e-solat.gov.my untuk waktu rasmi.';
     }).catch(function(){ document.getElementById('notaSolat').textContent='Waktu solat tidak dapat dimuatkan.'; });
