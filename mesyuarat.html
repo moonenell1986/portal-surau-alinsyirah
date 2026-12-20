@@ -71,7 +71,8 @@ textarea{resize:vertical}
       <h2>Cipta Mesyuarat</h2>
       <form id="fM" novalidate>
         <div class="grid">
-          <div class="penuh"><label for="mTajuk">Tajuk</label><input id="mTajuk" maxlength="200" placeholder="contoh: Mesyuarat AJK Bulanan"></div>
+          <div class="penuh"><label for="mJenis">Jenis mesyuarat</label><select id="mJenis"><option value="ajk">Mesyuarat AJK</option><option value="agung">Mesyuarat Agung (semua ahli kariah)</option></select></div>
+          <div class="penuh"><label for="mTajuk">Tajuk</label><input id="mTajuk" maxlength="200" placeholder="contoh: Mesyuarat AJK Bulanan atau Mesyuarat Agung Tahunan 2026"></div>
           <div><label for="mMula">Tarikh &amp; masa mula</label><input id="mMula" type="datetime-local"></div>
           <div><label for="mLokasi">Lokasi</label><input id="mLokasi" maxlength="150" value="Surau Al-Insyirah"></div>
           <div class="penuh"><label for="mAgenda">Agenda (pilihan)</label><textarea id="mAgenda" rows="3" maxlength="2000"></textarea></div>
@@ -129,7 +130,7 @@ textarea{resize:vertical}
   }
 
   async function muatSenarai(){
-    var r=await klien.from('mesyuarat').select('id,tajuk,agenda,lokasi,tarikh_mula,status').order('tarikh_mula',{ascending:false}).limit(100);
+    var r=await klien.from('mesyuarat').select('id,tajuk,agenda,lokasi,tarikh_mula,status,jenis').order('tarikh_mula',{ascending:false}).limit(100);
     if(r.error){ mesej('ralat','Gagal membaca senarai.'+butiran(r.error)); return; }
     senarai=r.data||[]; lukis();
   }
@@ -140,7 +141,7 @@ textarea{resize:vertical}
     senarai.forEach(function(m){
       var d=el('div',null,'item'), h=el('h3');
       h.appendChild(el('span',m.tajuk));
-      var L=LABEL[m.status]||[m.status,'']; h.appendChild(el('span',L[0],'lencana '+L[1]));
+      var L=LABEL[m.status]||[m.status,'']; h.appendChild(el('span',m.jenis==='agung'?'Mesyuarat Agung':'Mesyuarat AJK','lencana '+(m.jenis==='agung'?'b':''))); h.appendChild(el('span',L[0],'lencana '+L[1]));
       d.appendChild(h);
       d.appendChild(el('p',tm(m.tarikh_mula)+' · '+(m.lokasi||'-'),'lembut'));
       if(m.agenda) d.appendChild(el('p','Agenda: '+m.agenda,'lembut'));
@@ -152,10 +153,10 @@ textarea{resize:vertical}
         btn('Tamatkan','',function(){ ubahStatus(m,'selesai'); });
         btn('Batalkan','bahaya',function(){ ubahStatus(m,'dibatalkan'); });
       }
-      btn('Kehadiran ahli kariah (Mesyuarat Agung)','utama',function(){ location.href='kehadiran-ahli.html?m='+encodeURIComponent(m.id); });
+      if(m.jenis==='agung') btn('Kehadiran ahli kariah (tanda hadir)','utama',function(){ location.href='kehadiran-ahli.html?m='+encodeURIComponent(m.id); });
       btn(terbuka===m.id?'Tutup kehadiran':'Lihat kehadiran','',function(){ terbuka=(terbuka===m.id?null:m.id); qrData=(terbuka===m.id?qrData:null); lukis(); });
       if(m.status==='dirancang'||m.status==='sedang_berlangsung') btn(hebahId===m.id?'Tutup hebahan':'Hebahan mesyuarat','utama',function(){ hebahId=(hebahId===m.id?null:m.id); lukis(); });
-      btn(minitId===m.id?'Tutup minit':'Minit & kehadiran AJK','',function(){ minitId=(minitId===m.id?null:m.id); lukis(); });
+      btn(minitId===m.id?'Tutup minit':(m.jenis==='agung'?'Minit mesyuarat agung':'Minit & kehadiran AJK'),'',function(){ minitId=(minitId===m.id?null:m.id); lukis(); });
       d.appendChild(ak);
       if(qrData && qrData.id===m.id) d.appendChild(kotakQr());
       if(terbuka===m.id){ var kh=el('div',null,'khadir'); d.appendChild(kh); muatKehadiran(m.id,kh); }
@@ -216,10 +217,10 @@ textarea{resize:vertical}
   }
   function teksHebahan(m){
     var x=bahagianKL(m.tarikh_mula);
-    var t='*HEBAHAN MESYUARAT*\n*'+m.tajuk+'*\n\nAssalamualaikum dan salam sejahtera kepada semua ahli jawatankuasa.\n\nDimaklumkan bahawa mesyuarat akan diadakan seperti berikut:\n\n';
+    var t='*HEBAHAN '+(m.jenis==='agung'?'MESYUARAT AGUNG':'MESYUARAT')+'*\n*'+m.tajuk+'*\n\nAssalamualaikum dan salam sejahtera kepada '+(m.jenis==='agung'?'semua ahli kariah Surau Al-Insyirah':'semua ahli jawatankuasa')+'.\n\nDimaklumkan bahawa '+(m.jenis==='agung'?'Mesyuarat Agung':'mesyuarat')+' akan diadakan seperti berikut:\n\n';
     t+='Hari/Tarikh: '+x.hari+', '+x.d+' '+x.b+' '+x.y+'\nMasa: '+masaMalay(x)+'\nTempat: '+(m.lokasi||'Surau Al-Insyirah')+'\n';
     if(m.agenda) t+='\nAgenda:\n'+m.agenda+'\n';
-    t+='\nKehadiran semua AJK amat dituntut. Jika berhalangan, sila maklumkan kepada Setiausaha.\n\nSekian, terima kasih.\nAJK Surau Al-Insyirah, Bandar Bukit Tinggi 2, Klang';
+    t+=(m.jenis==='agung'?'\nKehadiran semua ahli kariah amat dialu-alukan.\n\nSekian':'\nKehadiran semua AJK amat dituntut. Jika berhalangan, sila maklumkan kepada Setiausaha.\n\nSekian')+', terima kasih.\nAJK Surau Al-Insyirah, Bandar Bukit Tinggi 2, Klang';
     return t;
   }
   function lukisHebahan(m, kotak){
@@ -325,7 +326,7 @@ textarea{resize:vertical}
     var im=document.createElement('img'); im.src=LOGO; im.alt=''; im.style.height='60px'; kep.appendChild(im);
     var kk=el('div'); var a1=el('div','SURAU AL-INSYIRAH'); a1.style.cssText='font-weight:800;font-size:15pt'; kk.appendChild(a1);
     var a2=el('div','Jalan Batu Nilam 34, Bandar Bukit Tinggi 2, 41200 Klang, Selangor'); a2.style.fontSize='9.5pt'; kk.appendChild(a2); kep.appendChild(kk); c.appendChild(kep);
-    c.appendChild(el('h1','MINIT MESYUARAT'));
+    c.appendChild(el('h1',m.jenis==='agung'?'MINIT MESYUARAT AGUNG':'MINIT MESYUARAT'));
     var t0=el('table'); [['Mesyuarat',m.tajuk],['Tarikh & masa',tm(m.tarikh_mula)],['Lokasi',m.lokasi||'-']].forEach(function(r){ var tr=el('tr'); var h=el('td',r[0]); h.style.width='130px'; h.style.fontWeight='700'; tr.appendChild(h); tr.appendChild(el('td',r[1])); t0.appendChild(tr); }); c.appendChild(t0);
     var hadir=ros.filter(function(x){ return x.hadir; }), tidak=ros.filter(function(x){ return !x.hadir; });
     c.appendChild(el('h2','Kehadiran AJK ('+hadir.length+')'));
@@ -333,7 +334,7 @@ textarea{resize:vertical}
     if(!hadir.length) c.appendChild(el('p','Tiada kehadiran AJK direkod.'));
     if(tidak.length) c.appendChild(el('p','Tidak hadir: '+tidak.map(function(x){ return x.nama; }).join(', ')+'.'));
     var qa=(kq.data||[]).map(function(x){ return x.ahli&&x.ahli.nama_penuh; }).filter(Boolean);
-    if(qa.length){ c.appendChild(el('h2','Kehadiran ahli melalui QR ('+qa.length+')')); c.appendChild(el('p',qa.join(', '))); }
+    if(qa.length){ c.appendChild(el('h2','Kehadiran ahli kariah ('+qa.length+')')); c.appendChild(el('p',qa.join(', '))); }
     c.appendChild(el('h2','Perbincangan dan keputusan')); c.appendChild(el('div',mn.kandungan,'tp'));
     if(mn.tindakan_susulan){ c.appendChild(el('h2','Tindakan susulan')); c.appendChild(el('div',mn.tindakan_susulan,'tp')); }
     var st=el('p', mn.disahkan?('Minit disahkan oleh '+(mn.disahkan_oleh||'-')+' pada '+tm(mn.tarikh_sah)+'.'):'Status: DRAF (belum disahkan).'); st.style.marginTop='12px'; st.style.fontSize='10pt'; c.appendChild(st);
@@ -361,11 +362,11 @@ textarea{resize:vertical}
     var b=$('btnM'); b.disabled=true;
     var r=await klien.from('mesyuarat').insert({
       tajuk:tajuk, agenda:$('mAgenda').value.trim()||null, lokasi:$('mLokasi').value.trim()||null,
-      tarikh_mula:new Date(mula).toISOString(), dicipta_oleh:sesi.user.id
+      tarikh_mula:new Date(mula).toISOString(), dicipta_oleh:sesi.user.id, jenis:$('mJenis').value
     }).select('id');
     b.disabled=false;
     if(r.error){ mesej('ralat','Tidak berjaya.'+butiran(r.error)); return; }
-    $('fM').reset(); $('mLokasi').value='Surau Al-Insyirah';
+    $('fM').reset(); $('mLokasi').value='Surau Al-Insyirah'; $('mJenis').value='ajk';
     await muatSenarai(); mesej('ok','Mesyuarat disimpan. Notifikasi panggilan mesyuarat telah dihantar kepada semua AJK di dashboard mereka.');
   });
 
