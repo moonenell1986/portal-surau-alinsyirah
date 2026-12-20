@@ -124,9 +124,10 @@ section{padding:64px 0}
 .panel h3{color:var(--hijau);font-size:1.15rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .item-pengumuman{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--garis)}
 .item-pengumuman:last-child{border-bottom:0}
-.tarikh-kotak{flex:none;width:58px;text-align:center;background:var(--hijau);color:#fff;border-radius:10px;padding:6px 0;line-height:1.1}
+.tarikh-kotak{flex:none;width:62px;text-align:center;background:var(--hijau);color:#fff;border-radius:10px;padding:6px 0;line-height:1.1}
 .tarikh-kotak .ik-pin svg{width:26px;height:26px;display:block;margin:2px auto}
 .tarikh-kotak b{display:block;font-size:1.3rem;color:var(--emas)}
+.tarikh-kotak em{display:block;font-style:normal;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;opacity:.9;margin-bottom:1px}
 .tarikh-kotak span{font-size:.7rem;text-transform:uppercase;letter-spacing:1px}
 .item-pengumuman h4{font-size:.98rem;color:var(--hijau-tua)}
 .item-pengumuman p{font-size:.87rem;color:var(--teks-lembut)}
@@ -831,7 +832,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
         arr.forEach(function(x){
           var it=document.createElement('div'); it.className='item-pengumuman';
           var k=document.createElement('div'); k.className='tarikh-kotak';
-          if(x.tarikh){ var bb=document.createElement('b'); bb.textContent=String(x.tarikh).slice(8); var sp=document.createElement('span'); sp.textContent=BLN[+String(x.tarikh).slice(5,7)-1]; k.appendChild(bb); k.appendChild(sp); }
+          if(x.tarikh){ var hh=document.createElement('em'); hh.textContent=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'][new Date(Date.UTC(+String(x.tarikh).slice(0,4),+String(x.tarikh).slice(5,7)-1,+String(x.tarikh).slice(8,10))).getUTCDay()]; k.appendChild(hh); var bb=document.createElement('b'); bb.textContent=String(x.tarikh).slice(8); var sp=document.createElement('span'); sp.textContent=BLN[+String(x.tarikh).slice(5,7)-1]; k.appendChild(bb); k.appendChild(sp); }
           else { var bb2=document.createElement('b'); bb2.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8l-1 6 3 3v1.5H6V12.5l3-3z"/><path d="M12 14v6.5"/></svg>'; bb2.className='ik-pin'; k.appendChild(bb2); }
           var d=document.createElement('div'); var h=document.createElement('h4'); h.textContent=x.tajuk; d.appendChild(h);
           if(x.penceramah){ var pc=document.createElement('div'); pc.className='penceramah'; pc.textContent=x.penceramah; d.appendChild(pc); }
