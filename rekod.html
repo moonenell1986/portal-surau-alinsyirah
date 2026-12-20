@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rekod Ahli | Surau Al-Insyirah</title>
-<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Surau Al-Insyirah"><meta name="mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex">
 <style>
 :root{--hijau-tua:#06504b;--hijau:#00857b;--hijau-cair:#e6f5f3;--emas:#8dc63f;--emas-cair:#eaf5d6;--latar:#f4f9f8;--teks:#1b2b24;--lembut:#5a6b63;--garis:#d5e8e5;--merah:#a12a2a;--merah-cair:#fbeaea}
@@ -68,6 +68,8 @@ button:disabled{opacity:.5;cursor:wait}
         <option value="aktif">Aktif</option>
         <option value="tidak_aktif">Tidak aktif</option>
         <option value="digantung">Digantung</option>
+        <option value="berpindah">Berpindah</option>
+        <option value="meninggal_dunia">Meninggal dunia</option>
         <option value="ditolak">Ditolak</option>
       </select>
     </div>
@@ -91,7 +93,7 @@ button:disabled{opacity:.5;cursor:wait}
   var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
   var sesi=null, peranan='pengguna', semua=[], buka=null, KB={};
   var S = function(v){ return KB.lihat_butiran ? v : 'Disembunyikan'; };
-  var LABEL = { menunggu:'Menunggu', aktif:'Aktif', tidak_aktif:'Tidak aktif', digantung:'Digantung', ditolak:'Ditolak' };
+  var LABEL = { menunggu:'Menunggu', aktif:'Aktif', tidak_aktif:'Tidak aktif', digantung:'Digantung', berpindah:'Berpindah', meninggal_dunia:'Meninggal dunia', ditolak:'Ditolak' };
   var JANTINA = { lelaki:'Lelaki', perempuan:'Perempuan' };
 
   function tarikh(t){ if(!t) return '-'; try{ return new Date(t).toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return '-'; } }
@@ -137,7 +139,7 @@ button:disabled{opacity:.5;cursor:wait}
       var d=el('div','item');
       var h=el('h3'); h.appendChild(el('span',null,a.nama_penuh+(a.no_ahli?' · '+a.no_ahli:'')));
       var c=a.status_keahlian;
-      h.appendChild(el('span','lencana '+(c==='aktif'?'aktif':(c==='digantung'||c==='ditolak'?'bahaya':'')),LABEL[c]||c));
+      h.appendChild(el('span','lencana '+(c==='aktif'?'aktif':(c==='digantung'||c==='ditolak'||c==='berpindah'||c==='meninggal_dunia'?'bahaya':'')),LABEL[c]||c));
       d.appendChild(h);
       var dl=el('dl');
       var alamat=[a.alamat_1,a.alamat_2,[a.poskod,a.bandar].filter(Boolean).join(' '),a.negeri].filter(Boolean).join(', ');
@@ -180,7 +182,7 @@ button:disabled{opacity:.5;cursor:wait}
     var boleh = peranan==='super_admin' || (a.status_keahlian!=='menunggu' && a.status_keahlian!=='ditolak');
     if(boleh){
       sel=document.createElement('select');
-      ['aktif','tidak_aktif','digantung'].concat(peranan==='super_admin'?['menunggu','ditolak']:[]).forEach(function(v){
+      ['aktif','tidak_aktif','digantung','berpindah','meninggal_dunia'].concat(peranan==='super_admin'?['menunggu','ditolak']:[]).forEach(function(v){
         var o=document.createElement('option'); o.value=v; o.textContent=LABEL[v]; if(v===a.status_keahlian) o.selected=true; sel.appendChild(o);
       });
       w.appendChild(sel);
