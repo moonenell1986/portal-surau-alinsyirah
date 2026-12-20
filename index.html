@@ -137,7 +137,7 @@ section{padding:64px 0}
 
 /* Proses */
 .latar-hijau-cair{background:var(--hijau-cair)}
-.langkah{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:l}
+.langkah{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:l}
 .langkah div{background:var(--putih);border-radius:var(--jejari);padding:26px 20px;text-align:center;box-shadow:var(--bayang);position:relative}
 .langkah div::before{counter-increment:l;content:counter(l);position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:var(--emas);color:var(--hijau-tua);font-weight:700;display:grid;place-items:center;border:3px solid var(--hijau-cair)}
 .langkah h4{color:var(--hijau);margin:6px 0 6px}
@@ -295,10 +295,10 @@ footer a:hover{color:#fff}
         <li><a href="#laman-utama" class="aktif">Laman Utama</a></li>
         <li><a href="#pengumuman">Pengumuman</a></li>
         <li><a href="#kutipan">Kutipan</a></li>
-        <li><a href="#komuniti">Carta Organisasi</a></li>
-        <li><a href="#infaq">Infaq</a></li>
         <li><a href="#proses">Cara Mendaftar</a></li>
+        <li><a href="#infaq">Infaq</a></li>
         <li><a href="#hubungi">Hubungi</a></li>
+        <li><a href="#komuniti">Carta Organisasi</a></li>
         <li><a href="log-masuk.html" class="btn-log">Log Masuk AJK</a></li>
       </ul>
     </nav>
@@ -312,7 +312,7 @@ footer a:hover{color:#fff}
       <div>
         <p class="salam">السلام عليكم ورحمة الله وبركاته</p>
         <h1>Selamat Datang ke <span>Portal Surau Al-Insyirah</span></h1>
-        <p class="lead">Platform digital untuk pendaftaran ahli kariah, pengemaskinian maklumat, semakan permohonan dan pengurusan aktiviti surau Bandar Bukit Tinggi 2, Klang.</p>
+        <p class="lead">Daftar ahli kariah, semak status permohonan dan ikuti pengumuman surau Bandar Bukit Tinggi 2, Klang.</p>
         <div class="butang-baris">
           <a class="btn-hero h-daftar" href="daftar.html"><span class="h-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.8"/><path d="M3 20c0-3.8 3.1-6.2 7-6.2"/><path d="M18 14v6M15 17h6"/></svg></span><span class="h-tek">Daftar Ahli Kariah<small>Pendaftaran ahli baharu</small></span><span class="h-sip">›</span></a>
           <a class="btn-hero h-semak" href="semak.html"><span class="h-ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11l1.8 1.8L13.7 9.4"/></svg></span><span class="h-tek">Semak Status Ahli<small>Guna no. ID atau no. telefon</small></span><span class="h-sip">›</span></a>
@@ -348,50 +348,6 @@ footer a:hover{color:#fff}
     </div>
   </div>
 
-  <!-- INFAQ -->
-  <section id="infaq" style="padding:40px 0;background:#fff">
-    <div class="bekas">
-      <div class="panel infaq-kad">
-        <div class="infaq-qr" id="infaqQr"><div class="infaq-kosong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.6c0 5.6-7.5 10.2-7.5 10.2z"/></svg></div></div>
-        <div class="infaq-teks">
-          <span class="label" style="color:#5f8a12;font-weight:700;font-size:.8rem;letter-spacing:2px;text-transform:uppercase">Infaq &amp; Sumbangan</span>
-          <h2 style="color:var(--hijau);margin:4px 0 8px">Sumbang untuk Surau Al-Insyirah</h2>
-          <p style="color:var(--teks-lembut)" id="infaqNota">Imbas kod QR atau salurkan sumbangan ke akaun surau.</p>
-          <div class="infaq-akaun" id="infaqAkaun"></div>
-          <a class="btn btn-hijau" href="infaq.html" style="margin-top:12px">Lihat butiran infaq</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MODUL -->
-  <section id="modul" hidden style="display:none">
-    <div class="bekas">
-      <div class="tajuk-seksyen">
-        <span class="label">Perkhidmatan Portal</span>
-        <h2>Modul Pengurusan Surau</h2>
-        <p>Pilih modul untuk meneruskan. Klik modul untuk meneruskan.</p>
-      </div>
-
-      <h3 class="kumpulan">Perkhidmatan Ahli Kariah</h3>
-      <div class="grid-modul">
-        <a class="kad-modul" href="daftar.html"><div class="ikon">📝</div><h3>Pendaftaran Ahli Kariah</h3><p>Isi borang pendaftaran ahli kariah baharu secara dalam talian.</p></a>
-        <a class="kad-modul" href="semak.html"><div class="ikon">🔍</div><h3>Semakan Status Permohonan</h3><p>Semak sama ada permohonan anda diterima, diproses atau perlu dibetulkan.</p></a>
-        <a class="kad-modul" href="semak.html"><div class="ikon">✏️</div><h3>Kemaskini Maklumat / Keluar</h3><p>Mohon pembetulan maklumat atau keluar daripada senarai ahli. Tidak perlu log masuk.</p></a>
-        <a class="kad-modul" href="semak.html"><div class="ikon">👨‍👩‍👧</div><h3>Pasangan &amp; Tanggungan</h3><p>Semak maklumat anda dan mohon pembetulan, termasuk butiran tanggungan.</p></a>
-      </div>
-
-      <h3 class="kumpulan">Pentadbiran &amp; Urus Tadbir</h3>
-      <div class="grid-modul">
-        <a class="kad-modul" href="admin.html"><div class="ikon">📊</div><h3>Dashboard AJK</h3><p>Pantau permohonan dan luluskan ahli baharu.</p></a>
-        <a class="kad-modul" href="superadmin.html"><div class="ikon">🛡️</div><h3>Dashboard Super Admin</h3><p>Urus peranan pengguna, tetapan sistem dan laporan keseluruhan.</p></a>
-        <a class="kad-modul" href="rekod.html"><div class="ikon">🗂️</div><h3>Pengurusan Rekod Ahli</h3><p>Cari, tapis, sunting dan urus rekod ahli kariah.</p></a>
-        <a class="kad-modul" href="import.html"><div class="ikon">📥</div><h3>Import Data Excel</h3><p>Import rekod ahli sedia ada daripada fail Excel secara pukal.</p></a>
-        <a class="kad-modul" href="mesyuarat.html"><div class="ikon">📱</div><h3>Kehadiran Mesyuarat QR</h3><p>Rekod kehadiran mesyuarat dengan imbasan kod QR.</p></a>
-      </div>
-    </div>
-  </section>
-
   <!-- PENGUMUMAN, KUTIPAN & CERAMAH -->
   <section id="pengumuman" class="latar-hijau-cair">
     <div class="bekas">
@@ -423,46 +379,40 @@ footer a:hover{color:#fff}
     </div>
   </section>
 
-  <section id="komuniti">
-    <div class="bekas">
-      <div class="tajuk-seksyen">
-        <span class="label">Maklumat Surau</span>
-        <h2>Carta Organisasi</h2>
-        <p>Maklumat dikemas kini oleh AJK surau.</p>
-      </div>
-      <div class="susun-komuniti">
-        <div class="panel" id="panelCarta">
-          <div class="carta-kepala" role="img" aria-label="Kepala surat Surau Al-Insyirah, Jalan Batu Nilam 34, Bandar Bukit Tinggi 2, 41200 Klang"></div>
-          <div class="carta-tajuk">
-            <h3 style="justify-content:center;text-align:center;margin-bottom:4px">Carta Organisasi Surau Al-Insyirah Bandar Bukit Tinggi 2 Klang Selangor</h3>
-            <p style="text-align:center;font-weight:800;color:var(--hijau);font-size:1.05rem;margin:0 0 22px;letter-spacing:.5px">Sesi 2027-2031</p>
-          </div>
-          <div class="carta-jk" id="cartaJk"><p class="nota-kecil" style="text-align:center">Memuatkan...</p></div>
-          <div class="carta-mobil" id="cartaMobil"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- PROSES -->
   <section id="proses">
     <div class="bekas">
       <div class="tajuk-seksyen">
         <span class="label">Mudah &amp; Teratur</span>
         <h2>Cara Menjadi Ahli Kariah</h2>
-        <p>Empat langkah ringkas untuk mendaftar sebagai ahli kariah Surau Al-Insyirah.</p>
+        <p>Tiga langkah ringkas, kurang daripada dua minit.</p>
       </div>
       <div class="langkah">
-        <div><h4>Isi Borang</h4><p>Lengkapkan maklumat peribadi dan alamat. Tiada dokumen perlu dimuat naik.</p></div>
-        <div><h4>Hantar Permohonan</h4><p>Semak maklumat anda, kemudian hantar borang secara dalam talian.</p></div>
-        <div><h4>Semakan AJK</h4><p>AJK menyemak kelayakan dan kesahihan maklumat.</p></div>
-        <div><h4>Pengesahan</h4><p>Semak status dengan No. kad pengenalan dan No. telefon.</p></div>
+        <div><h4>Isi Borang</h4><p>Hanya nama, No. MyKad, telefon dan alamat. Jantina dan tarikh lahir diambil daripada MyKad. Tiada dokumen perlu dimuat naik.</p></div>
+        <div><h4>Semakan AJK</h4><p>AJK menyemak maklumat anda dan meluluskan permohonan.</p></div>
+        <div><h4>Semak Status</h4><p>Semak dengan No. MyKad dan No. telefon pada bila-bila masa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFAQ -->
+  <section id="infaq" class="latar-hijau-cair" style="padding:40px 0">
+    <div class="bekas">
+      <div class="panel infaq-kad">
+        <div class="infaq-qr" id="infaqQr"><div class="infaq-kosong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.6c0 5.6-7.5 10.2-7.5 10.2z"/></svg></div></div>
+        <div class="infaq-teks">
+          <span class="label" style="color:#5f8a12;font-weight:700;font-size:.8rem;letter-spacing:2px;text-transform:uppercase">Infaq &amp; Sumbangan</span>
+          <h2 style="color:var(--hijau);margin:4px 0 8px">Sumbang untuk Surau Al-Insyirah</h2>
+          <p style="color:var(--teks-lembut)" id="infaqNota">Imbas kod QR atau salurkan sumbangan ke akaun surau.</p>
+          <div class="infaq-akaun" id="infaqAkaun"></div>
+          <a class="btn btn-hijau" href="infaq.html" style="margin-top:12px">Lihat butiran infaq</a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- HUBUNGI -->
-  <section id="hubungi" class="latar-hijau-cair">
+  <section id="hubungi">
     <div class="bekas">
       <div class="tajuk-seksyen">
         <span class="label">Hubungi Kami</span>
@@ -483,6 +433,31 @@ footer a:hover{color:#fff}
       </div>
     </div>
   </section>
+
+  <section id="komuniti" class="latar-hijau-cair">
+    <div class="bekas">
+      <div class="tajuk-seksyen">
+        <span class="label">Maklumat Surau</span>
+        <h2>Carta Organisasi</h2>
+        <p>Maklumat dikemas kini oleh AJK surau.</p>
+      </div>
+      <div class="susun-komuniti">
+        <div class="panel" id="panelCarta">
+          <div class="carta-kepala" role="img" aria-label="Kepala surat Surau Al-Insyirah, Jalan Batu Nilam 34, Bandar Bukit Tinggi 2, 41200 Klang"></div>
+          <div class="carta-tajuk">
+            <h3 style="justify-content:center;text-align:center;margin-bottom:4px">Carta Organisasi Surau Al-Insyirah Bandar Bukit Tinggi 2 Klang Selangor</h3>
+            <p style="text-align:center;font-weight:800;color:var(--hijau);font-size:1.05rem;margin:0 0 22px;letter-spacing:.5px">Sesi 2027-2031</p>
+          </div>
+          <div class="carta-jk" id="cartaJk"><p class="nota-kecil" style="text-align:center">Memuatkan...</p></div>
+          <div class="carta-mobil" id="cartaMobil"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
 </main>
 
 <footer>

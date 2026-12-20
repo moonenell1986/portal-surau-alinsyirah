@@ -38,6 +38,8 @@ dl.maklumat dt{color:var(--lembut)}dl.maklumat dd{font-weight:600;word-break:bre
 .catatan{margin-top:12px;padding:12px;border-radius:10px;background:var(--emas-cair);color:#3f5a10;font-size:.9rem}
 .item{border:1px solid var(--garis);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:.88rem;background:#fcfdfc}
 .sembunyi{display:none}
+.lipat-d summary{cursor:pointer;color:var(--hijau);font-weight:600;font-size:.92rem;padding:4px 0}
+.lipat-d{border-top:1px solid var(--garis);padding-top:6px}
 @media (max-width:620px){.grid{grid-template-columns:1fr}dl.maklumat{grid-template-columns:1fr;gap:2px 0}dl.maklumat dd{margin-bottom:8px}}
 </style>
 </head>
@@ -56,15 +58,22 @@ dl.maklumat dt{color:var(--lembut)}dl.maklumat dd{font-weight:600;word-break:bre
       <div class="grid">
         <div class="penuh"><label for="fNama">Nama penuh (seperti dalam MyKad)</label><input id="fNama" type="text" maxlength="150" autocomplete="name" required></div>
         <div><label for="fIc">No. MyKad (12 digit) atau pasport</label><input id="fIc" type="text" maxlength="20" autocomplete="off" placeholder="12 digit tanpa sengkang" required><p class="bantu">Nombor penuh tidak disimpan. Hanya 4 digit akhir dipaparkan.</p></div>
-        <div><label for="fJantina">Jantina</label><select id="fJantina" required><option value="">Pilih</option><option value="lelaki">Lelaki</option><option value="perempuan">Perempuan</option></select></div>
-        <div><label for="fTarikh">Tarikh lahir</label><input id="fTarikh" type="date" required></div>
+        <div class="penuh sembunyi" id="infoIc" style="background:#e6f5f3;border-radius:10px;padding:9px 12px;font-size:.9rem"></div>
+        <div id="bhgManual" class="penuh sembunyi"><div class="grid">
+          <div><label for="fJantina">Jantina</label><select id="fJantina"><option value="">Pilih</option><option value="lelaki">Lelaki</option><option value="perempuan">Perempuan</option></select></div>
+          <div><label for="fTarikh">Tarikh lahir</label><input id="fTarikh" type="date"></div>
+        </div></div>
         <div><label for="fTel">No. telefon</label><input id="fTel" type="tel" inputmode="tel" maxlength="20" placeholder="0123456789" autocomplete="tel" required><p class="bantu">Digunakan untuk mengesahkan anda semasa menyemak status.</p></div>
-        <div class="penuh"><label for="fEmel">E-mel (pilihan)</label><input id="fEmel" type="email" maxlength="120" autocomplete="email"></div>
-        <div class="penuh"><label for="fAl1">Alamat baris 1</label><input id="fAl1" type="text" maxlength="300" autocomplete="address-line1" required></div>
-        <div class="penuh"><label for="fAl2">Alamat baris 2 (pilihan)</label><input id="fAl2" type="text" maxlength="300" autocomplete="address-line2"></div>
+        <div class="penuh"><label for="fAl1">Alamat baris 1</label><input id="fAl1" type="text" maxlength="300" autocomplete="address-line1" required><p class="bantu">Contoh: No. rumah, jalan, taman. Poskod 41200, Klang, Selangor diisi automatik.</p></div>
+        <details class="penuh lipat-d"><summary>Alamat di luar Klang? Tukar poskod, bandar atau negeri</summary><div class="grid" style="margin-top:8px">
         <div><label for="fPoskod">Poskod</label><input id="fPoskod" type="text" inputmode="numeric" maxlength="5" value="41200" required></div>
         <div><label for="fBandar">Bandar</label><input id="fBandar" type="text" maxlength="80" value="Klang" required></div>
         <div class="penuh"><label for="fNegeri">Negeri</label><input id="fNegeri" type="text" maxlength="80" value="Selangor" required></div>
+        </div></details>
+        <details class="penuh lipat-d"><summary>Maklumat tambahan (e-mel, alamat baris 2)</summary><div class="grid" style="margin-top:8px">
+        <div class="penuh"><label for="fEmel">E-mel (pilihan)</label><input id="fEmel" type="email" maxlength="120" autocomplete="email"></div>
+        <div class="penuh"><label for="fAl2">Alamat baris 2 (pilihan)</label><input id="fAl2" type="text" maxlength="300" autocomplete="address-line2"></div>
+        </div></details>
       </div>
       <label class="semak"><input id="fAkuan" type="checkbox"><span>Saya mengesahkan maklumat di atas adalah benar dan bersetuju ia disimpan dan disemak oleh AJK surau untuk urusan keahlian kariah.</span></label>
       <button class="btn" type="submit" id="btnHantar">Hantar permohonan</button>
@@ -93,13 +102,33 @@ dl.maklumat dt{color:var(--lembut)}dl.maklumat dd{font-weight:600;word-break:bre
   if(!cfg.SUPABASE_URL || !window.supabase){ mesej('ralat','Sambungan tidak tersedia. Cuba lagi sebentar.'); return; }
   var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth:{ persistSession:false, autoRefreshToken:false } });
 
+  function daripadaIc(ic){
+    if(!/^[0-9]{12}$/.test(ic)) return null;
+    var yy=+ic.slice(0,2), mm=+ic.slice(2,4), dd=+ic.slice(4,6), kini=new Date().getFullYear()%100;
+    var thn=(yy>kini?1900:2000)+yy, t=new Date(thn,mm-1,dd);
+    if(t.getFullYear()!==thn||t.getMonth()!==mm-1||t.getDate()!==dd) return null;
+    return { tarikh: thn+'-'+ic.slice(2,4)+'-'+ic.slice(4,6), jantina: (+ic.slice(11)%2===1)?'lelaki':'perempuan' };
+  }
+  function kemasIc(){
+    var ic=$('fIc').value.replace(/[^0-9A-Za-z]/g,'').toUpperCase(), d=daripadaIc(ic), info=$('infoIc');
+    if(d){
+      $('bhgManual').classList.add('sembunyi'); info.classList.remove('sembunyi');
+      var p=d.tarikh.split('-'); info.textContent='Dikesan daripada MyKad: '+(d.jantina==='lelaki'?'Lelaki':'Perempuan')+', lahir '+p[2]+'/'+p[1]+'/'+p[0]+'.';
+    } else {
+      info.classList.add('sembunyi');
+      $('bhgManual').classList.toggle('sembunyi', !/[A-Z]/.test(ic));
+    }
+  }
+  $('fIc').addEventListener('input',kemasIc);
+
   $('borang').addEventListener('submit', async function(e){
     e.preventDefault(); $('mesej').className='mesej';
     var nama=$('fNama').value.trim(), ic=$('fIc').value.replace(/[^0-9A-Za-z]/g,'').toUpperCase();
-    var jan=$('fJantina').value, tl=$('fTarikh').value, tel=$('fTel').value.trim(), emel=$('fEmel').value.trim();
+    var dic=daripadaIc(ic), jan=dic?dic.jantina:$('fJantina').value, tl=dic?dic.tarikh:$('fTarikh').value, tel=$('fTel').value.trim(), emel=$('fEmel').value.trim();
     var a1=$('fAl1').value.trim(), a2=$('fAl2').value.trim(), pk=$('fPoskod').value.trim(), bd=$('fBandar').value.trim(), ng=$('fNegeri').value.trim();
     if(nama.length<3){ mesej('ralat','Sila isi nama penuh (sekurang-kurangnya 3 huruf).'); return; }
     if(!idSah(ic)){ mesej('ralat','No. MyKad mesti 12 digit. Untuk pasport: 5 hingga 20 huruf/angka dengan sekurang-kurangnya satu huruf.'); return; }
+    if(!dic && /^[0-9]{12}$/.test(ic)){ mesej('ralat','No. MyKad tidak sah: tarikh lahir dalam nombor tidak betul. Sila semak semula.'); return; }
     if(!jan){ mesej('ralat','Sila pilih jantina.'); return; }
     if(!tl){ mesej('ralat','Sila isi tarikh lahir.'); return; }
     if(!/^[0-9+ -]{8,20}$/.test(tel)){ mesej('ralat','No. telefon tidak sah (8 hingga 20 aksara: nombor, +, - atau ruang).'); return; }
