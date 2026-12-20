@@ -227,6 +227,12 @@ textarea{resize:vertical}
     var ta=document.createElement('textarea'); ta.rows=14; ta.maxLength=3500; ta.value=teksHebahan(m); ta.setAttribute('aria-label','Teks hebahan'); kotak.appendChild(ta);
     var ak=el('div',null,'aksi');
     function b2(t,cls,fn){ var b=el('button',t,'sek '+(cls||'')); b.type='button'; b.addEventListener('click',fn); ak.appendChild(b); return b; }
+    b2('Hantar notifikasi kepada AJK','',async function(){
+      if(!window.confirm('Hantar peringatan mesyuarat kepada semua AJK di dashboard mereka?')) return;
+      var r=await klien.rpc('hebah_mesyuarat',{p_id:m.id});
+      if(r.error){ mesej('ralat',(r.error.message||'Tidak berjaya.')+butiran(r.error)); return; }
+      mesej('ok','Notifikasi dihantar kepada '+r.data+' AJK. Mereka akan melihatnya di Dashboard AJK.');
+    });
     b2('Hantar WhatsApp','utama',function(){ window.open('https://wa.me/?text='+encodeURIComponent(ta.value),'_blank','noopener'); });
     var bs=b2('Salin teks','',function(){ (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(function(){ bs.textContent='Disalin'; setTimeout(function(){ bs.textContent='Salin teks'; },2000); },function(){ ta.select(); bs.textContent='Tekan Cmd/Ctrl+C untuk salin'; }); });
     b2('Cetak notis (papan kenyataan)','',function(){ cetakNotis(m,ta.value); });
@@ -359,7 +365,7 @@ textarea{resize:vertical}
     b.disabled=false;
     if(r.error){ mesej('ralat','Tidak berjaya.'+butiran(r.error)); return; }
     $('fM').reset(); $('mLokasi').value='Surau Al-Insyirah';
-    await muatSenarai(); mesej('ok','Mesyuarat disimpan.');
+    await muatSenarai(); mesej('ok','Mesyuarat disimpan. Notifikasi panggilan mesyuarat telah dihantar kepada semua AJK di dashboard mereka.');
   });
 
   muat();
