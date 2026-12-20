@@ -81,7 +81,7 @@ textarea{resize:vertical}
     </div>
     <div class="kad">
       <h2>Senarai Mesyuarat</h2>
-      <p class="lembut">Setiap mesyuarat ada butang: <b>Hebahan mesyuarat</b>, <b>Minit &amp; kehadiran AJK</b>, <b>Lihat kehadiran</b> dan kod QR. Cipta mesyuarat di atas dahulu jika senarai kosong.</p>
+      <p class="lembut">Setiap mesyuarat ada butang: <b>Hebahan mesyuarat</b>, <b>Minit &amp; kehadiran AJK</b>, <b>Kehadiran ahli kariah</b> (untuk Mesyuarat Agung), <b>Lihat kehadiran</b> dan kod QR. Cipta mesyuarat di atas dahulu jika senarai kosong.</p>
       <div id="senarai"></div>
     </div>
   </div>
@@ -152,6 +152,7 @@ textarea{resize:vertical}
         btn('Tamatkan','',function(){ ubahStatus(m,'selesai'); });
         btn('Batalkan','bahaya',function(){ ubahStatus(m,'dibatalkan'); });
       }
+      btn('Kehadiran ahli kariah (Mesyuarat Agung)','utama',function(){ location.href='kehadiran-ahli.html?m='+encodeURIComponent(m.id); });
       btn(terbuka===m.id?'Tutup kehadiran':'Lihat kehadiran','',function(){ terbuka=(terbuka===m.id?null:m.id); qrData=(terbuka===m.id?qrData:null); lukis(); });
       if(m.status==='dirancang'||m.status==='sedang_berlangsung') btn(hebahId===m.id?'Tutup hebahan':'Hebahan mesyuarat','utama',function(){ hebahId=(hebahId===m.id?null:m.id); lukis(); });
       btn(minitId===m.id?'Tutup minit':'Minit & kehadiran AJK','',function(){ minitId=(minitId===m.id?null:m.id); lukis(); });
