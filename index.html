@@ -96,7 +96,7 @@ nav a:hover,nav a.aktif{background:rgba(255,255,255,.1);color:var(--putih)}
 .nota-kecil{font-size:.74rem;color:var(--teks-lembut);margin-top:10px}
 
 /* Statistik */
-.statistik{margin-top:-38px;position:relative;z-index:5}
+.statistik{margin-top:0;position:relative;z-index:5}
 .statistik{padding-bottom:30px}.kad-jumlah{background:linear-gradient(135deg,#06504b,#00857b);color:#fff;border-radius:14px;padding:14px 16px;margin:2px 0 14px;display:flex;flex-direction:column;gap:2px}.kad-jumlah span{font-size:.8rem;opacity:.9}.kad-jumlah b{font-size:1.6rem;color:#cdeaa0;font-variant-numeric:tabular-nums}
 .susun-stat{display:grid;gap:16px;align-content:start}.susun-stat h3{margin-bottom:0}.baris-stat{align-items:start}.baris-stat .panel{min-width:0}
 .grid-stat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -315,11 +315,11 @@ footer a:hover{color:#fff}
     <nav id="menuUtama" aria-label="Menu utama">
       <ul>
         <li><a href="#laman-utama" class="aktif">Laman Utama</a></li>
+        <li><a href="#infaq">Infaq</a></li>
         <li><a href="#kutipan">Kutipan</a></li>
         <li><a href="#pengumuman">Pengumuman</a></li>
         <li><a href="#panelCarta">Carta Organisasi</a></li>
         <li><a href="#proses">Cara Mendaftar</a></li>
-        <li><a href="#infaq">Infaq</a></li>
         <li><a href="#hubungi">Hubungi</a></li>
         <li><a href="log-masuk.html" class="btn-log">Log Masuk AJK</a></li>
       </ul>
@@ -367,6 +367,22 @@ footer a:hover{color:#fff}
       </div>
     </div>
   </div>
+
+  <!-- INFAQ -->
+  <section id="infaq" style="padding:0 0 26px;margin-top:-38px;position:relative;z-index:5">
+    <div class="bekas">
+      <div class="panel infaq-kad">
+        <div class="infaq-qr" id="infaqQr"><div class="infaq-kosong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.6c0 5.6-7.5 10.2-7.5 10.2z"/></svg></div></div>
+        <div class="infaq-teks">
+          <span class="label" style="color:#5f8a12;font-weight:700;font-size:.8rem;letter-spacing:2px;text-transform:uppercase">Infaq &amp; Sumbangan</span>
+          <h2 style="color:var(--hijau);margin:4px 0 8px">Sumbang untuk Surau Al-Insyirah</h2>
+          <p style="color:var(--teks-lembut)" id="infaqNota">Imbas kod QR atau salurkan sumbangan ke akaun surau.</p>
+          <div class="infaq-akaun" id="infaqAkaun"></div>
+          <a class="btn btn-hijau" href="infaq.html" style="margin-top:12px">Lihat butiran infaq</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- STATISTIK & KUTIPAN -->
   <div class="statistik">
@@ -439,22 +455,6 @@ footer a:hover{color:#fff}
     </div>
   </section>
 
-
-  <!-- INFAQ -->
-  <section id="infaq" class="latar-hijau-cair" style="padding:40px 0">
-    <div class="bekas">
-      <div class="panel infaq-kad">
-        <div class="infaq-qr" id="infaqQr"><div class="infaq-kosong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.6c0 5.6-7.5 10.2-7.5 10.2z"/></svg></div></div>
-        <div class="infaq-teks">
-          <span class="label" style="color:#5f8a12;font-weight:700;font-size:.8rem;letter-spacing:2px;text-transform:uppercase">Infaq &amp; Sumbangan</span>
-          <h2 style="color:var(--hijau);margin:4px 0 8px">Sumbang untuk Surau Al-Insyirah</h2>
-          <p style="color:var(--teks-lembut)" id="infaqNota">Imbas kod QR atau salurkan sumbangan ke akaun surau.</p>
-          <div class="infaq-akaun" id="infaqAkaun"></div>
-          <a class="btn btn-hijau" href="infaq.html" style="margin-top:12px">Lihat butiran infaq</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- HUBUNGI -->
   <section id="hubungi">
