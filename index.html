@@ -333,7 +333,8 @@ footer a:hover{color:#fff}
 
       <aside class="kad-solat" aria-label="Waktu solat">
         <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-8a8 8 0 0 1 16 0v8"/><path d="M12 5V2M10.5 3.5h3"/><path d="M9 21v-4a3 3 0 0 1 6 0v4M2 21h20"/></svg></span> Waktu Solat <span class="lencana" id="zonSolat"></span></h3>
-        <div class="tarikh" id="tarikhHari">—</div>
+        <div class="tarikh" id="tarikhHari" style="margin-bottom:0">—</div>
+        <div class="tarikh" id="tarikhHijrah" style="margin:0 0 12px;color:var(--hijau);font-weight:600"></div>
         <div class="jam" id="jamSemasa">-</div>
         <ul class="senarai-solat" id="senaraiSolat">
           <li data-m="" data-k="subuh"><span>Subuh</span><b>-</b></li>
@@ -574,6 +575,17 @@ footer a:hover{color:#fff}
     var s = new Date();
     document.getElementById('jamSemasa').textContent = jam12(s.getHours(), s.getMinutes()).replace(' ', ':'+dua(s.getSeconds())+' ');
     document.getElementById('tarikhHari').textContent = hari[s.getDay()]+', '+s.getDate()+' '+bulan[s.getMonth()]+' '+s.getFullYear();
+    // Tarikh Hijrah (kiraan awam; hari baharu bermula selepas Maghrib; laras +/-1 jika berbeza dengan kalendar JAKIM)
+    try{
+      var LARAS_HIJRAH = 0, BLN_H=['Muharram','Safar','Rabiulawal','Rabiulakhir','Jamadilawal','Jamadilakhir','Rejab','Syaaban','Ramadan','Syawal','Zulkaedah','Zulhijjah'];
+      var mg = document.querySelector('#senaraiSolat li[data-k="maghrib"]'), mgm = mg && mg.getAttribute('data-m');
+      var tt = new Date(s.getFullYear(), s.getMonth(), s.getDate(), 12);
+      if(mgm){ var q=mgm.split(':'); if(s.getHours()*60+s.getMinutes() >= (+q[0])*60+(+q[1])) LARAS_HIJRAH += 1; }
+      tt.setDate(tt.getDate()+LARAS_HIJRAH);
+      var hp = new Intl.DateTimeFormat('en-u-ca-islamic-civil-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(tt), hv={};
+      hp.forEach(function(x){ hv[x.type]=parseInt(x.value,10); });
+      document.getElementById('tarikhHijrah').textContent = hv.day+' '+BLN_H[hv.month-1]+' '+hv.year+'H';
+    }catch(e){}
     // Serlahkan waktu solat seterusnya
     var kini = s.getHours()*60 + s.getMinutes();
     var items = document.querySelectorAll('#senaraiSolat li');
