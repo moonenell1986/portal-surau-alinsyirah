@@ -147,6 +147,7 @@ section{padding:64px 0}
 
 /* Proses */
 .latar-hijau-cair{background:var(--hijau-cair)}
+.kisi-2x2{align-items:stretch}.kisi-2x2>#panelAktiviti{align-self:start}.kisi-2x2>.panel{min-width:0}.kisi-2x2 .carta-mobil .pratonton{max-height:330px}@media (max-width:700px){.kisi-2x2 .carta-mobil .pratonton{max-height:380px}}
 .cara-kolum{min-width:0}.cara-kolum .tajuk-seksyen h2::after,.cara-kolum .tajuk-seksyen::after{margin-left:0!important;margin-right:auto!important;left:0!important;transform:none!important}.cara-kolum .tajuk-seksyen{text-align:left;margin-bottom:16px}.cara-kolum .tajuk-seksyen h2{font-size:1.45rem}.cara-kolum .langkah.tegak{grid-template-columns:1fr;row-gap:22px;margin-top:6px}.cara-kolum .langkah.tegak>div{padding:14px 18px}.cara-kolum .langkah.tegak p{font-size:.86rem}
 .sek-dua{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:28px;align-items:stretch}
 .lajur-kiri{min-width:0}
@@ -315,7 +316,7 @@ footer a:hover{color:#fff}
         <li><a href="#laman-utama" class="aktif">Laman Utama</a></li>
         <li><a href="#pengumuman">Pengumuman</a></li>
         <li><a href="#kutipan">Kutipan</a></li>
-        <li><a href="#komuniti">Carta Organisasi</a></li>
+        <li><a href="#panelCarta">Carta Organisasi</a></li>
         <li><a href="#proses">Cara Mendaftar</a></li>
         <li><a href="#infaq">Infaq</a></li>
         <li><a href="#hubungi">Hubungi</a></li>
@@ -399,8 +400,21 @@ footer a:hover{color:#fff}
         <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h2l8 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg></span> Pengumuman</h3>
         <div id="senaraiPengumuman"></div>
       </div>
-      <div class="dua-lajur dua-sama">
-<aside class="cara-kolum" id="proses" aria-label="Cara menjadi ahli kariah">
+      <div class="dua-lajur dua-sama kisi-2x2">
+        <div class="panel" id="panelCarta">
+          <div class="carta-kepala" role="img" aria-label="Kepala surat Surau Al-Insyirah, Jalan Batu Nilam 34, Bandar Bukit Tinggi 2, 41200 Klang"></div>
+          <div class="carta-tajuk">
+            <h3 style="justify-content:center;text-align:center;margin-bottom:4px">Carta Organisasi Surau Al-Insyirah Bandar Bukit Tinggi 2 Klang Selangor</h3>
+            <p style="text-align:center;font-weight:800;color:var(--hijau);font-size:1.05rem;margin:0 0 22px;letter-spacing:.5px">SESI 2027-2031</p>
+          </div>
+          <div class="carta-jk" id="cartaJk"><p class="nota-kecil" style="text-align:center">Memuatkan...</p></div>
+          <div class="carta-mobil" id="cartaMobil"></div>
+        </div>
+        <div class="panel">
+          <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/></svg></span> Ceramah</h3>
+          <div id="senaraiCeramah"><p class="nota-kecil">Memuatkan...</p></div>
+        </div>
+        <aside class="cara-kolum" id="proses" aria-label="Cara menjadi ahli kariah">
           <div class="tajuk-seksyen">
             <span class="label">Mudah &amp; Teratur</span>
             <h2>Cara Menjadi Ahli Kariah</h2>
@@ -412,41 +426,14 @@ footer a:hover{color:#fff}
             <div><h4>Semak Status</h4><p>Semak dengan No. MyKad dan No. telefon pada bila-bila masa.</p></div>
           </div>
         </aside>
-        <div style="display:grid;gap:18px;align-content:start;min-width:0">
-        <div class="panel">
-          <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/></svg></span> Ceramah</h3>
-          <div id="senaraiCeramah"><p class="nota-kecil">Memuatkan...</p></div>
-        </div>
         <div class="panel" id="panelAktiviti">
           <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span> Aktiviti</h3>
           <div id="senaraiAktiviti"><p class="nota-kecil">Memuatkan...</p></div>
         </div>
-        </div>
       </div>
     </div>
   </section>
 
-
-  <section id="komuniti">
-    <div class="bekas">
-      <div class="tajuk-seksyen">
-        <span class="label">Maklumat Surau</span>
-        <h2>Carta Organisasi</h2>
-        <p>Maklumat dikemas kini oleh AJK surau.</p>
-      </div>
-      <div style="max-width:880px;margin:0 auto">
-        <div class="panel" id="panelCarta">
-          <div class="carta-kepala" role="img" aria-label="Kepala surat Surau Al-Insyirah, Jalan Batu Nilam 34, Bandar Bukit Tinggi 2, 41200 Klang"></div>
-          <div class="carta-tajuk">
-            <h3 style="justify-content:center;text-align:center;margin-bottom:4px">Carta Organisasi Surau Al-Insyirah Bandar Bukit Tinggi 2 Klang Selangor</h3>
-            <p style="text-align:center;font-weight:800;color:var(--hijau);font-size:1.05rem;margin:0 0 22px;letter-spacing:.5px">SESI 2027-2031</p>
-          </div>
-          <div class="carta-jk" id="cartaJk"><p class="nota-kecil" style="text-align:center">Memuatkan...</p></div>
-          <div class="carta-mobil" id="cartaMobil"></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- INFAQ -->
   <section id="infaq" class="latar-hijau-cair" style="padding:40px 0">
@@ -505,7 +492,7 @@ footer a:hover{color:#fff}
         <ul>
             <li><a href="#pengumuman">Pengumuman</a></li>
         <li><a href="#kutipan">Kutipan</a></li>
-        <li><a href="#komuniti">Carta Organisasi</a></li>
+        <li><a href="#panelCarta">Carta Organisasi</a></li>
         <li><a href="#infaq">Infaq</a></li>
           <li><a href="#proses">Cara Mendaftar</a></li>
           <li><a href="#hubungi">Hubungi</a></li>
