@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kandungan Laman | Surau Al-Insyirah</title>
-<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Surau Al-Insyirah"><meta name="mobile-web-app-capable" content="yes">
 <meta name="robots" content="noindex">
 <style>
 :root{--hijau-tua:#06504b;--hijau:#00857b;--hijau-cair:#e6f5f3;--emas:#8dc63f;--emas-cair:#eaf5d6;--latar:#f4f9f8;--teks:#1b2b24;--lembut:#5a6b63;--garis:#d5e8e5;--merah:#a12a2a;--merah-cair:#fbeaea}
@@ -201,10 +201,10 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
         <div id="senaraiFoto" style="margin-top:12px"></div>
       </div>
       <div class="kad">
-        <h2 id="pTajuk">Tambah pengumuman / ceramah</h2>
+        <h2 id="pTajuk">Tambah ceramah / aktiviti / pengumuman</h2>
         <form id="fP" autocomplete="off">
           <div class="baris">
-            <div><label for="pJenis">Jenis</label><select id="pJenis"><option value="ceramah">Ceramah</option><option value="aktiviti">Aktiviti</option><option value="pengumuman">Pengumuman</option></select></div>
+            <div><label for="pJenis">Terbitkan sebagai</label><select id="pJenis"><option value="ceramah">Ceramah (kad Ceramah)</option><option value="aktiviti">Aktiviti (kad Aktiviti)</option><option value="pengumuman">Pengumuman (kad Pengumuman)</option></select></div>
             <div><label for="pTajukIn">Tajuk</label><input id="pTajukIn" maxlength="150" required></div>
             <div><label for="pUlang">Berulang?</label><select id="pUlang"><option value="tiada">Tidak, sekali sahaja</option><option value="bulanan">Setiap bulan (cth: Sabtu minggu pertama)</option><option value="mingguan">Setiap minggu</option></select></div>
             <div id="wMinggu" class="sembunyi"><label for="pMinggu">Minggu ke-</label><select id="pMinggu"><option value="1">Minggu pertama</option><option value="2">Minggu kedua</option><option value="3">Minggu ketiga</option><option value="4">Minggu keempat</option><option value="5">Minggu kelima</option></select></div>
@@ -212,7 +212,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
             <div id="wHingga" class="sembunyi"><label for="pHingga">Berhenti pada (pilihan)</label><input id="pHingga" type="date"></div>
             <div><label for="pTarikh" id="lTarikh">Tarikh (kosong = tiada tarikh)</label><input id="pTarikh" type="date"></div>
             <div><label for="pMasa">Masa</label><input id="pMasa" maxlength="40" placeholder="Lepas Maghrib / 8.30 malam"></div>
-            <div><label for="pPenceramah">Penceramah</label><input id="pPenceramah" maxlength="120"></div>
+            <div><label for="pPenceramah" id="lPenceramah">Penceramah</label><input id="pPenceramah" maxlength="120"></div>
             <div style="display:none"><label for="pTempat">Tempat</label><input id="pTempat" maxlength="120" placeholder="Surau Al-Insyirah"></div>
             <div><label for="pPapar">Papar di laman utama</label><select id="pPapar"><option value="1">Ya</option><option value="0">Tidak</option></select></div>
           </div>
@@ -589,6 +589,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
   var kEdit = null, kData = [];
   function rm(n){ return 'RM '+Number(n).toLocaleString('ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2}); }
   function tarMY(t){ var p=String(t).split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+  $('pJenis').addEventListener('change', function(){ $('lPenceramah').textContent = this.value==='ceramah' ? 'Penceramah' : (this.value==='aktiviti' ? 'Penganjur / pengisi (pilihan)' : 'Nama berkaitan (pilihan)'); });
   $('kJenis').addEventListener('change', function(){ if(!kEdit && !$('kTajukIn').value) $('kTajukIn').placeholder = this.value==='jumaat' ? 'Kutipan Jumaat' : 'Kutipan Hari Raya Aidilfitri'; });
   function resetK(){ kEdit=null; $('fK').reset(); $('kTajuk').textContent='Tambah kutipan'; $('btnKBatal').classList.add('sembunyi'); }
   function paparK(){

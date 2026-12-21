@@ -381,9 +381,15 @@ footer a:hover{color:#fff}
           <h4 style="color:var(--hijau-tua);font-size:.95rem;margin-top:14px">Kutipan Hari Raya</h4>
           <ul class="jadual-aktiviti" id="senaraiRaya"><li><span>Memuatkan...</span></li></ul>
         </div>
+        <div style="display:grid;gap:18px;align-content:start;min-width:0">
         <div class="panel">
-          <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/></svg></span> Ceramah &amp; Aktiviti</h3>
+          <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/></svg></span> Ceramah</h3>
           <div id="senaraiCeramah"><p class="nota-kecil">Memuatkan...</p></div>
+        </div>
+        <div class="panel" id="panelAktiviti">
+          <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span> Aktiviti</h3>
+          <div id="senaraiAktiviti"><p class="nota-kecil">Memuatkan...</p></div>
+        </div>
         </div>
       </div>
     </div>
@@ -852,7 +858,8 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
       }
       var a = r.data || [];
       var pgm=a.filter(function(x){return x.jenis==='pengumuman';}); lukis('senaraiPengumuman', pgm, ''); document.getElementById('panelPengumuman').style.display = pgm.length ? '' : 'none';
-      lukis('senaraiCeramah', a.filter(function(x){return x.jenis!=='pengumuman';}), 'Tiada ceramah atau aktiviti dijadualkan.');
+      lukis('senaraiCeramah', a.filter(function(x){return x.jenis==='ceramah';}), 'Tiada ceramah dijadualkan.');
+      lukis('senaraiAktiviti', a.filter(function(x){return x.jenis==='aktiviti';}), 'Tiada aktiviti dijadualkan.');
       if(document.querySelector('img.foto-p')){
         kl.rpc('foto_penceramah_awam').then(function(f){
           var m = f.data; if(f.error || !m || typeof m!=='object') return;
