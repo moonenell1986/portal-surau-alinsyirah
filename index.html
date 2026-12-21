@@ -97,7 +97,8 @@ nav a:hover,nav a.aktif{background:rgba(255,255,255,.1);color:var(--putih)}
 
 /* Statistik */
 .statistik{margin-top:-38px;position:relative;z-index:5}
-.statistik{padding-bottom:30px}.susun-stat{display:grid;gap:16px;align-content:start}.baris-stat{align-items:start}.baris-stat .panel{min-width:0}
+.statistik{padding-bottom:30px}.kad-jumlah{background:linear-gradient(135deg,#06504b,#00857b);color:#fff;border-radius:14px;padding:14px 16px;margin:2px 0 14px;display:flex;flex-direction:column;gap:2px}.kad-jumlah span{font-size:.8rem;opacity:.9}.kad-jumlah b{font-size:1.6rem;color:#cdeaa0;font-variant-numeric:tabular-nums}
+.susun-stat{display:grid;gap:16px;align-content:start}.baris-stat{align-items:start}.baris-stat .panel{min-width:0}
 .grid-stat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .kad-stat{background:var(--putih);border-radius:var(--jejari);padding:20px;box-shadow:var(--bayang);display:flex;align-items:center;gap:14px;border-left:4px solid var(--emas)}
 .ikon-stat{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--hijau-tua),var(--hijau));color:#fff;display:grid;place-items:center;flex:none}
@@ -374,9 +375,11 @@ footer a:hover{color:#fff}
       <div class="kad-stat"><div class="ikon-stat"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.5.2 4.5 2 4.5 5"/></svg></div><div><b id="stAhli">-</b><span>Ahli Kariah Aktif</span></div></div>
       <div class="kad-stat"><div class="ikon-stat"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.8"/><path d="M3 20c0-3.8 3.1-6.2 7-6.2"/><path d="M18 14v6M15 17h6"/></svg></div><div><b id="stBaru">-</b><span>Ahli Baharu Bulan Ini</span></div></div>
       <div class="kad-stat"><div class="ikon-stat"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12"/><path d="M7 3c0 5 3 6 5 9-2 3-5 4-5 9M17 3c0 5-3 6-5 9 2 3 5 4 5 9"/></svg></div><div><b id="stMenunggu">-</b><span>Permohonan Menunggu</span></div></div>
+      <div class="kad-stat"><div class="ikon-stat"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.8"/><path d="M3 20c0-3.8 3.1-6.2 7-6.2"/><path d="M15 17h6"/></svg></div><div><b id="stTidakAktif">-</b><span>Ahli Tidak Aktif</span></div></div>
       </div>
       <div class="panel" id="kutipan">
           <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h11v4"/><path d="M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor"/></svg></span> Kutipan</h3>
+          <div class="kad-jumlah"><span id="jumBulanLabel">Jumlah kutipan Jumaat bulan ini</span><b id="jumBulanIni">RM -</b></div>
           <p class="nota-kecil" id="jumlahJumaat" style="margin:0 0 6px"></p>
           <h4 style="color:var(--hijau-tua);font-size:.95rem">Kutipan Jumaat</h4>
           <select class="pilih-bulan" id="pilihBulan" aria-label="Pilih bulan"></select>
@@ -833,6 +836,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
       bulanAda[kiniK] = 1;
       Object.keys(bulanAda).sort().reverse().forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=BLN[+k.slice(5)-1]+' '+k.slice(0,4); pb.appendChild(o); });
       pb.value = kiniK;
+      (function(){ var jb=0; Object.keys(peta).forEach(function(t){ if(t.slice(0,7)===kiniK) jb+=peta[t]; }); document.getElementById('jumBulanIni').textContent=rm(jb); document.getElementById('jumBulanLabel').textContent='Jumlah kutipan Jumaat bulan ini ('+BLN[kini.getMonth()]+' '+kini.getFullYear()+')'; })();
       function lukis(){
         var k = pb.value, th = +k.slice(0,4), bl = +k.slice(5)-1, hari = new Date(th, bl+1, 0).getDate(), n = 0, jum = 0, dipakai = {};
         kt.textContent='';
@@ -935,6 +939,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
       document.getElementById('stAhli').textContent = d.ahli_aktif;
       document.getElementById('stBaru').textContent = d.baru_bulan_ini;
       document.getElementById('stMenunggu').textContent = d.menunggu;
+      if(d.ahli_tidak_aktif!==undefined) document.getElementById('stTidakAktif').textContent = d.ahli_tidak_aktif;
     });
   }
 
