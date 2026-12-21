@@ -426,7 +426,7 @@ footer a:hover{color:#fff}
               <div class="carta-kepala" role="img" aria-label="Kepala surat Surau Al-Insyirah, Jalan Batu Nilam 34, Bandar Bukit Tinggi 2, 41200 Klang"></div>
               <div class="carta-tajuk">
                 <h3 style="justify-content:center;text-align:center;margin-bottom:4px">Carta Organisasi Surau Al-Insyirah Bandar Bukit Tinggi 2 Klang Selangor</h3>
-                <p style="text-align:center;font-weight:800;color:var(--hijau);font-size:1.05rem;margin:0 0 22px;letter-spacing:.5px">Sesi 2027-2031</p>
+                <p style="text-align:center;font-weight:800;color:var(--hijau);font-size:1.05rem;margin:0 0 22px;letter-spacing:.5px">SESI 2027-2031</p>
               </div>
               <div class="carta-jk" id="cartaJk"><p class="nota-kecil" style="text-align:center">Memuatkan...</p></div>
               <div class="carta-mobil" id="cartaMobil"></div>
@@ -684,13 +684,14 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
     opt = opt || {}; var FOTO = opt.foto || {};
     var G = kumpulCarta(a);
     var adaFoto = a.some(function(x){ return x.id && FOTO[x.id]; });
-    var W=2481, H=3508, Y_MULA=790, Y_AKHIR=3370, BH = adaFoto ? 168 : 150, GY=22, GX=34, LG=30, GG=58, MAXC=4, FS=adaFoto?124:0;
+    var W=2481, H=3508, Y_MULA=790, Y_AKHIR=3370, BH = adaFoto ? 178 : 150, GY=22, GX=34, LG=30, GG=58, MAXC=4, FS=adaFoto?124:0;
     function lebar(g){ return g.gaya==='pimpinan' ? 820 : 560; }
     G.forEach(function(gr){ var out=[]; gr.baris.forEach(function(br){ for(var i=0;i<br.length;i+=MAXC) out.push(br.slice(i,i+MAXC)); }); gr.baris2=out; });
     function tgBaris(br){ var h=1; br.forEach(function(c){ h=Math.max(h,c.length); }); return h*BH+(h-1)*GY; }
     function tgGroup(gr){ var h=0; gr.baris2.forEach(function(br,i){ h+=tgBaris(br)+(i?LG:0); }); return h; }
     var cv=document.createElement('canvas'); cv.width=W; cv.height=H; var g=cv.getContext('2d');
     function rr(x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+    function seta(x,y1,y2){ g.fillStyle='#2b6aa3'; g.fillRect(x-2,y1,4,Math.max(0,y2-y1-14)); g.beginPath(); g.moveTo(x-11,y2-16); g.lineTo(x+11,y2-16); g.lineTo(x,y2-2); g.closePath(); g.fill(); }
     function saiz(f){ return parseInt(f.match(/(\d+)px/)[1],10); }
     function bungkus(t,maxw,font,maks){
       var sz=saiz(font);
@@ -710,15 +711,15 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
       var latar=R[0], IMG={}; ids.forEach(function(k,i){ IMG[k]=R[i+1]; });
       g.fillStyle='#fff'; g.fillRect(0,0,W,H);
       if(latar) g.drawImage(latar,0,0,W,H); else { g.fillStyle='#06504b'; g.fillRect(0,0,W,40); g.fillStyle='#8dc63f'; g.fillRect(0,40,W,12); }
-      teks('CARTA ORGANISASI SURAU AL-INSYIRAH',W/2,570,W-240,'800 78px sans-serif','#06504b');
-      teks('BANDAR BUKIT TINGGI 2 KLANG SELANGOR',W/2,658,W-240,'700 56px sans-serif','#00857b');
-      teks('Sesi 2027-2031',W/2,740,W-240,'700 52px sans-serif','#06504b');
+      teks('CARTA ORGANISASI SURAU AL-INSYIRAH',W/2,570,W-240,'800 78px sans-serif','#1f4e79');
+      teks('BANDAR BUKIT TINGGI 2 KLANG SELANGOR',W/2,658,W-240,'700 56px sans-serif','#4f8a1f');
+      teks('SESI 2027-2031',W/2,740,W-240,'800 56px sans-serif','#1f4e79');
       var ch=0; G.forEach(function(gr,i){ ch+=tgGroup(gr)+(i?GG:0); });
       var sk=Math.min(1,(Y_AKHIR-Y_MULA)/ch), y=Y_MULA;
       g.save(); g.translate(W/2,Y_MULA); g.scale(sk,sk); g.translate(-W/2,-Y_MULA);
       G.forEach(function(gr,gi){
         var BW=lebar(gr);
-        if(gi>0){ g.fillStyle='#b9d7d2'; g.fillRect(W/2-2,y-GG,4,GG); y+=0; }
+        if(gi>0){ seta(W/2,y-GG,y); }
         gr.baris2.forEach(function(br,bi){
           if(bi>0) y+=LG;
           var n=br.length, tw=n*BW+(n-1)*GX, x0=(W-tw)/2;
@@ -726,29 +727,34 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
             var cx=x0+ci*(BW+GX)+BW/2;
             col.forEach(function(o,k){
               var by=y+k*(BH+GY), bx=cx-BW/2, kls=o.kls||'', kosong=/kosong/.test(kls), utama=false, kedua=/kedua/.test(kls), kecil=/kecil/.test(kls);
-              var fill = utama?'#06504b' : kosong?'#f7fafa' : kecil?'#e6f5f3' : '#fff';
-              g.save(); if(!kosong){ g.shadowColor='rgba(6,80,75,.20)'; g.shadowBlur=16; g.shadowOffsetY=5; }
-              rr(bx,by,BW,BH,22); g.fillStyle=fill; g.fill(); g.restore();
-              rr(bx,by,BW,BH,22); g.lineWidth=3; g.strokeStyle = kosong?'#b9cfcb':'#d5e8e5'; if(kosong) g.setLineDash([16,10]); g.stroke(); g.setLineDash([]);
-              if(!kosong){ g.fillStyle = (utama||kedua)?'#8dc63f':'#00857b'; g.fillRect(bx+22,by,BW-44,9); }
-              var tx0 = bx, tw2 = BW;
+              var pad=12, ih=BH-2*pad, fx=bx+pad, hj=Math.round(ih*0.38);
+              g.save(); if(!kosong){ g.shadowColor='rgba(20,70,110,.20)'; g.shadowBlur=24; g.shadowOffsetY=8; }
+              rr(bx,by,BW,BH,26); g.fillStyle='#fff'; g.fill(); g.restore();
+              rr(bx,by,BW,BH,26); g.lineWidth=3; g.strokeStyle = kosong?'#b9c8cf':'#e3edf3'; if(kosong) g.setLineDash([16,10]); g.stroke(); g.setLineDash([]);
               if(adaFoto){
-                var r=FS/2, px=bx+22+r, py=by+BH/2+3;
-                g.save(); g.beginPath(); g.arc(px,py,r,0,Math.PI*2); g.closePath(); g.clip();
-                var im=IMG[o.x.id];
-                if(im){ var s=Math.max(FS/im.naturalWidth,FS/im.naturalHeight), dw=im.naturalWidth*s, dh=im.naturalHeight*s; g.drawImage(im,px-dw/2,py-dh/2,dw,dh); }
-                else { g.fillStyle = utama?'#0a6e66':'#e6f5f3'; g.fillRect(px-r,py-r,FS,FS); g.fillStyle = utama?'#8dc63f':'#9cc9c4'; g.beginPath(); g.arc(px,py-r*0.22,r*0.3,0,Math.PI*2); g.fill(); g.beginPath(); g.ellipse(px,py+r*0.78,r*0.62,r*0.5,0,0,Math.PI*2); g.fill(); }
+                var im=IMG[o.x.id], px=bx+pad, py=by+pad;
+                g.save(); rr(px,py,ih,ih,18); g.clip();
+                if(im){ var sc=Math.max(ih/im.naturalWidth,ih/im.naturalHeight), dw=im.naturalWidth*sc, dh=im.naturalHeight*sc; g.drawImage(im,px+ih/2-dw/2,py+ih/2-dh*0.46,dw,dh); }
+                else { var gf=g.createLinearGradient(px,py,px,py+ih); gf.addColorStop(0,'#e4eef5'); gf.addColorStop(1,'#c3d6e4'); g.fillStyle=gf; g.fillRect(px,py,ih,ih); g.fillStyle='#8fb0c7'; g.beginPath(); g.arc(px+ih/2,py+ih*0.38,ih*0.17,0,Math.PI*2); g.fill(); g.beginPath(); g.ellipse(px+ih/2,py+ih*0.92,ih*0.32,ih*0.26,0,0,Math.PI*2); g.fill(); }
                 g.restore();
-                g.beginPath(); g.arc(px,py,r,0,Math.PI*2); g.lineWidth=4; g.strokeStyle = utama?'#8dc63f':'#00857b'; g.stroke();
-                tx0 = bx+22+FS+10; tw2 = BW-(22+FS+10);
+                rr(px,py,ih,ih,18); g.lineWidth=3; g.strokeStyle='#2b6aa3'; g.stroke();
+                fx = px+ih+12;
               }
-              var cxt = tx0+tw2/2, mw = tw2-40;
-              teks(String(o.x.jawatan).toUpperCase(),cxt,by+52,mw,'700 29px sans-serif', utama?'#cdeaa0': kosong?'#7a9a96':'#00857b');
-              var nm = bungkus(o.x.nama, mw, (kosong?'italic 600 ':'800 ')+'40px sans-serif', 2);
-              g.font=(kosong?'italic 600 ':'800 ')+nm.sz+'px sans-serif'; g.fillStyle = utama?'#fff' : kosong?'#7a9a96':'#06504b'; g.textAlign='center';
-              var lh=nm.sz*1.2, tot=nm.baris.length*lh, y0=by+62+(BH-62-tot)/2+nm.sz*0.88;
-              nm.baris.forEach(function(s,si){ g.fillText(s,cxt,y0+si*lh); });
-              if(k>0){ g.fillStyle='#b9d7d2'; g.fillRect(cx-2,by-GY,4,GY); }
+              var bw2=bx+BW-pad-fx;
+              g.save(); rr(fx,by+pad,bw2,ih,16); g.clip();
+              var g1=g.createLinearGradient(0,by+pad,0,by+pad+hj), g2=g.createLinearGradient(0,by+pad+hj,0,by+pad+ih);
+              if(kosong){ g1.addColorStop(0,'#c9d3d8'); g1.addColorStop(1,'#b7c4cb'); g2.addColorStop(0,'#dde5e9'); g2.addColorStop(1,'#cfd9de'); }
+              else { g1.addColorStop(0,'#3cc07a'); g1.addColorStop(1,'#1fa161'); g2.addColorStop(0,'#3f8ccc'); g2.addColorStop(1,'#2a67a3'); }
+              g.fillStyle=g1; g.fillRect(fx,by+pad,bw2,hj); g.fillStyle=g2; g.fillRect(fx,by+pad+hj,bw2,ih-hj);
+              g.restore();
+              var cxt=fx+bw2/2, mw=bw2-30;
+              g.textBaseline='alphabetic';
+              teks(String(o.x.jawatan).toUpperCase(),cxt,by+pad+hj/2+10,mw,'800 28px sans-serif','#fff');
+              var nm = bungkus(String(o.x.nama).toUpperCase(), mw, (kosong?'italic 700 ':'800 ')+'36px sans-serif', 2);
+              g.font=(kosong?'italic 700 ':'800 ')+nm.sz+'px sans-serif'; g.fillStyle=kosong?'#5d727c':'#fff'; g.textAlign='center';
+              var lh=nm.sz*1.2, tot=nm.baris.length*lh, y0=by+pad+hj+(ih-hj-tot)/2+nm.sz*0.88;
+              nm.baris.forEach(function(s2,si){ g.fillText(s2,cxt,y0+si*lh); });
+              if(k>0){ seta(cx,by-GY,by); }
             });
           });
           y += tgBaris(br);
