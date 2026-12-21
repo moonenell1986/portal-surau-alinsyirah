@@ -77,6 +77,14 @@ nav a:hover,nav a.aktif{background:rgba(255,255,255,.1);color:var(--putih)}
 .btn-hijau{background:var(--hijau);color:#fff}
 .btn-hijau:hover{background:var(--hijau-sederhana)}
 
+.lajur-solat{display:grid;gap:12px;align-content:start;min-width:0}
+.kad-ramadan{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#06504b,#00857b);color:#fff;border-radius:14px;padding:10px 16px;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.kad-ramadan .ik-r{font-size:1.5rem;color:var(--emas)}
+.kad-ramadan b{display:block;font-size:.92rem;line-height:1.2}
+.kad-ramadan small{display:block;font-size:.74rem;opacity:.85}
+.kad-ramadan .rm-hari{margin-left:auto;text-align:center;line-height:1}
+.kad-ramadan .rm-hari strong{display:block;font-size:1.7rem;color:var(--emas);font-variant-numeric:tabular-nums}
+.kad-ramadan .rm-hari span{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;opacity:.9}
 .kad-solat{background:rgba(255,255,255,.97);color:var(--teks);border-radius:18px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.28);border-top:5px solid var(--emas)}
 .kad-solat h3{color:var(--hijau);font-size:1.05rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .kad-solat .tarikh{font-size:.82rem;color:var(--teks-lembut);margin:2px 0 12px}
@@ -331,6 +339,12 @@ footer a:hover{color:#fff}
         
       </div>
 
+      <div class="lajur-solat">
+      <div class="kad-ramadan" id="kadRamadan" aria-live="polite">
+        <span class="ik-r" aria-hidden="true">&#9790;</span>
+        <div><b id="rmTajuk">Menanti Ramadan</b><small id="rmKecil"></small></div>
+        <div class="rm-hari"><strong id="rmHari">–</strong><span>hari</span></div>
+      </div>
       <aside class="kad-solat" aria-label="Waktu solat">
         <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-8a8 8 0 0 1 16 0v8"/><path d="M12 5V2M10.5 3.5h3"/><path d="M9 21v-4a3 3 0 0 1 6 0v4M2 21h20"/></svg></span> Waktu Solat <span class="lencana" id="zonSolat"></span></h3>
         <div class="tarikh" id="tarikhHari" style="margin-bottom:0">—</div>
@@ -346,6 +360,7 @@ footer a:hover{color:#fff}
         </ul>
         <p class="nota-kecil" id="notaSolat">Memuatkan waktu solat...</p>
       </aside>
+      </div>
     </div>
   </div>
 
@@ -600,6 +615,17 @@ footer a:hover{color:#fff}
     });
     if(!jumpa){ items[0].classList.add('seterusnya'); }
   }
+  // Kiraan detik Ramadan (anggaran; kemas kini tarikh apabila JAKIM mengumumkan)
+  (function(){
+    var RAMADAN = {tahun:'1448H', tarikh:new Date(2027,1,8)};  // 1 Ramadan 1448H ~ 8 Feb 2027
+    function kira(){
+      var n=new Date(), a=new Date(n.getFullYear(),n.getMonth(),n.getDate()), h=Math.round((RAMADAN.tarikh-a)/86400000);
+      var k=document.getElementById('kadRamadan'); if(!k) return;
+      if(h>0){ document.getElementById('rmTajuk').textContent='Ramadan '+RAMADAN.tahun+' bakal tiba'; document.getElementById('rmKecil').textContent='Anggaran 1 Ramadan: '+RAMADAN.tarikh.getDate()+' Feb '+RAMADAN.tarikh.getFullYear(); document.getElementById('rmHari').textContent=h; k.style.display=''; }
+      else k.style.display='none'; /* auto sembunyi apabila tiba 1 Ramadan */
+    }
+    kira(); setInterval(kira,3600000);
+  })();
   kemasJam(); setInterval(kemasJam, 1000);
 
 
