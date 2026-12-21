@@ -97,6 +97,7 @@ nav a:hover,nav a.aktif{background:rgba(255,255,255,.1);color:var(--putih)}
 
 /* Statistik */
 .statistik{margin-top:-38px;position:relative;z-index:5}
+.statistik{padding-bottom:30px}.susun-stat{display:grid;gap:16px;align-content:start}.baris-stat{align-items:start}.baris-stat .panel{min-width:0}
 .grid-stat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .kad-stat{background:var(--putih);border-radius:var(--jejari);padding:20px;box-shadow:var(--bayang);display:flex;align-items:center;gap:14px;border-left:4px solid var(--emas)}
 .ikon-stat{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--hijau-tua),var(--hijau));color:#fff;display:grid;place-items:center;flex:none}
@@ -313,7 +314,7 @@ footer a:hover{color:#fff}
         <li><a href="#laman-utama" class="aktif">Laman Utama</a></li>
         <li><a href="#pengumuman">Pengumuman</a></li>
         <li><a href="#kutipan">Kutipan</a></li>
-        <li><a href="#komuniti">Carta Organisasi</a></li>
+        <li><a href="#panelCarta">Carta Organisasi</a></li>
         <li><a href="#proses">Cara Mendaftar</a></li>
         <li><a href="#infaq">Infaq</a></li>
         <li><a href="#hubungi">Hubungi</a></li>
@@ -364,30 +365,15 @@ footer a:hover{color:#fff}
     </div>
   </div>
 
-  <!-- STATISTIK -->
+  <!-- STATISTIK & KUTIPAN -->
   <div class="statistik">
-    <div class="bekas grid-stat">
+    <div class="bekas dua-lajur dua-sama baris-stat">
+      <div class="susun-stat">
       <div class="kad-stat"><div class="ikon-stat"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.5.2 4.5 2 4.5 5"/></svg></div><div><b id="stAhli">-</b><span>Ahli Kariah Aktif</span></div></div>
       <div class="kad-stat"><div class="ikon-stat"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.8"/><path d="M3 20c0-3.8 3.1-6.2 7-6.2"/><path d="M18 14v6M15 17h6"/></svg></div><div><b id="stBaru">-</b><span>Ahli Baharu Bulan Ini</span></div></div>
       <div class="kad-stat"><div class="ikon-stat"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12"/><path d="M7 3c0 5 3 6 5 9-2 3-5 4-5 9M17 3c0 5-3 6-5 9 2 3 5 4 5 9"/></svg></div><div><b id="stMenunggu">-</b><span>Permohonan Menunggu</span></div></div>
-      <div class="kad-stat"><div class="ikon-stat"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></div><div><b id="stKutipan">-</b><span>Kutipan Jumaat Tahun Ini</span></div></div>
-    </div>
-  </div>
-
-  <!-- PENGUMUMAN, KUTIPAN & CERAMAH -->
-  <section id="pengumuman" class="latar-hijau-cair">
-    <div class="bekas">
-      <div class="tajuk-seksyen">
-        <span class="label">Berita Terkini</span>
-        <h2>Pengumuman, Ceramah &amp; Kutipan</h2>
-        <p>Maklumat terkini daripada AJK surau.</p>
       </div>
-      <div class="panel" id="panelPengumuman" style="margin-bottom:24px;display:none">
-        <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h2l8 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg></span> Pengumuman</h3>
-        <div id="senaraiPengumuman"></div>
-      </div>
-      <div class="dua-lajur dua-sama">
-        <div class="panel" id="kutipan">
+      <div class="panel" id="kutipan">
           <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h11v4"/><path d="M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor"/></svg></span> Kutipan</h3>
           <p class="nota-kecil" id="jumlahJumaat" style="margin:0 0 6px"></p>
           <h4 style="color:var(--hijau-tua);font-size:.95rem">Kutipan Jumaat</h4>
@@ -396,6 +382,31 @@ footer a:hover{color:#fff}
           <div class="grid-minggu" id="senaraiJumaat"><span class="nota-kecil">Memuatkan...</span></div>
           <h4 style="color:var(--hijau-tua);font-size:.95rem;margin-top:14px">Kutipan Hari Raya</h4>
           <ul class="jadual-aktiviti" id="senaraiRaya"><li><span>Memuatkan...</span></li></ul>
+        </div>
+    </div>
+  </div>
+
+  <!-- PENGUMUMAN, KUTIPAN & CERAMAH -->
+  <section id="pengumuman" class="latar-hijau-cair">
+    <div class="bekas">
+      <div class="tajuk-seksyen">
+        <span class="label">Berita Terkini</span>
+        <h2>Pengumuman, Ceramah &amp; Aktiviti</h2>
+        <p>Maklumat terkini daripada AJK surau.</p>
+      </div>
+      <div class="panel" id="panelPengumuman" style="margin-bottom:24px;display:none">
+        <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h2l8 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg></span> Pengumuman</h3>
+        <div id="senaraiPengumuman"></div>
+      </div>
+      <div class="dua-lajur dua-sama">
+<div class="panel" id="panelCarta">
+          <div class="carta-kepala" role="img" aria-label="Kepala surat Surau Al-Insyirah, Jalan Batu Nilam 34, Bandar Bukit Tinggi 2, 41200 Klang"></div>
+          <div class="carta-tajuk">
+            <h3 style="justify-content:center;text-align:center;margin-bottom:4px">Carta Organisasi Surau Al-Insyirah Bandar Bukit Tinggi 2 Klang Selangor</h3>
+            <p style="text-align:center;font-weight:800;color:var(--hijau);font-size:1.05rem;margin:0 0 22px;letter-spacing:.5px">SESI 2027-2031</p>
+          </div>
+          <div class="carta-jk" id="cartaJk"><p class="nota-kecil" style="text-align:center">Memuatkan...</p></div>
+          <div class="carta-mobil" id="cartaMobil"></div>
         </div>
         <div style="display:grid;gap:18px;align-content:start;min-width:0">
         <div class="panel">
@@ -414,38 +425,18 @@ footer a:hover{color:#fff}
 
   <section id="komuniti">
     <div class="bekas">
-      <div class="sek-dua">
-        <div class="lajur-kiri">
-          <div class="tajuk-seksyen">
-            <span class="label">Maklumat Surau</span>
-            <h2>Carta Organisasi</h2>
-            <p>Maklumat dikemas kini oleh AJK surau.</p>
-          </div>
-          <div class="susun-komuniti">
-            <div class="panel" id="panelCarta">
-              <div class="carta-kepala" role="img" aria-label="Kepala surat Surau Al-Insyirah, Jalan Batu Nilam 34, Bandar Bukit Tinggi 2, 41200 Klang"></div>
-              <div class="carta-tajuk">
-                <h3 style="justify-content:center;text-align:center;margin-bottom:4px">Carta Organisasi Surau Al-Insyirah Bandar Bukit Tinggi 2 Klang Selangor</h3>
-                <p style="text-align:center;font-weight:800;color:var(--hijau);font-size:1.05rem;margin:0 0 22px;letter-spacing:.5px">SESI 2027-2031</p>
-              </div>
-              <div class="carta-jk" id="cartaJk"><p class="nota-kecil" style="text-align:center">Memuatkan...</p></div>
-              <div class="carta-mobil" id="cartaMobil"></div>
-            </div>
-          </div>
+      <aside id="proses" aria-label="Cara menjadi ahli kariah">
+        <div class="tajuk-seksyen">
+          <span class="label">Mudah &amp; Teratur</span>
+          <h2>Cara Menjadi Ahli Kariah</h2>
+          <p>Tiga langkah, kurang dua minit.</p>
         </div>
-        <aside class="lajur-kanan" id="proses" aria-label="Cara menjadi ahli kariah">
-          <div class="tajuk-seksyen">
-            <span class="label">Mudah &amp; Teratur</span>
-            <h2>Cara Menjadi Ahli Kariah</h2>
-            <p>Tiga langkah, kurang dua minit.</p>
-          </div>
-          <div class="langkah tegak">
+        <div class="langkah">
             <div><h4>Isi Borang</h4><p>Hanya nama, No. MyKad, telefon dan alamat. Jantina dan tarikh lahir diambil daripada MyKad. Tiada dokumen perlu dimuat naik.</p></div>
-            <div><h4>Semakan AJK</h4><p>AJK menyemak maklumat anda dan meluluskan permohonan.</p></div>
-            <div><h4>Semak Status</h4><p>Semak dengan No. MyKad dan No. telefon pada bila-bila masa.</p></div>
-          </div>
-        </aside>
-      </div>
+          <div><h4>Semakan AJK</h4><p>AJK menyemak maklumat anda dan meluluskan permohonan.</p></div>
+          <div><h4>Semak Status</h4><p>Semak dengan No. MyKad dan No. telefon pada bila-bila masa.</p></div>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -506,7 +497,7 @@ footer a:hover{color:#fff}
         <ul>
             <li><a href="#pengumuman">Pengumuman</a></li>
         <li><a href="#kutipan">Kutipan</a></li>
-        <li><a href="#komuniti">Carta Organisasi</a></li>
+        <li><a href="#panelCarta">Carta Organisasi</a></li>
         <li><a href="#infaq">Infaq</a></li>
           <li><a href="#proses">Cara Mendaftar</a></li>
           <li><a href="#hubungi">Hubungi</a></li>
@@ -949,7 +940,6 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
       document.getElementById('stAhli').textContent = d.ahli_aktif;
       document.getElementById('stBaru').textContent = d.baru_bulan_ini;
       document.getElementById('stMenunggu').textContent = d.menunggu;
-      document.getElementById('stKutipan').textContent = rm(d.kutipan_jumaat_tahun);
     });
   }
 
