@@ -45,6 +45,20 @@ button:disabled{opacity:.5;cursor:wait}
 .atas{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .aksi{display:flex;gap:8px;flex-wrap:wrap}
 textarea{resize:vertical}
+#cetak{display:none}
+.muat{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.muat p{flex-basis:100%}
+@media print{
+  body{background:#fff}body>*:not(#cetak){display:none!important}
+  #cetak{display:block!important;font-size:10pt;color:#000}
+  #cetak h1{color:#000;font-size:14pt;margin-bottom:4px}#cetak .kt{margin:2px 0}
+  #cetak table{width:100%;border-collapse:collapse;margin-top:10px;font-size:9pt}
+  #cetak th,#cetak td{border:1px solid #777;padding:4px 6px;text-align:left;vertical-align:top}
+  #cetak th{background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #cetak td:nth-child(3),#cetak td:nth-child(4){white-space:nowrap}
+  #cetak thead{display:table-header-group}#cetak tr{break-inside:avoid}
+  #cetak .tt{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px;break-inside:avoid}
+  #cetak .tt div{border-top:1px solid #333;padding-top:4px;text-align:center}
+}
 .tab{display:flex;gap:8px;margin-bottom:14px}
 .tab button{flex:1;font:inherit;font-size:.9rem;font-weight:600;padding:10px 12px;border-radius:999px;background:#fff;border:1px solid var(--garis);color:var(--hijau-tua);cursor:pointer}
 .tab button.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
@@ -82,6 +96,7 @@ label.tick b{display:block;font-size:.93rem}label.tick small{display:block;color
       <select id="cStatus" aria-label="Tapis"><option value="aktif">Aktif</option><option value="semak" id="oSemak">Perlu disemak</option><option value="pasif">Tidak aktif</option><option value="">Semua</option></select>
     </div>
     <div class="atas"><p class="lembut" id="jumlah"></p><button type="button" class="btn utama sembunyi" id="btnTambah">+ Tambah anak yatim</button></div>
+    <div class="muat sembunyi" id="muatSenarai"><p class="lembut">Muat turun senarai anak yatim aktif:</p><button type="button" class="sek" id="btnXls">Excel</button><button type="button" class="sek" id="btnPdf">PDF / Cetak</button></div>
     <div id="borangBaru"></div>
     <div id="senarai"></div>
     </section>
@@ -103,9 +118,11 @@ label.tick b{display:block;font-size:.93rem}label.tick small{display:block;color
     </section>
   </div>
 </main>
+<div id="cetak"></div>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kop.js"></script>
 <script>
 (function(){
   var cfg = window.SURAU_CONFIG || {};
@@ -131,6 +148,7 @@ label.tick b{display:block;font-size:.93rem}label.tick small{display:block;color
     if(!URUS && kb.yatim_lihat!==true){ paparan('pTolak'); return; }
     $('hPengguna').textContent = (per==='super_admin'?'Super Admin':'AJK')+' · '+(URUS?'boleh kemas kini':'lihat sahaja');
     $('btnTambah').classList.toggle('sembunyi', !URUS);
+    $('muatSenarai').classList.toggle('sembunyi', !URUS);
     $('tLihat').classList.toggle('sembunyi', URUS);
     if(!URUS) $('oSemak').remove();
     if(await ambil()) paparan('pApp');
@@ -212,6 +230,63 @@ label.tick b{display:block;font-size:.93rem}label.tick small{display:block;color
   $('btnTambah').addEventListener('click',function(){ var w=$('borangBaru'); if(w.firstChild){ w.textContent=''; return; } var d=el('div','item'); d.appendChild(el('h3',null,'Tambah anak yatim')); d.appendChild(borang(null)); w.appendChild(d); w.querySelector('input').focus(); });
   $('cCari').addEventListener('input',lukis); $('cStatus').addEventListener('change',lukis);
 
+  // ---- Muat turun ----
+  function muatXlsx(){
+    if(window.XLSX) return Promise.resolve();
+    return new Promise(function(ok,gagal){ var s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload=ok; s.onerror=function(){ s.remove(); gagal(new Error('Pustaka Excel gagal dimuatkan. Semak sambungan internet.')); }; document.head.appendChild(s); });
+  }
+  function hariIni(){ return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kuala_Lumpur'}); }
+  function namaFail(t){ return t.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80); }
+  // d = {tajuk, info:[teks], lajur:[[tajuk,lebar]], baris:[[..]], fail}
+  async function keExcel(d){
+    await muatXlsx();
+    var aoa=[['SURAU AL-INSYIRAH, BANDAR BUKIT TINGGI 2, KLANG'],[d.tajuk]].concat(d.info.map(function(x){ return [x]; }),[[]],[d.lajur.map(function(x){ return x[0]; })],d.baris);
+    var ws=XLSX.utils.aoa_to_sheet(aoa); ws['!cols']=d.lajur.map(function(x){ return {wch:x[1]}; });
+    var wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Senarai'); XLSX.writeFile(wb,d.fail+'.xlsx');
+  }
+  async function kePdf(d){
+    var c=$('cetak'); c.textContent=''; var imej=window.pasangKop?window.pasangKop(c):null;
+    c.appendChild(el('h1',null,d.tajuk)); d.info.forEach(function(x){ c.appendChild(el('p','kt',x)); });
+    var t=el('table'), th=el('thead'), r=el('tr'), tb=el('tbody'); d.lajur.forEach(function(x){ r.appendChild(el('th',null,x[0])); }); th.appendChild(r); t.appendChild(th);
+    d.baris.forEach(function(b){ var tr=el('tr'); b.forEach(function(v){ tr.appendChild(el('td',null,v===''||v==null?'-':v)); }); tb.appendChild(tr); }); t.appendChild(tb); c.appendChild(t);
+    var tt=el('div','tt'); ['Disediakan oleh','Disahkan oleh'].forEach(function(x){ tt.appendChild(el('div',null,x)); }); c.appendChild(tt);
+    if(imej && imej.decode){ try{ await imej.decode(); }catch(e){} }
+    var asal=document.title; document.title=d.fail; window.addEventListener('afterprint',function(){ document.title=asal; },{once:true}); window.print();
+  }
+  async function eksport(b,jenis,bina){
+    b.disabled=true; $('mesej').className='mesej';
+    try{ var d=await bina(); if(d) await (jenis==='xls'?keExcel(d):kePdf(d)); }
+    catch(e){ mesej('ralat','Gagal memuat turun. '+ralat(e)); }
+    b.disabled=false;
+  }
+  function binaSenarai(){
+    var a=semua.filter(function(x){ return x.aktif; }), sekarang=hariIni();
+    if(!a.length){ mesej('ralat','Tiada nama untuk dimuat turun.'); return null; }
+    return {tajuk:'Senarai Anak Yatim '+sekarang.slice(0,4), info:['Jumlah: '+a.length+' orang','Setakat: '+tm(sekarang)], fail:'Senarai-Anak-Yatim-'+sekarang,
+      lajur:[['Bil',5],['Nama',38],['No. KP / Surat beranak',22],['No. rumah',16],['No. telefon',26],['Tahun lahir',11],['Umur',7]],
+      baris:a.map(function(x,i){ return [i+1,x.nama,x.no_id?formatId(x.no_id):'',x.no_rumah||'',x.no_telefon||'',x.tahun_lahir||'',x.tahun_lahir?tahunIni-x.tahun_lahir:'']; })};
+  }
+  $('btnXls').addEventListener('click',function(){ eksport(this,'xls',binaSenarai); });
+  $('btnPdf').addEventListener('click',function(){ eksport(this,'pdf',binaSenarai); });
+  function muatTurunPenerima(b,jenis){
+    var id=semasa.id;
+    return eksport(b,jenis,async function(){
+      // Baca semula supaya tanda daripada telefon AJK lain turut masuk.
+      var r=await Promise.all([klien.rpc('yatim_acara_penerima',{p_acara:id}),klien.rpc('yatim_senarai'),klien.rpc('yatim_acara_senarai')]);
+      var e=r[0].error||r[1].error||r[2].error; if(e) throw e;
+      var a=(r[2].data||[]).filter(function(x){ return x.id===id; })[0]; if(!a) throw new Error('Acara tidak dijumpai.');
+      var m={}; (r[1].data||[]).forEach(function(x){ m[x.id]=x; });
+      if(semasa && semasa.id===id){ penerima=r[0].data||[]; lukisKiraan(); lukisTanda(); }
+      var ada=(r[0].data||[]).filter(function(x){ return x.diterima; });
+      if(!ada.length){ mesej('ralat','Belum ada penerima yang ditanda untuk acara ini.'); return null; }
+      var info=['Acara: '+a.nama,'Tarikh: '+tm(a.tarikh)+(a.tempat?' · Tempat: '+a.tempat:'')]; if(a.sumbangan) info.push('Sumbangan: '+a.sumbangan); if(a.penyumbang) info.push('Penyumbang: '+a.penyumbang);
+      info.push('Status: '+(a.ditutup?'Acara ditutup':'Acara masih dibuka, senarai sementara setakat '+masa(new Date()))); info.push('Sudah terima: '+ada.length+' daripada '+r[0].data.length+' orang');
+      return {tajuk:'Senarai Penerima Sumbangan Anak Yatim', info:info, fail:'Penerima-'+(namaFail(a.nama)||'Acara')+'-'+a.tarikh,
+        lajur:[['Bil',5],['Nama',38],['No. KP / Surat beranak',22],['No. rumah',16],['No. telefon',26],['Masa terima',22],['Ditanda oleh',28]],
+        baris:ada.map(function(x,i){ var y=m[x.id]||{}; return [i+1,x.nama,y.no_id?formatId(y.no_id):'',x.no_rumah||'',y.no_telefon||'',x.masa?masa(x.masa):'',x.oleh||'']; })};
+    });
+  }
+
   // ---- Acara & sumbangan ----
   var ACARA=[], semasa=null, penerima=[];
   function tm(t){ var p=String(t||'').slice(0,10).split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : '-'; }
@@ -284,6 +359,8 @@ label.tick b{display:block;font-size:.93rem}label.tick small{display:block;color
     var dl=el('dl'); [['Tarikh',tm(a.tarikh)],['Tempat',a.tempat],['Sumbangan',a.sumbangan],['Penyumbang',a.penyumbang],['Catatan',a.catatan]].forEach(function(x){ if(x[1]){ dl.appendChild(el('dt',null,x[0])); dl.appendChild(el('dd',null,x[1])); } }); k.appendChild(dl);
     var kira=el('div'); kira.id='kiraan'; kira.setAttribute('aria-live','polite'); k.appendChild(kira); lukisKiraan();
     if(!URUS) return;
+    var mt=el('div','muat'); mt.style.margin='12px 0 0'; mt.appendChild(el('p','lembut','Muat turun senarai yang sudah terima:'));
+    mt.appendChild(butang('Excel',function(b){ muatTurunPenerima(b,'xls'); })); mt.appendChild(butang('PDF / Cetak',function(b){ muatTurunPenerima(b,'pdf'); })); k.appendChild(mt);
     var ak=el('div','aksi');
     if(!a.ditutup) ak.appendChild(butang('Edit acara',function(){ lukisKepala(true); }));
     ak.appendChild(butang(a.ditutup?'Buka semula':'Tutup acara',async function(b){
