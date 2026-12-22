@@ -181,9 +181,9 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
   var sayaId = null, qrBaru = null, qrAda = false;
 
 
-  var SUSUN_AKSES = ['semak_permohonan','urus_rekod','lihat_butiran','mesyuarat','solat','jawatankuasa','kutipan','dashboard_kutipan','pengumuman','kewangan_lihat','kewangan_rekod','kewangan_lulus','invois','daftar_ahli'];
-  var NOTA_AKSES = {lihat_butiran:'Maklumat peribadi ahli: disyorkan hanya untuk Super Admin.', invois:'Sediakan invois (jenazah, sewaan dll.). Merekod bayaran invois masih memerlukan akses Rekod kewangan.', daftar_ahli:'Ahli yang didaftarkan terus aktif tanpa semakan lain. Beri kepada AJK yang dipercayai sahaja.'};
-  var JAWATAN = {biasa:[], bendahari:['kewangan_lihat','kewangan_rekod','invois','dashboard_kutipan'], setiausaha:['invois','mesyuarat','pengumuman','kewangan_lihat'], pengerusi:['kewangan_lihat','kewangan_lulus','invois','semak_permohonan','daftar_ahli','dashboard_kutipan']};
+  var SUSUN_AKSES = ['semak_permohonan','urus_rekod','lihat_butiran','mesyuarat','solat','jawatankuasa','kutipan','dashboard_kutipan','pengumuman','kewangan_lihat','kewangan_rekod','kewangan_lulus','invois','daftar_ahli','yatim_lihat','yatim_urus'];
+  var NOTA_AKSES = {yatim_lihat:'No. kad pengenalan dipaparkan 4 digit akhir sahaja.', yatim_urus:'Boleh tambah, ubah dan melihat no. kad pengenalan penuh.', lihat_butiran:'Maklumat peribadi ahli: disyorkan hanya untuk Super Admin.', invois:'Sediakan invois (jenazah, sewaan dll.). Merekod bayaran invois masih memerlukan akses Rekod kewangan.', daftar_ahli:'Ahli yang didaftarkan terus aktif tanpa semakan lain. Beri kepada AJK yang dipercayai sahaja.'};
+  var JAWATAN = {biasa:[], bendahari:['kewangan_lihat','kewangan_rekod','invois','dashboard_kutipan','yatim_urus'], setiausaha:['invois','mesyuarat','pengumuman','kewangan_lihat','yatim_urus'], pengerusi:['yatim_urus','kewangan_lihat','kewangan_lulus','invois','semak_permohonan','daftar_ahli','dashboard_kutipan']};
   async function bukaAkses(d, x, btn){
     var ada = d.querySelector('.panel-akses');
     if(ada){ ada.remove(); btn.textContent='Edit akses'; return; }
@@ -474,7 +474,7 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
   async function muatKebenaran(){
     var r = await klien.from('kebenaran_ajk').select('kunci,tajuk,dibenarkan').order('tajuk'), b = $('senaraiKebenaran'); b.textContent='';
     if(r.error){ b.appendChild(el('p','lembut','Gagal membaca.'+butiran(r.error))); return; }
-    var susun = ['semak_permohonan','urus_rekod','lihat_butiran','mesyuarat','solat','jawatankuasa','kutipan','dashboard_kutipan','pengumuman','kewangan_lihat','kewangan_rekod','kewangan_lulus','invois','daftar_ahli'];
+    var susun = ['semak_permohonan','urus_rekod','lihat_butiran','mesyuarat','solat','jawatankuasa','kutipan','dashboard_kutipan','pengumuman','kewangan_lihat','kewangan_rekod','kewangan_lulus','invois','daftar_ahli','yatim_lihat','yatim_urus'];
     r.data.sort(function(a,c){ return susun.indexOf(a.kunci)-susun.indexOf(c.kunci); }).forEach(function(x){
       var d = el('label','item'); d.style.cursor='pointer'; d.style.margin='8px 0 0'; d.style.fontWeight='400'; d.style.color='inherit';
       var k = document.createElement('div'); k.appendChild(el('b',null,x.tajuk));

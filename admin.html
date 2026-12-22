@@ -116,6 +116,7 @@ details.lipat>summary::-webkit-details-marker{display:none}details.lipat>.grid{m
       <a href="#permohonan" data-k="semak_permohonan" id="lPermohonan"><i class="bdj sembunyi" id="bPermohonan"></i><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></div><b>Semakan Permohonan</b><span>Lulus / tolak pendaftaran dan permintaan ahli</span></a>
       <a href="rekod.html"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.5.2 4.5 2 4.5 5"/></svg></div><b>Rekod Ahli</b><span>Cari, lihat dan kemas kini maklumat</span></a>
       <a href="daftar-ajk.html" id="lDaftarAhli" class="sembunyi"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c0-3.8 3-6.2 6.5-6.2M18 14v6M15 17h6"/></svg></div><b>Daftar Ahli</b><span>Daftar ahli kariah, terus lulus</span></a>
+      <a href="anak-yatim.html" id="lYatim" class="sembunyi"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></div><b>Anak Yatim</b><span>Senarai anak yatim, AJK sahaja</span></a>
     </div></section>
     <section class="kump"><h2>Mesyuarat</h2><div class="grid">
       <a href="mesyuarat-saya.html"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 15.5l2.2 2.2 4.3-4.6"/></svg></div><b>Mesyuarat Saya</b><span>Panggilan, kehadiran saya &amp; minit</span></a>
@@ -212,6 +213,7 @@ details.lipat>summary::-webkit-details-marker{display:none}details.lipat>.grid{m
     var kbr = await klien.rpc('kebenaran_saya'); KB = kbr.data || {};
     document.querySelectorAll('[data-k]').forEach(function(a){ if(KB[a.getAttribute('data-k')] === false) a.classList.add('sembunyi'); });
     if(per==='super_admin' || KB.daftar_ahli===true){ $('lDaftarAhli').classList.remove('sembunyi'); }
+    if(per==='super_admin' || KB.yatim_lihat===true || KB.yatim_urus===true){ $('lYatim').classList.remove('sembunyi'); }
     if(per==='super_admin' || KB.invois===true || KB.kewangan_lihat===true || KB.kewangan_lulus===true){ $('lInvois').classList.remove('sembunyi'); }
     if(per==='super_admin' || KB.kewangan_lihat===true || KB.kewangan_rekod===true || KB.kewangan_lulus===true){ $('lKewangan').classList.remove('sembunyi'); }
     if(KB.kutipan===false && KB.dashboard_kutipan===true){ var tk=document.querySelector('[data-k=kutipan]'); if(tk) tk.classList.remove('sembunyi'); }

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senarai Anak Yatim | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Surau Al-Insyirah"><meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<style>
+:root{--hijau-tua:#06504b;--hijau:#00857b;--hijau-cair:#e6f5f3;--emas:#8dc63f;--emas-cair:#eaf5d6;--latar:#f4f9f8;--teks:#1b2b24;--lembut:#5a6b63;--garis:#d5e8e5;--merah:#a12a2a;--merah-cair:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+.jalur{background:var(--emas-cair);color:#4d6b14;font-size:.82rem;text-align:center;padding:8px 14px}
+header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
+.bar{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
+.bar a,.bar button{color:#dcebe3;font:inherit;font-size:.88rem;text-decoration:none;background:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px;cursor:pointer}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 56px}
+.kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:22px 18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
+h1{font-size:1.3rem;color:var(--hijau)}
+.lembut{color:var(--lembut);font-size:.9rem}
+.cari{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--garis);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid var(--emas);border-color:var(--emas)}
+label{display:block;font-size:.82rem;font-weight:600;margin:10px 0 3px;color:var(--hijau-tua)}
+.item{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.item h3{font-size:1rem;color:var(--hijau-tua);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.lencana{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.78rem;font-weight:700;background:var(--emas-cair);color:#4d6b14}
+.lencana.aktif{background:#d7f0ec;color:#00695f}.lencana.bahaya{background:var(--merah-cair);color:var(--merah)}
+dl{display:grid;grid-template-columns:120px 1fr;gap:3px 12px;margin-top:8px;font-size:.87rem}
+dt{color:var(--lembut)}dd{font-weight:600;word-break:break-word}
+.aksi{margin-top:12px}
+button.sek,.btn{font:inherit;font-size:.85rem;font-weight:600;padding:9px 14px;border-radius:9px;border:1px solid var(--garis);background:#fff;cursor:pointer}
+button.utama{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+button:disabled{opacity:.5;cursor:wait}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.penuh{grid-column:1/-1}
+.mesej{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
+.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}
+.mesej.ok{display:block;background:#d7f0ec;color:#00695f}
+.btnl{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font-weight:700;text-decoration:none}
+.sembunyi{display:none!important}
+.semak{margin-top:10px;padding:9px 12px;border-radius:9px;background:#fff4d6;color:#7a5900;font-size:.84rem}
+.item.pasif{opacity:.65}
+.atas{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.aksi{display:flex;gap:8px;flex-wrap:wrap}
+textarea{resize:vertical}
+@media (max-width:620px){.cari,.grid{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:5px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <b>Senarai Anak Yatim<small id="hPengguna">Surau Al-Insyirah</small></b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="admin.html">Dashboard AJK</a>
+      <a href="index.html">Laman utama</a>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="pMuat" class="kad"><p class="lembut">Memuatkan...</p></div>
+  <div id="pLog" class="kad sembunyi"><h1>Sila log masuk dahulu</h1><a class="btnl" href="log-masuk.html">Log masuk</a></div>
+  <div id="pTolak" class="kad sembunyi"><h1>Akses dihadkan</h1><p class="lembut" style="margin-top:6px">Senarai anak yatim hanya untuk AJK yang diberi akses.</p><a class="btnl" href="index.html">Ke laman utama</a></div>
+
+  <div id="pApp" class="sembunyi">
+    <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
+    <div class="kad" style="padding:14px 18px"><p class="lembut">Maklumat sulit kanak-kanak. Untuk urusan surau sahaja; jangan kongsi tangkap layar di kumpulan WhatsApp.<span id="tLihat" class="sembunyi"> Anda boleh melihat sahaja.</span></p></div>
+    <div class="cari">
+      <input id="cCari" type="search" aria-label="Cari" placeholder="Cari nama, no. rumah atau telefon" autocomplete="off">
+      <select id="cStatus" aria-label="Tapis"><option value="aktif">Aktif</option><option value="semak" id="oSemak">Perlu disemak</option><option value="pasif">Tidak aktif</option><option value="">Semua</option></select>
+    </div>
+    <div class="atas"><p class="lembut" id="jumlah"></p><button type="button" class="btn utama sembunyi" id="btnTambah">+ Tambah anak yatim</button></div>
+    <div id="borangBaru"></div>
+    <div id="senarai"></div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var cfg = window.SURAU_CONFIG || {};
+  var $ = function(id){ return document.getElementById(id); };
+  function paparan(id){ ['pMuat','pLog','pTolak','pApp'].forEach(function(b){ $(b).classList.toggle('sembunyi', b !== id); }); }
+  function mesej(j,t){ var m=$('mesej'); m.className='mesej '+j; m.textContent=t; window.scrollTo({top:0,behavior:'smooth'}); }
+  function ralat(e){ return (e && e.message) || 'Ralat tidak diketahui.'; }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
+  var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  var URUS=false, semua=[], buka=null;
+  var tahunIni = Number(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kuala_Lumpur'}).slice(0,4));
+  function formatId(v){ return /^[0-9]{12}$/.test(v||'') ? v.slice(0,6)+'-'+v.slice(6,8)+'-'+v.slice(8) : (v||'-'); }
+
+  async function muat(){
+    var s = (await klien.auth.getSession()).data.session;
+    if(!s){ paparan('pLog'); return; }
+    var pf = await klien.from('profiles').select('peranan').eq('id', s.user.id).maybeSingle();
+    if(pf.error){ $('pMuat').textContent='Gagal membaca profil. '+ralat(pf.error); return; }
+    var per = pf.data ? pf.data.peranan : 'pengguna';
+    var kb = (await klien.rpc('kebenaran_saya')).data || {};
+    URUS = per==='super_admin' || kb.yatim_urus===true;
+    if(!URUS && kb.yatim_lihat!==true){ paparan('pTolak'); return; }
+    $('hPengguna').textContent = (per==='super_admin'?'Super Admin':'AJK')+' · '+(URUS?'boleh kemas kini':'lihat sahaja');
+    $('btnTambah').classList.toggle('sembunyi', !URUS);
+    $('tLihat').classList.toggle('sembunyi', URUS);
+    if(!URUS) $('oSemak').remove();
+    if(await ambil()) paparan('pApp');
+  }
+
+  async function ambil(){
+    var r = await klien.rpc('yatim_senarai');
+    if(r.error){ $('pMuat').textContent='Gagal membaca senarai. '+ralat(r.error); paparan('pMuat'); return false; }
+    semua = r.data || []; lukis(); return true;
+  }
+
+  function lukis(){
+    var q=$('cCari').value.trim().toLowerCase(), st=$('cStatus').value, s=$('senarai'); s.textContent='';
+    var hasil = semua.filter(function(a){
+      if(st==='aktif' && !a.aktif) return false;
+      if(st==='pasif' && a.aktif) return false;
+      if(st==='semak' && !a.perlu_semak) return false;
+      return !q || [a.nama,a.no_rumah,a.no_telefon].some(function(v){ return v && v.toLowerCase().indexOf(q)>=0; });
+    });
+    $('jumlah').textContent = hasil.length+' orang daripada '+semua.length;
+    if(!hasil.length){ s.appendChild(el('p','lembut','Tiada rekod sepadan.')); return; }
+    hasil.forEach(function(a){
+      var d=el('div','item'+(a.aktif?'':' pasif')), h=el('h3');
+      h.appendChild(el('span',null,a.bil+'. '+a.nama));
+      h.appendChild(el('span','lencana'+(a.aktif?' aktif':''), a.aktif ? (a.tahun_lahir ? (tahunIni-a.tahun_lahir)+' tahun' : 'Umur -') : 'Tidak aktif'));
+      d.appendChild(h);
+      var dl=el('dl');
+      [['No. KP / SB',formatId(a.no_id)],['No. rumah',a.no_rumah||'-'],['No. telefon',a.no_telefon||'-'],['Tahun lahir',a.tahun_lahir||'-']].concat(a.catatan?[['Catatan',a.catatan]]:[]).forEach(function(x){ dl.appendChild(el('dt',null,x[0])); dl.appendChild(el('dd',null,x[1])); });
+      d.appendChild(dl);
+      if(a.perlu_semak) d.appendChild(el('div','semak','Perlu disemak: '+a.perlu_semak));
+      if(URUS){
+        var ak=el('div','aksi'), b=el('button','sek',buka===a.id?'Tutup':'Kemas kini'), c=el('button','sek',a.aktif?'Tandakan tidak aktif':'Aktifkan semula');
+        b.type=c.type='button';
+        b.addEventListener('click',function(){ buka=buka===a.id?null:a.id; lukis(); });
+        c.addEventListener('click',async function(){
+          if(a.aktif && !confirm('Tandakan '+a.nama+' sebagai tidak aktif? Rekod tidak dipadam.')) return;
+          c.disabled=true;
+          var r=await klien.rpc('yatim_status',{p_id:a.id,p_aktif:!a.aktif});
+          if(r.error){ c.disabled=false; mesej('ralat',ralat(r.error)); return; }
+          mesej('ok','Status '+a.nama+' dikemas kini.'); ambil();
+        });
+        ak.appendChild(b); ak.appendChild(c); d.appendChild(ak);
+        if(buka===a.id) d.appendChild(borang(a));
+      }
+      s.appendChild(d);
+    });
+  }
+
+  var kira=0;
+  function medan(g,lbl,val,o){
+    o=o||{}; var w=el('div',o.penuh?'penuh':''), id='m'+(++kira), l=el('label',null,lbl), i=document.createElement(o.luas?'textarea':'input');
+    l.htmlFor=id; i.id=id; if(o.luas) i.rows=2; else i.type=o.jenis||'text'; if(o.mode) i.inputMode=o.mode; i.maxLength=o.maks||60; i.value=val==null?'':val;
+    w.appendChild(l); w.appendChild(i); g.appendChild(w); return i;
+  }
+  function borang(a){
+    var f=el('form'), g=el('div','grid'); f.noValidate=true; f.autocomplete='off'; f.style.marginTop='12px'; f.appendChild(g);
+    var nama=medan(g,'Nama penuh',a&&a.nama,{maks:150,penuh:true});
+    var no=medan(g,'No. kad pengenalan / surat beranak',a&&a.no_id?formatId(a.no_id):'',{maks:24});
+    var th=medan(g,'Tahun lahir',a&&a.tahun_lahir,{maks:4,mode:'numeric'});
+    var rm=medan(g,'No. rumah',a&&a.no_rumah), tel=medan(g,'No. telefon',a&&a.no_telefon,{jenis:'tel'});
+    var ct=medan(g,'Catatan',a&&a.catatan,{maks:500,penuh:true,luas:true});
+    var sm=(a&&a.perlu_semak)?medan(g,'Perlu disemak (kosongkan selepas disahkan)',a.perlu_semak,{maks:500,penuh:true,luas:true}):null;
+    no.addEventListener('change',function(){ var n=no.value.replace(/[^0-9]/g,''); if(n.length===12 && !th.value){ var y=Number(n.slice(0,2)); th.value=(y<=tahunIni%100?2000:1900)+y; } });
+    var ak=el('div','aksi'), b=el('button','btn utama','Simpan'), x=el('button','btn','Batal'); b.type='submit'; x.type='button'; ak.appendChild(b); ak.appendChild(x); f.appendChild(ak);
+    x.addEventListener('click',function(){ if(a){ buka=null; lukis(); } else $('borangBaru').textContent=''; });
+    f.addEventListener('submit',async function(e){
+      e.preventDefault();
+      if(nama.value.trim().length<3){ mesej('ralat','Sila isi nama penuh.'); return; }
+      if(th.value.trim() && !/^[0-9]{4}$/.test(th.value.trim())){ mesej('ralat','Tahun lahir mesti 4 digit.'); return; }
+      b.disabled=true;
+      var r=await klien.rpc('yatim_simpan',{p_id:a?a.id:null,p_nama:nama.value,p_no_id:no.value,p_no_rumah:rm.value,p_no_telefon:tel.value,p_tahun_lahir:th.value.trim()?Number(th.value):null,p_catatan:ct.value,p_perlu_semak:sm?sm.value:null});
+      b.disabled=false;
+      if(r.error){ mesej('ralat',ralat(r.error)); return; }
+      buka=null; if(!a) $('borangBaru').textContent='';
+      mesej('ok','Rekod '+nama.value.trim()+' disimpan.'); ambil();
+    });
+    return f;
+  }
+  $('btnTambah').addEventListener('click',function(){ var w=$('borangBaru'); if(w.firstChild){ w.textContent=''; return; } var d=el('div','item'); d.appendChild(el('h3',null,'Tambah anak yatim')); d.appendChild(borang(null)); w.appendChild(d); w.querySelector('input').focus(); });
+  $('cCari').addEventListener('input',lukis); $('cStatus').addEventListener('change',lukis);
+  muat();
+})();
+</script>
+</body>
+</html>
