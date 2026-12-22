@@ -82,6 +82,11 @@ details.lipat>summary::-webkit-details-marker{display:none}details.lipat>.grid{m
 @media (max-width:480px){.grid,.stat3{grid-template-columns:1fr}}
 
 @media (max-width:620px){.stat{grid-template-columns:1fr 1fr}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:6px}}
+.ringkas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 18px}
+.ringkas a{display:block;background:#fff;border:1px solid var(--garis);border-top:4px solid var(--hijau);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--teks);box-shadow:0 6px 24px rgba(7,59,41,.08)}
+.ringkas a:focus-visible{outline:2px solid var(--emas)}
+.ringkas b{display:block;font-size:2rem;line-height:1.15;color:var(--hijau-tua)}
+.ringkas span{color:var(--lembut);font-size:.9rem}
 </style>
 </head>
 <body>
@@ -109,7 +114,10 @@ details.lipat>summary::-webkit-details-marker{display:none}details.lipat>.grid{m
       <h1>Selamat datang, <span id="sNama">AJK</span></h1>
       <p class="lembut" id="sPeranan"></p>
       <div id="notisMes" class="amaran-mes sembunyi"></div>
-      <p class="lembut" style="margin-top:10px;font-size:.85rem">Ahli kariah aktif: <a href="rekod.html"><b id="hn3">-</b></a></p>
+    </div>
+    <div class="ringkas">
+      <a href="rekod.html"><b id="hn3">-</b><span>Ahli kariah aktif</span></a>
+      <a href="anak-yatim.html" id="kYatim" class="sembunyi"><b id="hnYatim">-</b><span>Anak yatim</span></a>
     </div>
 
     <section class="kump"><h2>Keahlian</h2><div class="grid">
@@ -213,7 +221,7 @@ details.lipat>summary::-webkit-details-marker{display:none}details.lipat>.grid{m
     var kbr = await klien.rpc('kebenaran_saya'); KB = kbr.data || {};
     document.querySelectorAll('[data-k]').forEach(function(a){ if(KB[a.getAttribute('data-k')] === false) a.classList.add('sembunyi'); });
     if(per==='super_admin' || KB.daftar_ahli===true){ $('lDaftarAhli').classList.remove('sembunyi'); }
-    if(per==='super_admin' || KB.yatim_lihat===true || KB.yatim_urus===true){ $('lYatim').classList.remove('sembunyi'); }
+    if(per==='super_admin' || KB.yatim_lihat===true || KB.yatim_urus===true){ $('lYatim').classList.remove('sembunyi'); $('kYatim').classList.remove('sembunyi'); klien.rpc('yatim_jumlah').then(function(r){ if(!r.error && r.data!=null) $('hnYatim').textContent = r.data; }); }
     if(per==='super_admin' || KB.invois===true || KB.kewangan_lihat===true || KB.kewangan_lulus===true){ $('lInvois').classList.remove('sembunyi'); }
     if(per==='super_admin' || KB.kewangan_lihat===true || KB.kewangan_rekod===true || KB.kewangan_lulus===true){ $('lKewangan').classList.remove('sembunyi'); }
     if(KB.kutipan===false && KB.dashboard_kutipan===true){ var tk=document.querySelector('[data-k=kutipan]'); if(tk) tk.classList.remove('sembunyi'); }
