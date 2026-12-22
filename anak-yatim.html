@@ -45,6 +45,15 @@ button:disabled{opacity:.5;cursor:wait}
 .atas{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .aksi{display:flex;gap:8px;flex-wrap:wrap}
 textarea{resize:vertical}
+.tab{display:flex;gap:8px;margin-bottom:14px}
+.tab button{flex:1;font:inherit;font-size:.9rem;font-weight:600;padding:10px 12px;border-radius:999px;background:#fff;border:1px solid var(--garis);color:var(--hijau-tua);cursor:pointer}
+.tab button.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.maju{height:8px;border-radius:9px;background:var(--hijau-cair);overflow:hidden;margin-top:8px}.maju i{display:block;height:100%;background:var(--emas)}
+label.tick{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:12px 14px;border:1px solid var(--garis);border-radius:12px;background:#fff;cursor:pointer;font-weight:400;font-size:.95rem;color:var(--teks)}
+label.tick.sudah{background:#eaf7f0;border-color:#a9dcc4}
+label.tick.kunci{cursor:default}
+label.tick input{width:26px;height:26px;flex:none;accent-color:var(--hijau)}
+label.tick b{display:block;font-size:.93rem}label.tick small{display:block;color:var(--lembut);font-size:.8rem}
 @media (max-width:620px){.cari,.grid{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:5px}}
 </style>
 </head>
@@ -66,6 +75,8 @@ textarea{resize:vertical}
   <div id="pApp" class="sembunyi">
     <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
     <div class="kad" style="padding:14px 18px"><p class="lembut">Maklumat sulit kanak-kanak. Untuk urusan surau sahaja; jangan kongsi tangkap layar di kumpulan WhatsApp.<span id="tLihat" class="sembunyi"> Anda boleh melihat sahaja.</span></p></div>
+    <nav class="tab" id="tab"><button type="button" data-t="senarai" class="aktif">Senarai nama</button><button type="button" data-t="acara">Acara &amp; Sumbangan</button></nav>
+    <section id="tSenarai">
     <div class="cari">
       <input id="cCari" type="search" aria-label="Cari" placeholder="Cari nama, no. rumah atau telefon" autocomplete="off">
       <select id="cStatus" aria-label="Tapis"><option value="aktif">Aktif</option><option value="semak" id="oSemak">Perlu disemak</option><option value="pasif">Tidak aktif</option><option value="">Semua</option></select>
@@ -73,6 +84,23 @@ textarea{resize:vertical}
     <div class="atas"><p class="lembut" id="jumlah"></p><button type="button" class="btn utama sembunyi" id="btnTambah">+ Tambah anak yatim</button></div>
     <div id="borangBaru"></div>
     <div id="senarai"></div>
+    </section>
+    <section id="tAcara" class="sembunyi">
+      <div id="vAcara">
+        <div class="atas"><p class="lembut" id="jumAcara"></p><button type="button" class="btn utama sembunyi" id="btnAcara">+ Buat acara</button></div>
+        <div id="borangAcara"></div>
+        <div id="senAcara"></div>
+      </div>
+      <div id="vTanda" class="sembunyi">
+        <p style="margin-bottom:10px"><button type="button" class="sek" id="btnKembali">&larr; Semua acara</button></p>
+        <div class="item" id="kepala"></div>
+        <div class="cari">
+          <input id="aCari" type="search" aria-label="Cari penerima" placeholder="Cari nama atau no. rumah" autocomplete="off">
+          <select id="aTapis" aria-label="Tapis penerima"><option value="">Semua</option><option value="belum">Belum terima</option><option value="sudah">Sudah terima</option></select>
+        </div>
+        <div id="senTanda"></div>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -183,6 +211,123 @@ textarea{resize:vertical}
   }
   $('btnTambah').addEventListener('click',function(){ var w=$('borangBaru'); if(w.firstChild){ w.textContent=''; return; } var d=el('div','item'); d.appendChild(el('h3',null,'Tambah anak yatim')); d.appendChild(borang(null)); w.appendChild(d); w.querySelector('input').focus(); });
   $('cCari').addEventListener('input',lukis); $('cStatus').addEventListener('change',lukis);
+
+  // ---- Acara & sumbangan ----
+  var ACARA=[], semasa=null, penerima=[];
+  function tm(t){ var p=String(t||'').slice(0,10).split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : '-'; }
+  function masa(t){ return new Date(t).toLocaleString('ms-MY',{timeZone:'Asia/Kuala_Lumpur',day:'2-digit',month:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}); }
+  function butang(teks,fn,cls){ var b=el('button',cls||'sek',teks); b.type='button'; b.addEventListener('click',function(){ fn(b); }); return b; }
+  function bar(n,j){ var m=el('div','maju'), i=el('i'); i.style.width=(j?Math.round(n/j*100):0)+'%'; m.appendChild(i); return m; }
+  $('tab').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    document.querySelectorAll('#tab button').forEach(function(x){ x.classList.toggle('aktif',x===b); });
+    $('mesej').className='mesej';
+    $('tSenarai').classList.toggle('sembunyi',b.dataset.t!=='senarai'); $('tAcara').classList.toggle('sembunyi',b.dataset.t!=='acara');
+    if(b.dataset.t==='acara'){ $('btnAcara').classList.toggle('sembunyi',!URUS); keSenarai(); }
+  });
+  function keSenarai(){ semasa=null; $('vTanda').classList.add('sembunyi'); $('vAcara').classList.remove('sembunyi'); return ambilAcara(); }
+  $('btnKembali').addEventListener('click',function(){ $('mesej').className='mesej'; keSenarai(); });
+
+  async function ambilAcara(){
+    var r=await klien.rpc('yatim_acara_senarai');
+    if(r.error){ mesej('ralat','Gagal membaca acara. '+ralat(r.error)); return false; }
+    ACARA=r.data||[]; lukisAcara(); return true;
+  }
+  function lukisAcara(){
+    var s=$('senAcara'); s.textContent=''; $('jumAcara').textContent=ACARA.length+' acara';
+    if(!ACARA.length){ s.appendChild(el('p','lembut',URUS?'Belum ada acara. Tekan "+ Buat acara" untuk mula.':'Belum ada acara.')); return; }
+    ACARA.forEach(function(a){
+      var d=el('div','item'), h=el('h3'); h.appendChild(el('span',null,a.nama)); h.appendChild(el('span','lencana'+(a.ditutup?'':' aktif'),a.ditutup?'Ditutup':'Dibuka')); d.appendChild(h);
+      d.appendChild(el('p','lembut',[tm(a.tarikh),a.sumbangan].filter(Boolean).join(' · ')));
+      d.appendChild(el('p',null,a.terima+' daripada '+a.jumlah+' sudah terima')); d.appendChild(bar(a.terima,a.jumlah));
+      var ak=el('div','aksi'); ak.appendChild(butang(URUS&&!a.ditutup?'Tanda penerima':'Lihat penerima',function(){ bukaAcara(a.id); },'btn utama')); d.appendChild(ak);
+      s.appendChild(d);
+    });
+  }
+  function borangAcara(a,siap,batal){
+    var f=el('form'), g=el('div','grid'); f.noValidate=true; f.autocomplete='off'; f.appendChild(g);
+    var n=medan(g,'Nama acara',a&&a.nama,{maks:150,penuh:true});
+    var t=medan(g,'Tarikh',a?a.tarikh:new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kuala_Lumpur'}),{jenis:'date'});
+    var p=medan(g,'Tempat',a&&a.tempat,{maks:150});
+    var sb=medan(g,'Sumbangan (contoh: wang RM100 dan beg sekolah)',a&&a.sumbangan,{maks:300,penuh:true});
+    var py=medan(g,'Penyumbang',a&&a.penyumbang,{maks:150,penuh:true});
+    var c=medan(g,'Catatan',a&&a.catatan,{maks:500,penuh:true,luas:true});
+    var ak=el('div','aksi'), b=el('button','btn utama','Simpan'); b.type='submit'; ak.appendChild(b); ak.appendChild(butang('Batal',batal,'btn')); f.appendChild(ak);
+    f.addEventListener('submit',async function(e){
+      e.preventDefault();
+      if(n.value.trim().length<3 || !t.value){ mesej('ralat','Sila isi nama dan tarikh acara.'); return; }
+      b.disabled=true;
+      var r=await klien.rpc('yatim_acara_simpan',{p_id:a?a.id:null,p_nama:n.value,p_tarikh:t.value,p_tempat:p.value,p_sumbangan:sb.value,p_penyumbang:py.value,p_catatan:c.value});
+      b.disabled=false;
+      if(r.error){ mesej('ralat',ralat(r.error)); return; }
+      mesej('ok','Acara disimpan.'); siap(r.data);
+    });
+    return f;
+  }
+  $('btnAcara').addEventListener('click',function(){
+    var w=$('borangAcara'); if(w.firstChild){ w.textContent=''; return; }
+    var tutup=function(){ w.textContent=''; }, d=el('div','item'); d.appendChild(el('h3',null,'Buat acara'));
+    d.appendChild(borangAcara(null,function(id){ tutup(); bukaAcara(id); },tutup)); w.appendChild(d); w.querySelector('input').focus();
+  });
+
+  async function bukaAcara(id){
+    var r=await Promise.all([klien.rpc('yatim_acara_senarai'),klien.rpc('yatim_acara_penerima',{p_acara:id})]);
+    var e=r[0].error||r[1].error; if(e){ mesej('ralat',ralat(e)); return; }
+    ACARA=r[0].data||[]; semasa=ACARA.filter(function(x){ return x.id===id; })[0]; if(!semasa){ keSenarai(); return; }
+    penerima=r[1].data||[]; $('aCari').value=''; $('aTapis').value='';
+    $('vAcara').classList.add('sembunyi'); $('vTanda').classList.remove('sembunyi'); lukisKepala(false); lukisTanda();
+  }
+  function lukisKepala(edit){
+    var a=semasa, k=$('kepala'); k.textContent='';
+    if(edit){ k.appendChild(borangAcara(a,function(id){ bukaAcara(id); },function(){ lukisKepala(false); })); return; }
+    var h=el('h3'); h.appendChild(el('span',null,a.nama)); h.appendChild(el('span','lencana'+(a.ditutup?'':' aktif'),a.ditutup?'Ditutup':'Dibuka')); k.appendChild(h);
+    var dl=el('dl'); [['Tarikh',tm(a.tarikh)],['Tempat',a.tempat],['Sumbangan',a.sumbangan],['Penyumbang',a.penyumbang],['Catatan',a.catatan]].forEach(function(x){ if(x[1]){ dl.appendChild(el('dt',null,x[0])); dl.appendChild(el('dd',null,x[1])); } }); k.appendChild(dl);
+    var kira=el('div'); kira.id='kiraan'; kira.setAttribute('aria-live','polite'); k.appendChild(kira); lukisKiraan();
+    if(!URUS) return;
+    var ak=el('div','aksi');
+    if(!a.ditutup) ak.appendChild(butang('Edit acara',function(){ lukisKepala(true); }));
+    ak.appendChild(butang(a.ditutup?'Buka semula':'Tutup acara',async function(b){
+      if(!a.ditutup && !confirm('Tutup acara ini? Senarai penerima akan dikunci. Anda boleh membukanya semula.')) return;
+      b.disabled=true; var r=await klien.rpc('yatim_acara_tutup',{p_id:a.id,p_tutup:!a.ditutup});
+      if(r.error){ b.disabled=false; mesej('ralat',ralat(r.error)); return; }
+      mesej('ok',a.ditutup?'Acara dibuka semula.':'Acara ditutup.'); bukaAcara(a.id);
+    }));
+    if(!a.ditutup) ak.appendChild(butang('Padam acara',async function(b){
+      if(!confirm('Padam acara "'+a.nama+'"? Tindakan ini tidak boleh dibatalkan.')) return;
+      b.disabled=true; var r=await klien.rpc('yatim_acara_padam',{p_id:a.id});
+      if(r.error){ b.disabled=false; mesej('ralat',ralat(r.error)); return; }
+      mesej('ok','Acara dipadam.'); keSenarai();
+    }));
+    k.appendChild(ak);
+  }
+  function lukisKiraan(){
+    var k=$('kiraan'); if(!k) return; k.textContent='';
+    var n=penerima.filter(function(x){ return x.diterima; }).length;
+    var p=el('p',null,n+' sudah terima, '+(penerima.length-n)+' belum'); p.style.marginTop='10px'; p.style.fontWeight='700'; k.appendChild(p); k.appendChild(bar(n,penerima.length));
+  }
+  function lukisTanda(){
+    var q=$('aCari').value.trim().toLowerCase(), t=$('aTapis').value, s=$('senTanda'); s.textContent='';
+    var h=penerima.filter(function(x){ return (!t || (t==='sudah')===x.diterima) && (!q || [x.nama,x.no_rumah].some(function(v){ return v && v.toLowerCase().indexOf(q)>=0; })); });
+    if(!h.length){ s.appendChild(el('p','lembut','Tiada nama sepadan.')); return; }
+    h.forEach(function(x){ s.appendChild(barisTanda(x)); });
+  }
+  function barisTanda(x){
+    var boleh=URUS && !semasa.ditutup, l=el('label'), c=document.createElement('input'), w=el('span'), nota=el('small'), id=semasa.id;
+    c.type='checkbox'; c.disabled=!boleh; w.appendChild(el('b',null,x.bil+'. '+x.nama));
+    w.appendChild(el('small',null,[x.no_rumah||'No. rumah tiada',x.tahun_lahir?(tahunIni-x.tahun_lahir)+' tahun':''].filter(Boolean).join(' · '))); w.appendChild(nota);
+    function segar(){ c.checked=x.diterima; l.className='tick'+(x.diterima?' sudah':'')+(boleh?'':' kunci'); nota.textContent=x.diterima?'Diterima'+(x.masa?' '+masa(x.masa):'')+(x.oleh?' · ditanda oleh '+x.oleh:''):''; }
+    c.addEventListener('change',async function(){
+      var mahu=c.checked;
+      if(!mahu && !confirm('Batalkan tanda terima untuk '+x.nama+'?')){ c.checked=true; return; }
+      c.disabled=true; nota.textContent='Menyimpan...';
+      var r; try{ r=await klien.rpc('yatim_tanda_terima',{p_acara:id,p_yatim:x.id,p_terima:mahu}); }catch(e){ r={error:e}; }
+      c.disabled=false;
+      if(r.error){ segar(); nota.textContent='Gagal disimpan: '+ralat(r.error); nota.style.color='var(--merah)'; return; }
+      nota.style.color=''; x.diterima=mahu; x.masa=mahu?new Date().toISOString():null; x.oleh=null; segar(); if(semasa && semasa.id===id) lukisKiraan();
+    });
+    segar(); l.appendChild(c); l.appendChild(w); return l;
+  }
+  $('aCari').addEventListener('input',lukisTanda); $('aTapis').addEventListener('change',lukisTanda);
   muat();
 })();
 </script>
