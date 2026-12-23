@@ -53,6 +53,8 @@ td input{padding:5px 6px;font-size:.85rem;min-width:92px}
 svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;fill:#5a6b63}
 @media (max-width:700px){.stat{grid-template-columns:1fr 1fr}}
 .sembunyi{display:none}
+#cetak{display:none}
+@media print{body>*:not(#cetak){display:none!important}#cetak{display:block!important;font-size:12pt;color:#000;line-height:1.5}#cetak .tp{white-space:pre-wrap;text-align:justify}}
 </style>
 </head>
 <body>
@@ -204,7 +206,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
         <h2 id="pTajuk">Tambah ceramah / aktiviti / pengumuman</h2>
         <form id="fP" autocomplete="off">
           <div class="baris">
-            <div><label for="pJenis">Terbitkan sebagai</label><select id="pJenis"><option value="ceramah">Ceramah (kad Ceramah)</option><option value="aktiviti">Aktiviti (kad Aktiviti)</option><option value="pengumuman">Pengumuman (kad Pengumuman)</option></select></div>
+            <div><label for="pJenis">Terbitkan sebagai</label><select id="pJenis"><option value="ceramah">Ceramah (kad Ceramah)</option><option value="aktiviti">Aktiviti (kad Aktiviti)</option><option value="pengumuman">Pengumuman (kad Pengumuman)</option><option value="draf">Draf surat / kenyataan (dalaman, tidak dipaparkan)</option></select></div>
             <div><label for="pTajukIn">Tajuk</label><input id="pTajukIn" maxlength="150" required></div>
             <div><label for="pUlang">Berulang?</label><select id="pUlang"><option value="tiada">Tidak, sekali sahaja</option><option value="bulanan">Setiap bulan (cth: Sabtu minggu pertama)</option><option value="mingguan">Setiap minggu</option></select></div>
             <div id="wMinggu" class="sembunyi"><label for="pMinggu">Minggu ke-</label><select id="pMinggu"><option value="1">Minggu pertama</option><option value="2">Minggu kedua</option><option value="3">Minggu ketiga</option><option value="4">Minggu keempat</option><option value="5">Minggu kelima</option></select></div>
@@ -216,21 +218,25 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
             <div style="display:none"><label for="pTempat">Tempat</label><input id="pTempat" maxlength="120" placeholder="Surau Al-Insyirah"></div>
             <div><label for="pPapar">Papar di laman utama</label><select id="pPapar"><option value="1">Ya</option><option value="0">Tidak</option></select></div>
           </div>
-          <label for="pIsi">Butiran (pilihan)</label><textarea id="pIsi" maxlength="1000"></textarea>
-          <label for="pGambar">Gambar / poster (pilihan)</label>
+          <label for="pIsi" id="lIsi">Butiran (pilihan)</label><textarea id="pIsi" maxlength="1000"></textarea>
+          <div id="wGambar"><label for="pGambar">Gambar / poster (pilihan)</label>
           <input id="pGambar" type="file" accept="image/png,image/jpeg,image/webp">
           <div id="pGambarInfo" class="lembut" style="margin:6px 0"></div>
           <img id="pGambarPrev" alt="Pratonton gambar" style="display:none;max-width:220px;max-height:300px;border-radius:10px;border:1px solid var(--garis);margin:6px 0">
           <label id="wBuangGambar" class="sembunyi" style="display:flex;align-items:center;gap:6px;font-weight:600"><input type="checkbox" id="pBuangGambar" style="width:auto;margin:0"> Buang gambar sedia ada</label>
+          </div>
           <button class="btn utama" type="submit" id="btnP">Simpan</button>
           <button class="btn sembunyi" type="button" id="btnPBatal">Batal edit</button>
         </form>
+        <p class="lembut" id="notaDraf" style="margin-top:8px;display:none"><b>Draf dalaman:</b> hanya AJK yang boleh melihatnya dan tidak akan dipaparkan di laman utama. Gunakan butang Cetak pada senarai untuk mencetak di atas letterhead surau.</p>
         <p class="lembut" style="margin-top:8px">Pengumuman sekali sahaja dengan tarikh akan hilang selepas tarikh itu berlalu. Yang berulang dipaparkan secara automatik: 3 tarikh seterusnya untuk bulanan, 2 untuk mingguan.</p>
       </div>
       <div class="kad"><h2>Senarai</h2><div id="senaraiP"><p class="lembut">Memuatkan...</p></div></div>
     </section>
   </div>
 </main>
+<div id="cetak"></div>
+<script src="kop.js"></script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -546,7 +552,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
       var d = el('div','item'), kiri = document.createElement('div');
       if(jFotoMap[x.id]){ var av = document.createElement('img'); av.src = jFotoMap[x.id]; av.alt=''; av.style.cssText='width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--hijau);float:left;margin-right:10px'; kiri.appendChild(av); }
       kiri.appendChild(el('b',null,x.jawatan+' — '+x.nama));
-      var s = el('small',null,[x.sesi, x.no_telefon, x.papar?'Dipaparkan':'Tidak dipaparkan'].filter(Boolean).join(' · '));
+      var s = el('small',null,[x.sesi, x.no_telefon, x.jenis==='draf'?'Dalaman · tidak dipaparkan':(x.papar?'Dipaparkan':'Tidak dipaparkan')].filter(Boolean).join(' · '));
       kiri.appendChild(s); d.appendChild(kiri);
       var a = el('div','aks'), be = el('button',null,'Edit'), bp = el('button',null,'Padam'); be.type=bp.type='button';
       be.addEventListener('click', function(){
@@ -640,7 +646,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
 
   // ---- Pengumuman ----
   var pEdit = null, pData = [];
-  var JENIS = {ceramah:'Ceramah',aktiviti:'Aktiviti',pengumuman:'Pengumuman'};
+  var JENIS = {ceramah:'Ceramah',aktiviti:'Aktiviti',pengumuman:'Pengumuman',draf:'Draf dalaman'};
   var HARI_N = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'], MINGGU_N = ['','pertama','kedua','ketiga','keempat','kelima'];
   function paparUlang(){
     var u = $('pUlang').value;
@@ -648,6 +654,14 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
     $('lTarikh').textContent = u==='tiada' ? 'Tarikh (kosong = tiada tarikh)' : 'Mula daripada tarikh (pilihan)';
   }
   $('pUlang').addEventListener('change', paparUlang);
+  function jenisDraf(){
+    var d = $('pJenis').value==='draf';
+    ['pUlang','pMasa','pPenceramah','pPapar'].forEach(function(k){ $(k).parentNode.style.display = d ? 'none' : ''; });
+    $('wGambar').style.display = d ? 'none' : ''; $('notaDraf').style.display = d ? '' : 'none';
+    if(d){ $('wMinggu').classList.add('sembunyi'); $('wHari').classList.add('sembunyi'); $('wHingga').classList.add('sembunyi'); $('pUlang').value='tiada'; $('pPapar').value='0'; $('lTarikh').textContent='Tarikh surat (pilihan)'; $('lIsi').textContent='Isi surat / kenyataan'; $('pIsi').maxLength=8000; $('pIsi').rows=14; }
+    else { paparUlang(); $('lIsi').textContent='Butiran (pilihan)'; $('pIsi').maxLength=1000; $('pIsi').rows=4; }
+  }
+  $('pJenis').addEventListener('change', jenisDraf);
   var pGambarBaru = null, pAdaGambar = {};
   function kecilkanGambar(fail){
     return new Promise(function(ok, gagal){
@@ -673,7 +687,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
     try{ pGambarBaru = await kecilkanGambar(f); $('pGambarPrev').src = pGambarBaru; $('pGambarPrev').style.display = ''; $('pGambarInfo').textContent = 'Gambar dikecilkan secara automatik ('+Math.round(pGambarBaru.length*0.75/1024)+' KB).'; $('pBuangGambar').checked = false; }
     catch(e){ mesej('ralat', e.message); this.value=''; }
   });
-  function resetP(){ pEdit=null; pGambarBaru=null; $('pGambarPrev').style.display='none'; $('pGambarInfo').textContent=''; $('wBuangGambar').classList.add('sembunyi'); $('pBuangGambar').checked=false; $('fP').reset(); paparUlang(); $('pTajuk').textContent='Tambah pengumuman / ceramah'; $('btnPBatal').classList.add('sembunyi'); }
+  function resetP(){ pEdit=null; pGambarBaru=null; $('pGambarPrev').style.display='none'; $('pGambarInfo').textContent=''; $('wBuangGambar').classList.add('sembunyi'); $('pBuangGambar').checked=false; $('fP').reset(); paparUlang(); jenisDraf(); $('pTajuk').textContent='Tambah pengumuman / ceramah'; $('btnPBatal').classList.add('sembunyi'); }
   async function muatP(){
     var r = await klien.from('pengumuman').select('*').order('tarikh',{ascending:false,nullsFirst:true}).limit(200);
     var b = $('senaraiP'); b.textContent='';
@@ -689,8 +703,8 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
       d.appendChild(kiri);
       var a = el('div','aks'), be = el('button',null,'Edit'), bp = el('button',null,'Padam'); be.type=bp.type='button';
       be.addEventListener('click', function(){
-        pEdit=x.id; $('pJenis').value=x.jenis; $('pTajukIn').value=x.tajuk; $('pTarikh').value=x.tarikh||''; $('pUlang').value=x.ulang||'tiada'; $('pHari').value=String(x.ulang_hari==null?6:x.ulang_hari); $('pMinggu').value=String(x.ulang_minggu||1); $('pHingga').value=x.ulang_hingga||''; paparUlang(); $('pMasa').value=x.masa||''; $('pPenceramah').value=x.penceramah||''; $('pTempat').value=x.tempat||''; $('pIsi').value=x.isi||''; $('pPapar').value=x.papar?'1':'0'; pGambarBaru=null; $('pGambar').value=''; $('pGambarPrev').style.display='none'; $('pBuangGambar').checked=false; $('pGambarInfo').textContent = pAdaGambar[x.id] ? 'Gambar sedia ada akan dikekalkan. Pilih fail baharu untuk menggantikannya.' : ''; $('wBuangGambar').classList.toggle('sembunyi', !pAdaGambar[x.id]);
-        $('pTajuk').textContent='Edit pengumuman'; $('btnPBatal').classList.remove('sembunyi'); window.scrollTo({top:0,behavior:'smooth'});
+        pEdit=x.id; $('pJenis').value=x.jenis; jenisDraf(); $('pTajukIn').value=x.tajuk; $('pTarikh').value=x.tarikh||''; $('pUlang').value=x.ulang||'tiada'; $('pHari').value=String(x.ulang_hari==null?6:x.ulang_hari); $('pMinggu').value=String(x.ulang_minggu||1); $('pHingga').value=x.ulang_hingga||''; paparUlang(); $('pMasa').value=x.masa||''; $('pPenceramah').value=x.penceramah||''; $('pTempat').value=x.tempat||''; $('pIsi').value=x.isi||''; $('pPapar').value=x.papar?'1':'0'; pGambarBaru=null; $('pGambar').value=''; $('pGambarPrev').style.display='none'; $('pBuangGambar').checked=false; $('pGambarInfo').textContent = pAdaGambar[x.id] ? 'Gambar sedia ada akan dikekalkan. Pilih fail baharu untuk menggantikannya.' : ''; $('wBuangGambar').classList.toggle('sembunyi', !pAdaGambar[x.id]);
+        jenisDraf(); $('pTajuk').textContent='Edit pengumuman'; $('btnPBatal').classList.remove('sembunyi'); window.scrollTo({top:0,behavior:'smooth'});
       });
       bp.addEventListener('click', async function(){
         if(!confirm('Padam "'+x.tajuk+'"?')) return;
@@ -698,7 +712,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
         if(r2.error){ mesej('ralat','Gagal memadam.'+butiran(r2.error)); return; }
         mesej('ok','Dipadam.'); muatP();
       });
-      a.appendChild(be); a.appendChild(bp); d.appendChild(a); b.appendChild(d);
+      if(x.jenis==='draf'){ var bc = el('button',null,'Cetak'); bc.type='button'; bc.addEventListener('click', function(){ cetakDraf(x); }); a.appendChild(bc); } a.appendChild(be); a.appendChild(bp); d.appendChild(a); b.appendChild(d);
     });
   }
   $('btnMod').addEventListener('click', async function(){
@@ -775,17 +789,34 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
   $('fP').addEventListener('submit', async function(e){
     e.preventDefault();
     var o = { jenis:$('pJenis').value, tajuk:$('pTajukIn').value.trim(), tarikh:$('pTarikh').value||null, ulang:$('pUlang').value, ulang_hari:$('pUlang').value==='tiada'?null:parseInt($('pHari').value,10), ulang_minggu:$('pUlang').value==='bulanan'?parseInt($('pMinggu').value,10):null, ulang_hingga:($('pUlang').value!=='tiada' && $('pHingga').value)?$('pHingga').value:null, masa:$('pMasa').value.trim()||null, penceramah:$('pPenceramah').value.trim()||null, tempat:$('pTempat').value.trim()||null, isi:$('pIsi').value.trim()||null, papar:$('pPapar').value==='1' };
+    if(o.jenis==='draf'){ o.papar=false; o.ulang='tiada'; o.ulang_hari=null; o.ulang_minggu=null; o.ulang_hingga=null; o.masa=null; o.penceramah=null; o.tempat=null; }
     if(o.tajuk.length<3){ mesej('ralat','Tajuk terlalu pendek.'); return; }
     $('btnP').disabled = true;
     var r = pEdit ? await klien.from('pengumuman').update(o).eq('id', pEdit).select('id').single() : await klien.from('pengumuman').insert(o).select('id').single();
     if(r.error){ $('btnP').disabled = false; mesej('ralat','Gagal menyimpan.'+butiran(r.error)); return; }
     var pid = r.data.id, rg = null;
-    if(pGambarBaru) rg = await klien.from('pengumuman_gambar').upsert({pengumuman_id:pid, gambar:pGambarBaru},{onConflict:'pengumuman_id'});
+    if(o.jenis==='draf'){ rg = await klien.from('pengumuman_gambar').delete().eq('pengumuman_id', pid); } else if(pGambarBaru) rg = await klien.from('pengumuman_gambar').upsert({pengumuman_id:pid, gambar:pGambarBaru},{onConflict:'pengumuman_id'});
     else if($('pBuangGambar').checked) rg = await klien.from('pengumuman_gambar').delete().eq('pengumuman_id', pid);
     $('btnP').disabled = false;
     if(rg && rg.error){ mesej('ralat','Pengumuman disimpan tetapi gambar gagal disimpan.'+butiran(rg.error)); muatP(); return; }
     mesej('ok', pEdit?'Dikemas kini.':'Ditambah.'); resetP(); muatP();
   });
+
+  // ---- Cetak draf surat / kenyataan (letterhead rasmi) ----
+  function cetakDraf(x){
+    var c = $('cetak'); c.textContent=''; pasangKop(c);
+    var BLNM=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+    var t = x.tarikh ? x.tarikh.split('-') : null;
+    var tk = t ? (parseInt(t[2],10)+' '+BLNM[parseInt(t[1],10)-1]+' '+t[0]) : '';
+    function p(teks, gaya, kelas){ var e=document.createElement('p'); e.textContent=teks; if(gaya) e.style.cssText=gaya; if(kelas) e.className=kelas; c.appendChild(e); return e; }
+    if(tk) p('Tarikh: '+tk, 'text-align:right;margin:0 0 14px');
+    p(x.tajuk.toUpperCase(), 'text-align:center;font-weight:800;font-size:14pt;text-decoration:underline;margin:10px 0 16px');
+    p(x.isi||'', 'margin:0 0 18px', 'tp');
+    p('Sekian, terima kasih.', 'margin:0 0 6px');
+    p('Pengerusi / Setiausaha', 'width:260px;margin-top:70px;border-top:1px solid #000;padding-top:4px;text-align:center');
+    var bersih=function(){ c.textContent=''; window.removeEventListener('afterprint',bersih); }; window.addEventListener('afterprint',bersih);
+    setTimeout(function(){ window.print(); }, 150);
+  }
 
   // ---- Dashboard kutipan ----
   var BLN_D = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
