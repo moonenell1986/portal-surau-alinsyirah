@@ -54,7 +54,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
 @media (max-width:700px){.stat{grid-template-columns:1fr 1fr}}
 .sembunyi{display:none}
 #cetak{display:none}
-@media print{html,body{background:#fff!important}body>*:not(#cetak){display:none!important}#cetak{display:block!important;background:#fff!important;font-size:17pt;color:#000;line-height:1.6}#cetak .tp{white-space:pre-wrap;text-align:justify}}
+@media print{html,body{background:#fff!important}body>*:not(#cetak){display:none!important}#cetak{display:block!important;background:#fff!important;font-size:21pt;color:#000;line-height:1.6}#cetak .tp{white-space:pre-wrap;text-align:justify}}
 </style>
 </head>
 <body>
@@ -215,6 +215,9 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
             <div><label for="pTarikh" id="lTarikh">Tarikh (kosong = tiada tarikh)</label><input id="pTarikh" type="date"></div>
             <div><label for="pMasa">Masa</label><input id="pMasa" maxlength="40" placeholder="Lepas Maghrib / 8.30 malam"></div>
             <div><label for="pPenceramah" id="lPenceramah">Penceramah</label><input id="pPenceramah" maxlength="120"></div>
+            <div id="wSign" style="display:none;grid-column:1/-1"><label for="pSignPilih">Penandatangan surat (pilih AJK, boleh diedit)</label>
+              <select id="pSignPilih"><option value="">- Pilih daripada senarai AJK -</option></select>
+              <div class="baris" style="margin-top:6px"><div><label for="pSignNama">Nama penandatangan</label><input id="pSignNama" maxlength="120" placeholder="Nama penuh"></div><div><label for="pSignJaw">Jawatan</label><input id="pSignJaw" maxlength="120" placeholder="Contoh: Setiausaha"></div></div></div>
             <div style="display:none"><label for="pTempat">Tempat</label><input id="pTempat" maxlength="120" placeholder="Surau Al-Insyirah"></div>
             <div><label for="pPapar">Papar di laman utama</label><select id="pPapar"><option value="1">Ya</option><option value="0">Tidak</option></select></div>
           </div>
@@ -654,10 +657,18 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
     $('lTarikh').textContent = u==='tiada' ? 'Tarikh (kosong = tiada tarikh)' : 'Mula daripada tarikh (pilihan)';
   }
   $('pUlang').addEventListener('change', paparUlang);
+  var ajkSenarai = [];
+  async function muatAjkSign(){
+    var r = await klien.from('jawatankuasa').select('jawatan,nama,urutan').order('urutan').order('jawatan');
+    if(r.error || !r.data) return; ajkSenarai = r.data; var sel = $('pSignPilih');
+    r.data.forEach(function(a, i){ var o = document.createElement('option'); o.value = String(i); o.textContent = a.jawatan+' - '+a.nama; sel.appendChild(o); });
+  }
+  $('pSignPilih').addEventListener('change', function(){ var a = ajkSenarai[parseInt(this.value,10)]; if(a){ $('pSignNama').value = a.nama; $('pSignJaw').value = a.jawatan; } });
+  muatAjkSign();
   function jenisDraf(){
     var d = $('pJenis').value==='draf';
     ['pUlang','pMasa','pPenceramah','pPapar'].forEach(function(k){ $(k).parentNode.style.display = d ? 'none' : ''; });
-    $('wGambar').style.display = d ? 'none' : ''; $('notaDraf').style.display = d ? '' : 'none';
+    $('wGambar').style.display = d ? 'none' : ''; $('wSign').style.display = d ? '' : 'none'; $('notaDraf').style.display = d ? '' : 'none';
     if(d){ $('wMinggu').classList.add('sembunyi'); $('wHari').classList.add('sembunyi'); $('wHingga').classList.add('sembunyi'); $('pUlang').value='tiada'; $('pPapar').value='0'; $('lTarikh').textContent='Tarikh surat (pilihan)'; $('lIsi').textContent='Isi surat / kenyataan'; $('pIsi').maxLength=8000; $('pIsi').rows=14; }
     else { paparUlang(); $('lIsi').textContent='Butiran (pilihan)'; $('pIsi').maxLength=1000; $('pIsi').rows=4; }
   }
@@ -704,7 +715,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
       var a = el('div','aks'), be = el('button',null,'Edit'), bp = el('button',null,'Padam'); be.type=bp.type='button';
       be.addEventListener('click', function(){
         pEdit=x.id; $('pJenis').value=x.jenis; jenisDraf(); $('pTajukIn').value=x.tajuk; $('pTarikh').value=x.tarikh||''; $('pUlang').value=x.ulang||'tiada'; $('pHari').value=String(x.ulang_hari==null?6:x.ulang_hari); $('pMinggu').value=String(x.ulang_minggu||1); $('pHingga').value=x.ulang_hingga||''; paparUlang(); $('pMasa').value=x.masa||''; $('pPenceramah').value=x.penceramah||''; $('pTempat').value=x.tempat||''; $('pIsi').value=x.isi||''; $('pPapar').value=x.papar?'1':'0'; pGambarBaru=null; $('pGambar').value=''; $('pGambarPrev').style.display='none'; $('pBuangGambar').checked=false; $('pGambarInfo').textContent = pAdaGambar[x.id] ? 'Gambar sedia ada akan dikekalkan. Pilih fail baharu untuk menggantikannya.' : ''; $('wBuangGambar').classList.toggle('sembunyi', !pAdaGambar[x.id]);
-        jenisDraf(); $('pTajuk').textContent='Edit pengumuman'; $('btnPBatal').classList.remove('sembunyi'); window.scrollTo({top:0,behavior:'smooth'});
+        if(x.jenis==='draf'){ var ps=(x.penandatangan||'').split('\n'); $('pSignNama').value=ps[0]||''; $('pSignJaw').value=ps[1]||''; $('pSignPilih').value=''; } jenisDraf(); $('pTajuk').textContent='Edit pengumuman'; $('btnPBatal').classList.remove('sembunyi'); window.scrollTo({top:0,behavior:'smooth'});
       });
       bp.addEventListener('click', async function(){
         if(!confirm('Padam "'+x.tajuk+'"?')) return;
@@ -789,7 +800,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
   $('fP').addEventListener('submit', async function(e){
     e.preventDefault();
     var o = { jenis:$('pJenis').value, tajuk:$('pTajukIn').value.trim(), tarikh:$('pTarikh').value||null, ulang:$('pUlang').value, ulang_hari:$('pUlang').value==='tiada'?null:parseInt($('pHari').value,10), ulang_minggu:$('pUlang').value==='bulanan'?parseInt($('pMinggu').value,10):null, ulang_hingga:($('pUlang').value!=='tiada' && $('pHingga').value)?$('pHingga').value:null, masa:$('pMasa').value.trim()||null, penceramah:$('pPenceramah').value.trim()||null, tempat:$('pTempat').value.trim()||null, isi:$('pIsi').value.trim()||null, papar:$('pPapar').value==='1' };
-    if(o.jenis==='draf'){ o.papar=false; o.ulang='tiada'; o.ulang_hari=null; o.ulang_minggu=null; o.ulang_hingga=null; o.masa=null; o.penceramah=null; o.tempat=null; }
+    if(o.jenis==='draf'){ o.papar=false; o.ulang='tiada'; o.ulang_hari=null; o.ulang_minggu=null; o.ulang_hingga=null; o.masa=null; o.penceramah=null; o.tempat=null; var sn=$('pSignNama').value.trim(), sj=$('pSignJaw').value.trim(); o.penandatangan = (sn||sj) ? (sn+'\n'+sj) : null; } else { o.penandatangan=null; }
     if(o.tajuk.length<3){ mesej('ralat','Tajuk terlalu pendek.'); return; }
     $('btnP').disabled = true;
     var r = pEdit ? await klien.from('pengumuman').update(o).eq('id', pEdit).select('id').single() : await klien.from('pengumuman').insert(o).select('id').single();
@@ -810,10 +821,13 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
     var tk = t ? (parseInt(t[2],10)+' '+BLNM[parseInt(t[1],10)-1]+' '+t[0]) : '';
     function p(teks, gaya, kelas){ var e=document.createElement('p'); e.textContent=teks; if(gaya) e.style.cssText=gaya; if(kelas) e.className=kelas; c.appendChild(e); return e; }
     if(tk) p('Tarikh: '+tk, 'text-align:right;margin:0 0 14px');
-    p(x.tajuk.toUpperCase(), 'text-align:center;font-weight:800;font-size:22pt;line-height:1.3;text-decoration:underline;margin:14px 0 22px');
+    p(x.tajuk.toUpperCase(), 'text-align:center;font-weight:800;font-size:27pt;line-height:1.3;text-decoration:underline;margin:14px 0 22px');
     p(x.isi||'', 'margin:0 0 18px', 'tp');
     p('Sekian, terima kasih.', 'margin:0 0 6px');
-    p('Pengerusi / Setiausaha', 'width:260px;margin-top:70px;border-top:1px solid #000;padding-top:4px;text-align:center');
+    var ps=(x.penandatangan||'').split('\n'), sn=(ps[0]||'').trim(), sj=(ps[1]||'').trim();
+    var sg=document.createElement('div'); sg.style.cssText='width:440px;max-width:100%;margin-top:90px;border-top:1px solid #000;padding-top:6px;text-align:center;page-break-inside:avoid';
+    var s1=document.createElement('div'); s1.style.cssText='font-weight:800'; s1.textContent=sn.toUpperCase(); var s2=document.createElement('div'); s2.textContent = sj || (sn ? '' : 'Pengerusi / Setiausaha');
+    if(sn) sg.appendChild(s1); sg.appendChild(s2); c.appendChild(sg);
     var bersih=function(){ c.textContent=''; window.removeEventListener('afterprint',bersih); }; window.addEventListener('afterprint',bersih);
     setTimeout(function(){ window.print(); }, 150);
   }
