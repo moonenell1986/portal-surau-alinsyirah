@@ -5,7 +5,7 @@ window.KOP=KOP;
 window.pasangKop=function(c){var i=new Image();i.className='kop-latar';i.alt='';i.src=KOP;c.insertBefore(i,c.firstChild);return i;};
 var s=document.createElement('style');
 s.textContent='.kop-latar{display:none}'+
-'@media print{@page{size:A4;margin:14mm 0 16mm 0}@page:first{margin-top:0}'+
+'@media print{html,body{background:#fff!important}@page{size:A4;margin:14mm 0 16mm 0}@page:first{margin-top:0}'+
 '#cetak{padding:0 16mm!important}'+
 '#cetak .kop-latar{display:block;width:210mm;max-width:none;height:36.3mm;margin:0 0 8mm -16mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
 document.head.appendChild(s);
