@@ -85,7 +85,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
     <section id="t-solat">
       <div class="kad">
         <h2>Zon waktu solat</h2>
-        <p class="lembut">Laman utama memaparkan waktu bagi zon yang <b>disimpan</b> di sini. Klang dan Kuala Langat ialah <b>SGR03</b>. Sila semak zon di e-solat.gov.my jika tidak pasti.</p>
+        <p class="lembut">Laman utama memaparkan waktu bagi zon yang <b>disimpan</b> di sini. Dua sumber boleh dipilih: <b>JAKIM</b> (zon SGR01-SGR03, sehingga 31 Dis 2026) atau <b>Jabatan Mufti Negeri Selangor</b> (takwim 9 daerah, mulai 1 Jan 2027; Klang ialah <b>JMS08</b>). Waktu JMNS tiada sambungan automatik: ia dimasukkan daripada takwim rasmi JMNS melalui bahagian tampal CSV di bawah.</p>
         <label for="zon">Pilih zon</label>
         <select id="zon"></select>
         <button type="button" class="btn utama" id="btnZon">Simpan zon paparan</button>
@@ -257,6 +257,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
 
   // ---- Zon JAKIM ----
   var ZON = [
+   ['Jabatan Mufti Negeri Selangor (JMNS) - takwim daerah, mulai 1 Jan 2027',[['JMS01','Gombak'],['JMS02','Hulu Langat'],['JMS03','Hulu Selangor'],['JMS04','Petaling'],['JMS05','Sepang'],['JMS06','Sabak Bernam'],['JMS07','Kuala Selangor'],['JMS08','Klang'],['JMS09','Kuala Langat']]],
    ['Selangor',[['SGR01','Gombak, Petaling, Sepang, Hulu Langat, Hulu Selangor, Shah Alam'],['SGR02','Kuala Selangor, Sabak Bernam'],['SGR03','Klang, Kuala Langat']]],
    ['Wilayah Persekutuan',[['WLY01','Kuala Lumpur, Putrajaya'],['WLY02','Labuan']]],
    ['Johor',[['JHR01','Pulau Aur, Pulau Pemanggil'],['JHR02','Johor Bahru, Kota Tinggi, Mersing, Kulai'],['JHR03','Kluang, Pontian'],['JHR04','Batu Pahat, Muar, Segamat, Gemas']]],
@@ -338,6 +339,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
     return undefined;
   }
   async function dariSumber(){
+    if(/^JMS/.test(sel.value)){ nota('info','Waktu Jabatan Mufti Selangor tiada sambungan automatik. Masukkan daripada takwim rasmi (muftiselangor.gov.my/takwim-solat) melalui tampal CSV atau edit jadual.'); return; }
     var bln = $('bulan').value || bulanSemasa(), p = bln.split('-');
     $('btnSumber').disabled = true; nota('info','Menarik data dari sumber luar...');
     try{
