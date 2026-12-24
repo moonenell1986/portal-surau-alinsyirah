@@ -817,7 +817,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
 
   // ---- Cetak draf surat / kenyataan (letterhead rasmi) ----
   function cetakDraf(x){
-    var c = $('cetak'); c.textContent=''; pasangKop(c);
+    var c = $('cetak'); c.textContent=''; pasangKop(c, (x.isi||'').length < 1800);
     var BLNM=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
     var t = x.tarikh ? x.tarikh.split('-') : null;
     var tk = t ? (parseInt(t[2],10)+' '+BLNM[parseInt(t[1],10)-1]+' '+t[0]) : '';
