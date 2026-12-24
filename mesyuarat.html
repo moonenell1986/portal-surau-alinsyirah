@@ -68,7 +68,7 @@ textarea{resize:vertical}
   <div id="pAdmin" class="sembunyi">
     <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
     <div class="kad">
-      <h2>Cipta Mesyuarat</h2>
+      <h2 id="hForm">Cipta Mesyuarat</h2>
       <form id="fM" novalidate>
         <div class="grid">
           <div class="penuh"><label for="mJenis">Jenis mesyuarat</label><select id="mJenis"><option value="ajk">Mesyuarat AJK</option><option value="agung">Mesyuarat Agung (semua ahli kariah)</option></select></div>
@@ -77,7 +77,7 @@ textarea{resize:vertical}
           <div><label for="mLokasi">Lokasi</label><input id="mLokasi" maxlength="150" value="Surau Al-Insyirah"></div>
           <div class="penuh"><label for="mAgenda">Agenda (pilihan)</label><textarea id="mAgenda" rows="3" maxlength="2000"></textarea></div>
         </div>
-        <button class="btn hijau" type="submit" id="btnM">Simpan mesyuarat</button>
+        <button class="btn hijau" type="submit" id="btnM">Simpan mesyuarat</button> <button class="sek sembunyi" type="button" id="btnMBatal" style="margin-left:8px">Batal sunting</button>
       </form>
     </div>
     <div class="kad">
@@ -157,6 +157,7 @@ textarea{resize:vertical}
       if(m.jenis==='agung') btn('Kehadiran ahli kariah (tanda hadir)','utama',function(){ location.href='kehadiran-ahli.html?m='+encodeURIComponent(m.id); });
       btn(terbuka===m.id?'Tutup kehadiran':'Lihat kehadiran','',function(){ terbuka=(terbuka===m.id?null:m.id); qrData=(terbuka===m.id?qrData:null); lukis(); });
       if(m.status==='dirancang'||m.status==='sedang_berlangsung') btn(hebahId===m.id?'Tutup hebahan':'Hebahan mesyuarat','utama',function(){ hebahId=(hebahId===m.id?null:m.id); lukis(); });
+      btn('Sunting','',function(){ suntingM(m); });
       btn(minitId===m.id?'Tutup minit':(m.jenis==='agung'?'Minit mesyuarat agung':'Minit & kehadiran AJK'),'',function(){ minitId=(minitId===m.id?null:m.id); lukis(); });
       d.appendChild(ak);
       if(qrData && qrData.id===m.id) d.appendChild(kotakQr());
@@ -371,6 +372,22 @@ textarea{resize:vertical}
     tungguGambar($('cetak')).then(function(){ window.print(); });
   }
 
+  var editId=null;
+  function pad2(n){ return ('0'+n).slice(-2); }
+  function suntingM(m){
+    editId=m.id; kosong();
+    var t=new Date(m.tarikh_mula);
+    $('mJenis').value=m.jenis||'ajk'; $('mTajuk').value=m.tajuk||''; $('mLokasi').value=m.lokasi||''; $('mAgenda').value=m.agenda||'';
+    $('mMula').value=t.getFullYear()+'-'+pad2(t.getMonth()+1)+'-'+pad2(t.getDate())+'T'+pad2(t.getHours())+':'+pad2(t.getMinutes());
+    $('hForm').textContent='Sunting Mesyuarat'; $('btnM').textContent='Simpan perubahan'; $('btnMBatal').classList.remove('sembunyi');
+    $('fM').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  function tamatSunting(){
+    editId=null; $('fM').reset(); $('mLokasi').value='Surau Al-Insyirah'; $('mJenis').value='ajk';
+    $('hForm').textContent='Cipta Mesyuarat'; $('btnM').textContent='Simpan mesyuarat'; $('btnMBatal').classList.add('sembunyi');
+  }
+  $('btnMBatal').addEventListener('click',tamatSunting);
+
   async function ubahStatus(m,st){
     kosong();
     if(st==='dibatalkan' && !window.confirm('Batalkan mesyuarat ini?')) return;
@@ -387,6 +404,13 @@ textarea{resize:vertical}
     if(tajuk.length<3){ mesej('ralat','Tajuk terlalu pendek.'); return; }
     if(!mula){ mesej('ralat','Sila pilih tarikh dan masa mula.'); return; }
     var b=$('btnM'); b.disabled=true;
+    if(editId){
+      var u=await klien.from('mesyuarat').update({tajuk:tajuk,agenda:$('mAgenda').value.trim()||null,lokasi:$('mLokasi').value.trim()||null,tarikh_mula:new Date(mula).toISOString(),jenis:$('mJenis').value}).eq('id',editId).select('id');
+      b.disabled=false;
+      if(u.error){ mesej('ralat','Tidak berjaya.'+butiran(u.error)); return; }
+      if(!u.data||!u.data.length){ mesej('ralat','Tiada perubahan dibuat (tiada kebenaran).'); return; }
+      tamatSunting(); await muatSenarai(); mesej('ok','Mesyuarat dikemas kini.'); return;
+    }
     var r=await klien.from('mesyuarat').insert({
       tajuk:tajuk, agenda:$('mAgenda').value.trim()||null, lokasi:$('mLokasi').value.trim()||null,
       tarikh_mula:new Date(mula).toISOString(), dicipta_oleh:sesi.user.id, jenis:$('mJenis').value
