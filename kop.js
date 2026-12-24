@@ -23,7 +23,7 @@ window.cetakPdf=async function(c,o){
     Array.prototype.forEach.call(w.querySelectorAll('.tp'),function(e){e.style.whiteSpace='pre-wrap';});
     document.body.appendChild(w);
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-    if(kop&&kop.decode){try{await kop.decode();}catch(e){}}
+    await Promise.all(Array.prototype.map.call(w.querySelectorAll('img'),function(i){return i.decode?i.decode().catch(function(){}):0;}));
     if(o.muatSatu){var f=o.fontPt||11.5,t=0;while(w.scrollHeight>1118&&w.scrollHeight<1118*1.3&&t<8){f=f*0.95;w.style.fontSize=f+'pt';t++;}}
     var cv=await window.html2canvas(w,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:1100,onclone:function(d){d.documentElement.style.webkitTextSizeAdjust='100%';d.documentElement.style.textSizeAdjust='100%';var st=d.createElement('style');st.textContent='#cetak-pdf,#cetak-pdf *{-webkit-text-size-adjust:100%;text-size-adjust:100%}#cetak-pdf p,#cetak-pdf div,#cetak-pdf td,#cetak-pdf table{font-size:inherit;line-height:inherit}';d.head.appendChild(st);}});
     document.body.removeChild(w);
