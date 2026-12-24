@@ -830,8 +830,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
     var sg=document.createElement('div'); sg.style.cssText='width:440px;max-width:100%;margin-top:90px;border-top:1px solid #000;padding-top:6px;text-align:center;page-break-inside:avoid';
     var s1=document.createElement('div'); s1.style.cssText='font-weight:800'; s1.textContent=sn.toUpperCase(); var s2=document.createElement('div'); s2.textContent = sj || (sn ? '' : 'Pengerusi / Setiausaha');
     if(sn) sg.appendChild(s1); sg.appendChild(s2); c.appendChild(sg);
-    var bersih=function(){ c.textContent=''; window.removeEventListener('afterprint',bersih); }; window.addEventListener('afterprint',bersih);
-    setTimeout(function(){ window.print(); }, 150);
+    cetakPdf(c,{fontPt:21,lineHeight:1.6}).then(function(ok){ c.textContent=''; if(!ok) mesej('ralat','Gagal menjana PDF. Cuba lagi.'); });
   }
 
   // ---- Dashboard kutipan ----

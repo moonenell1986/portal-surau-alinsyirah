@@ -9,5 +9,40 @@ s.textContent='.kop-latar{display:none}'+
 '#cetak{padding:0 16mm!important}'+
 '#cetak .kop-latar{display:block;width:210mm;max-width:none;height:36.3mm;margin:0 0 8mm -16mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
 document.head.appendChild(s);
+
+/* Jana PDF A4 sebenar dalam pelayar (tanpa pengepala/pengaki pelayar; sesuai untuk Safari iPhone) */
+function muat(src){return new Promise(function(ok,gagal){if(document.querySelector('script[data-lib="'+src+'"]'))return ok();var e=document.createElement('script');e.src=src;e.setAttribute('data-lib',src);e.onload=ok;e.onerror=function(){gagal(new Error('muat '+src));};document.head.appendChild(e);});}
+window.cetakPdf=async function(c,o){
+  o=o||{};var tab=null;
+  try{tab=window.open('','_blank');if(tab&&tab.document){tab.document.write('<p style="font:16px sans-serif;padding:24px">Menyediakan surat PDF...</p>');}}catch(e){tab=null;}
+  try{
+    await muat('vendor/html2canvas.min.js');await muat('vendor/jspdf.umd.min.js');
+    var w=document.createElement('div');w.id='cetak-pdf';
+    w.style.cssText='position:fixed;left:-10000px;top:0;width:210mm;box-sizing:border-box;background:#fff;color:#000;padding:0 16mm 12mm;font-size:'+(o.fontPt||11.5)+'pt;line-height:'+(o.lineHeight||1.4)+';font-family:Arial,Helvetica,sans-serif';
+    Array.prototype.forEach.call(c.childNodes,function(n){w.appendChild(n.cloneNode(true));});
+    var kop=w.querySelector('.kop-latar');if(kop){kop.style.cssText='display:block;width:210mm;max-width:none;height:36.3mm;margin:0 0 8mm -16mm';}
+    Array.prototype.forEach.call(w.querySelectorAll('.tp'),function(e){e.style.whiteSpace='pre-wrap';});
+    document.body.appendChild(w);
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    if(kop&&kop.decode){try{await kop.decode();}catch(e){}}
+    var cv=await window.html2canvas(w,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+    document.body.removeChild(w);
+    var J=window.jspdf.jsPDF,pdf=new J({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+    var hMuka=Math.floor(cv.width*297/210),n=Math.max(1,Math.ceil((cv.height-4)/hMuka));
+    for(var i=0;i<n;i++){
+      var sub=document.createElement('canvas');sub.width=cv.width;sub.height=hMuka;var g=sub.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,sub.width,sub.height);
+      g.drawImage(cv,0,i*hMuka,cv.width,Math.min(hMuka,cv.height-i*hMuka),0,0,cv.width,Math.min(hMuka,cv.height-i*hMuka));
+      if(i)pdf.addPage('a4','portrait');
+      pdf.addImage(sub.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297,undefined,'FAST');
+    }
+    var blob=pdf.output('blob'),url=URL.createObjectURL(new Blob([blob],{type:'application/pdf'}));
+    if(tab&&!tab.closed){tab.location.href=url;}else{window.location.href=url;}
+    return true;
+  }catch(err){
+    if(tab&&!tab.closed)tab.close();
+    if(window.console)console.error(err);
+    return false;
+  }
+};
 window.addEventListener('afterprint',function(){var e=document.getElementById('kop-a4');if(e)e.remove();});
 })();

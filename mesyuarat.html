@@ -277,8 +277,7 @@ textarea{resize:vertical}
     p('Sekian, terima kasih.','margin-top:12px');
     p('Yang Benar,','margin-top:12px;margin-bottom:46px');
     var sg=el('p'); sg.style.cssText='margin:0;line-height:1.4'; ['..............................',(setiausaha||'(Nama Setiausaha)'),'Setiausaha,','Surau Al-Insyirah.'].forEach(function(l,i){ if(i) sg.appendChild(document.createElement('br')); sg.appendChild(document.createTextNode(l)); }); c.appendChild(sg);
-    var bersih=function(){ c.textContent=''; window.removeEventListener('afterprint',bersih); }; window.addEventListener('afterprint',bersih);
-    tungguGambar($('cetak')).then(function(){ window.print(); });
+    tungguGambar($('cetak')).then(async function(){ var ok=await cetakPdf(c,{fontPt:11.5,lineHeight:1.4}); c.textContent=''; if(!ok){ mesej('ralat','Gagal menjana PDF. Cuba lagi.'); } });
   }
 
   // ---- Minit & kehadiran AJK ----
