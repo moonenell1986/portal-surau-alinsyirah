@@ -4,7 +4,7 @@ var KOP='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABNgAAADXCAMAAAD/cRyIAAAAw
 window.KOP=KOP;
 window.pasangKop=function(c,satuMuka){if(satuMuka){var a4=document.getElementById('kop-a4')||document.createElement('style');a4.id='kop-a4';a4.textContent='@media print{@page{size:A4;margin:0}@page:first{margin:0}}';document.head.appendChild(a4);}var i=new Image();i.className='kop-latar';i.alt='';i.src=KOP;c.insertBefore(i,c.firstChild);return i;};
 var s=document.createElement('style');
-s.textContent='.kop-latar{display:none}'+
+s.textContent='html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.kop-latar{display:none}'+
 '@media print{html,body{background:#fff!important}@page{size:A4;margin:14mm 0 16mm 0}@page:first{margin-top:0}'+
 '#cetak{padding:0 16mm!important}'+
 '#cetak .kop-latar{display:block;width:210mm;max-width:none;height:36.3mm;margin:0 0 8mm -16mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}}';
@@ -17,14 +17,15 @@ window.cetakPdf=async function(c,o){
   try{
     await muat('vendor/html2canvas.min.js');await muat('vendor/jspdf.umd.min.js');
     var w=document.createElement('div');w.id='cetak-pdf';
-    w.style.cssText='position:fixed;left:-10000px;top:0;width:210mm;box-sizing:border-box;background:#fff;color:#000;padding:0 16mm 12mm;font-size:'+(o.fontPt||11.5)+'pt;line-height:'+(o.lineHeight||1.4)+';font-family:Arial,Helvetica,sans-serif';
+    w.style.cssText='-webkit-text-size-adjust:100%;text-size-adjust:100%;position:fixed;left:-10000px;top:0;width:210mm;box-sizing:border-box;background:#fff;color:#000;padding:0 16mm 12mm;font-size:'+(o.fontPt||11.5)+'pt;line-height:'+(o.lineHeight||1.4)+';font-family:Arial,Helvetica,sans-serif';
     Array.prototype.forEach.call(c.childNodes,function(n){w.appendChild(n.cloneNode(true));});
     var kop=w.querySelector('.kop-latar');if(kop){kop.style.cssText='display:block;width:210mm;max-width:none;height:36.3mm;margin:0 0 8mm -16mm';}
     Array.prototype.forEach.call(w.querySelectorAll('.tp'),function(e){e.style.whiteSpace='pre-wrap';});
     document.body.appendChild(w);
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
     if(kop&&kop.decode){try{await kop.decode();}catch(e){}}
-    var cv=await window.html2canvas(w,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+    if(o.muatSatu){var f=o.fontPt||11.5,t=0;while(w.scrollHeight>1118&&w.scrollHeight<1118*1.3&&t<8){f=f*0.95;w.style.fontSize=f+'pt';t++;}}
+    var cv=await window.html2canvas(w,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:1100,onclone:function(d){d.documentElement.style.webkitTextSizeAdjust='100%';d.documentElement.style.textSizeAdjust='100%';var st=d.createElement('style');st.textContent='#cetak-pdf,#cetak-pdf *{-webkit-text-size-adjust:100%;text-size-adjust:100%}#cetak-pdf p,#cetak-pdf div,#cetak-pdf td,#cetak-pdf table{font-size:inherit;line-height:inherit}';d.head.appendChild(st);}});
     document.body.removeChild(w);
     var J=window.jspdf.jsPDF,pdf=new J({unit:'mm',format:'a4',orientation:'portrait',compress:true});
     var hMuka=Math.floor(cv.width*297/210),n=Math.max(1,Math.ceil((cv.height-4)/hMuka));

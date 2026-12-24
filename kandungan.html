@@ -830,7 +830,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
     var sg=document.createElement('div'); sg.style.cssText='width:440px;max-width:100%;margin-top:90px;border-top:1px solid #000;padding-top:6px;text-align:center;page-break-inside:avoid';
     var s1=document.createElement('div'); s1.style.cssText='font-weight:800'; s1.textContent=sn.toUpperCase(); var s2=document.createElement('div'); s2.textContent = sj || (sn ? '' : 'Pengerusi / Setiausaha');
     if(sn) sg.appendChild(s1); sg.appendChild(s2); c.appendChild(sg);
-    sediakanPdf(c,{fontPt:21,lineHeight:1.6},'Surat '+x.tajuk).then(function(){ c.textContent=''; });
+    sediakanPdf(c,{fontPt:21,lineHeight:1.6,muatSatu:true},'Surat '+x.tajuk).then(function(){ c.textContent=''; });
   }
 
   // ---- Dashboard kutipan ----
