@@ -231,7 +231,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
           <button class="btn utama" type="submit" id="btnP">Simpan</button>
           <button class="btn sembunyi" type="button" id="btnPBatal">Batal edit</button>
         </form>
-        <p class="lembut" id="notaDraf" style="margin-top:8px;display:none"><b>Draf dalaman:</b> hanya AJK yang boleh melihatnya dan tidak akan dipaparkan di laman utama. Gunakan butang Cetak pada senarai untuk mencetak di atas letterhead surau.</p>
+        <p class="lembut" id="notaDraf" style="margin-top:8px;display:none"><b>Draf dalaman:</b> hanya AJK yang boleh melihatnya dan tidak akan dipaparkan di laman utama. Gunakan butang PDF surat pada senarai untuk melihat, mengongsi atau mencetak surat di atas letterhead surau.</p>
         <p class="lembut" style="margin-top:8px">Pengumuman sekali sahaja dengan tarikh akan hilang selepas tarikh itu berlalu. Yang berulang dipaparkan secara automatik: 3 tarikh seterusnya untuk bulanan, 2 untuk mingguan.</p>
       </div>
       <div class="kad"><h2>Senarai</h2><div id="senaraiP"><p class="lembut">Memuatkan...</p></div></div>
@@ -725,7 +725,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
         if(r2.error){ mesej('ralat','Gagal memadam.'+butiran(r2.error)); return; }
         mesej('ok','Dipadam.'); muatP();
       });
-      if(x.jenis==='draf'){ var bc = el('button',null,'Cetak'); bc.type='button'; bc.addEventListener('click', function(){ cetakDraf(x); }); a.appendChild(bc); } a.appendChild(be); a.appendChild(bp); d.appendChild(a); b.appendChild(d);
+      if(x.jenis==='draf'){ var bc = el('button',null,'PDF surat'); bc.type='button'; bc.addEventListener('click', function(){ cetakDraf(x); }); a.appendChild(bc); } a.appendChild(be); a.appendChild(bp); d.appendChild(a); b.appendChild(d);
     });
   }
   $('btnMod').addEventListener('click', async function(){
@@ -830,7 +830,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
     var sg=document.createElement('div'); sg.style.cssText='width:440px;max-width:100%;margin-top:90px;border-top:1px solid #000;padding-top:6px;text-align:center;page-break-inside:avoid';
     var s1=document.createElement('div'); s1.style.cssText='font-weight:800'; s1.textContent=sn.toUpperCase(); var s2=document.createElement('div'); s2.textContent = sj || (sn ? '' : 'Pengerusi / Setiausaha');
     if(sn) sg.appendChild(s1); sg.appendChild(s2); c.appendChild(sg);
-    cetakPdf(c,{fontPt:21,lineHeight:1.6}).then(function(ok){ c.textContent=''; if(!ok) mesej('ralat','Gagal menjana PDF. Cuba lagi.'); });
+    sediakanPdf(c,{fontPt:21,lineHeight:1.6},'Surat '+x.tajuk).then(function(){ c.textContent=''; });
   }
 
   // ---- Dashboard kutipan ----

@@ -245,7 +245,7 @@ textarea{resize:vertical}
     });
     b2('Hantar WhatsApp','utama',function(){ window.open('https://wa.me/?text='+encodeURIComponent(ta.value),'_blank','noopener'); });
     var bs=b2('Salin teks','',function(){ (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(function(){ bs.textContent='Disalin'; setTimeout(function(){ bs.textContent='Salin teks'; },2000); },function(){ ta.select(); bs.textContent='Tekan Cmd/Ctrl+C untuk salin'; }); });
-    b2('Cetak surat jemputan','',function(){ cetakNotis(m,ta.value,inR.value.trim(),inT.value); });
+    b2('Lihat / kongsi surat PDF','',function(){ cetakNotis(m,ta.value,inR.value.trim(),inT.value); });
     b2('Siar di laman utama','',async function(){
       if(!window.confirm('Siarkan hebahan ini di laman utama (boleh dilihat orang ramai)? Pastikan ia bukan mesyuarat tertutup.')) return;
       var x=bahagianKL(m.tarikh_mula);
@@ -277,7 +277,7 @@ textarea{resize:vertical}
     p('Sekian, terima kasih.','margin-top:12px');
     p('Yang Benar,','margin-top:12px;margin-bottom:46px');
     var sg=el('p'); sg.style.cssText='margin:0;line-height:1.4'; ['..............................',(setiausaha||'(Nama Setiausaha)'),'Setiausaha,','Surau Al-Insyirah.'].forEach(function(l,i){ if(i) sg.appendChild(document.createElement('br')); sg.appendChild(document.createTextNode(l)); }); c.appendChild(sg);
-    tungguGambar($('cetak')).then(async function(){ var ok=await cetakPdf(c,{fontPt:11.5,lineHeight:1.4}); c.textContent=''; if(!ok){ mesej('ralat','Gagal menjana PDF. Cuba lagi.'); } });
+    tungguGambar($('cetak')).then(async function(){ await sediakanPdf(c,{fontPt:11.5,lineHeight:1.4},'Surat Jemputan '+tajuk); c.textContent=''; });
   }
 
   // ---- Minit & kehadiran AJK ----

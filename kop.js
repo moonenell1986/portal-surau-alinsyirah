@@ -13,8 +13,7 @@ document.head.appendChild(s);
 /* Jana PDF A4 sebenar dalam pelayar (tanpa pengepala/pengaki pelayar; sesuai untuk Safari iPhone) */
 function muat(src){return new Promise(function(ok,gagal){if(document.querySelector('script[data-lib="'+src+'"]'))return ok();var e=document.createElement('script');e.src=src;e.setAttribute('data-lib',src);e.onload=ok;e.onerror=function(){gagal(new Error('muat '+src));};document.head.appendChild(e);});}
 window.cetakPdf=async function(c,o){
-  o=o||{};var tab=null;
-  try{tab=window.open('','_blank');if(tab&&tab.document){tab.document.write('<p style="font:16px sans-serif;padding:24px">Menyediakan surat PDF...</p>');}}catch(e){tab=null;}
+  o=o||{};
   try{
     await muat('vendor/html2canvas.min.js');await muat('vendor/jspdf.umd.min.js');
     var w=document.createElement('div');w.id='cetak-pdf';
@@ -35,14 +34,38 @@ window.cetakPdf=async function(c,o){
       if(i)pdf.addPage('a4','portrait');
       pdf.addImage(sub.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297,undefined,'FAST');
     }
-    var blob=pdf.output('blob'),url=URL.createObjectURL(new Blob([blob],{type:'application/pdf'}));
-    if(tab&&!tab.closed){tab.location.href=url;}else{window.location.href=url;}
-    return true;
-  }catch(err){
-    if(tab&&!tab.closed)tab.close();
-    if(window.console)console.error(err);
-    return false;
+    return new Blob([pdf.output('blob')],{type:'application/pdf'});
+  }catch(err){ if(window.console)console.error(err); return null; }
+};
+/* Kotak "PDF sedia": Lihat / Kongsi / Simpan */
+window.sediakanPdf=async function(c,o,nama){
+  nama=String(nama||'Surat Surau Al-Insyirah').replace(/[^A-Za-z0-9 ._-]/g,'').replace(/\s+/g,' ').trim().slice(0,80)||'Surat';
+  var fail=nama+'.pdf';
+  var ov=document.getElementById('pdf-modal');if(ov)ov.remove();
+  ov=document.createElement('div');ov.id='pdf-modal';
+  ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;font-family:Arial,Helvetica,sans-serif';
+  var k=document.createElement('div');k.style.cssText='background:#fff;border-radius:18px;padding:22px;max-width:380px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center;color:#06504b';
+  ov.appendChild(k);document.body.appendChild(ov);
+  function teks(t,css){var e=document.createElement('div');e.textContent=t;e.style.cssText=css||'';k.appendChild(e);return e;}
+  teks('Menyediakan PDF...','font-size:17px;font-weight:700;padding:14px 0');
+  var blob=await window.cetakPdf(c,o);
+  k.textContent='';
+  if(!blob){teks('Gagal menjana PDF','font-size:17px;font-weight:700;margin-bottom:8px;color:#b3261e');teks('Sila cuba lagi atau muat semula halaman.','font-size:14px;color:#444;margin-bottom:14px');}
+  else{teks('Surat PDF sudah sedia','font-size:18px;font-weight:800;margin-bottom:4px');teks(fail,'font-size:13px;color:#555;margin-bottom:16px;word-break:break-word');}
+  var url=blob?URL.createObjectURL(blob):null;
+  function btn(label,utama){var b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:14px;border-radius:12px;font-size:16px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;border:2px solid #00857b;'+(utama?'background:#00857b;color:#fff':'background:#fff;color:#06504b');k.appendChild(b);return b;}
+  function tutup(){if(url)setTimeout(function(){URL.revokeObjectURL(url);},60000);ov.remove();}
+  if(blob){
+    btn('Lihat PDF',true).addEventListener('click',function(){var w=window.open(url,'_blank');if(!w)window.location.href=url;});
+    var fObj=null;try{fObj=new File([blob],fail,{type:'application/pdf'});}catch(e){}
+    if(fObj&&navigator.canShare&&navigator.canShare({files:[fObj]})){
+      btn('Kongsi (WhatsApp, e-mel, dll.)',false).addEventListener('click',function(){navigator.share({files:[fObj],title:nama}).catch(function(){});});
+    }
+    btn('Simpan / muat turun',false).addEventListener('click',function(){var a=document.createElement('a');a.href=url;a.download=fail;document.body.appendChild(a);a.click();a.remove();});
   }
+  var t=btn('Tutup',false);t.style.border='0';t.style.color='#555';t.style.marginBottom='0';t.addEventListener('click',tutup);
+  ov.addEventListener('click',function(e){if(e.target===ov)tutup();});
+  return !!blob;
 };
 window.addEventListener('afterprint',function(){var e=document.getElementById('kop-a4');if(e)e.remove();});
 })();
