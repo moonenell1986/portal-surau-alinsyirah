@@ -216,18 +216,25 @@ textarea{resize:vertical}
     if(j===12 || j===13 || j===14) ws='tengah hari';
     return h+'.'+('0'+x.m).slice(-2)+' '+ws;
   }
+  function masaSurat(x){ var j=x.j, h=j%12===0?12:j%12, ws=j<12?'pagi':(j<15?'tengah hari':(j<19?'petang':'malam')); return h+':'+('0'+x.m).slice(-2)+' '+ws; }
   function teksHebahan(m){
-    var x=bahagianKL(m.tarikh_mula);
-    var t='*HEBAHAN '+(m.jenis==='agung'?'MESYUARAT AGUNG':'MESYUARAT')+'*\n*'+m.tajuk+'*\n\nAssalamualaikum dan salam sejahtera kepada '+(m.jenis==='agung'?'semua ahli kariah Surau Al-Insyirah':'semua ahli jawatankuasa')+'.\n\nDimaklumkan bahawa '+(m.jenis==='agung'?'Mesyuarat Agung':'mesyuarat')+' akan diadakan seperti berikut:\n\n';
-    t+='Hari/Tarikh: '+x.hari+', '+x.d+' '+x.b+' '+x.y+'\nMasa: '+masaMalay(x)+'\nTempat: '+(m.lokasi||'Surau Al-Insyirah')+'\n';
-    if(m.agenda) t+='\nAgenda:\n'+m.agenda+'\n';
-    t+=(m.jenis==='agung'?'\nKehadiran semua ahli kariah amat dialu-alukan.\n\nSekian':'\nKehadiran semua AJK amat dituntut. Jika berhalangan, sila maklumkan kepada Setiausaha.\n\nSekian')+', terima kasih.\nAJK Surau Al-Insyirah, Bandar Bukit Tinggi 2, Klang';
+    var x=bahagianKL(m.tarikh_mula), agung=m.jenis==='agung', tajuk=String(m.tajuk||'').trim();
+    var t='*JEMPUTAN '+tajuk.toUpperCase()+'*\n\nAssalamualaikum w.b.t.\n\nKepada '+(agung?'semua ahli kariah Surau Al-Insyirah':'AJK Surau Al-Insyirah, Bandar Bukit Tinggi 2')+'.\n\nTuan/puan,\n\nDengan segala hormatnya tuan/puan adalah dijemput untuk menghadiri '+tajuk+' sebagaimana butiran berikut:\n\n';
+    t+='Tarikh : '+x.d+' '+x.b+' '+x.y+' ('+x.hari+')\nMasa : '+masaSurat(x)+'\nTempat : '+(m.lokasi||'Surau Al-Insyirah')+'\n';
+    if(m.agenda) t+='\nAgenda :\n'+m.agenda+'\n';
+    t+=(agung?'\nKehadiran semua ahli kariah amat dialu-alukan.':'\nSemua AJK Surau Al-Insyirah dijemput hadir. Kehadiran akan direkodkan. Jika berhalangan, sila maklumkan kepada Setiausaha.')+'\n\nSekian, terima kasih.\nAJK Surau Al-Insyirah, Bandar Bukit Tinggi 2, Klang';
     return t;
   }
   function lukisHebahan(m, kotak){
     kotak.appendChild(el('h4','Hebahan mesyuarat'));
     kotak.appendChild(el('p','Semak dan ubah teks di bawah jika perlu. Tekan Hantar WhatsApp untuk memilih kumpulan atau kenalan AJK, atau Salin untuk tampal di mana-mana. Portal tidak menghantar mesej sendiri.','lembut'));
     var ta=document.createElement('textarea'); ta.rows=14; ta.maxLength=3500; ta.value=teksHebahan(m); ta.setAttribute('aria-label','Teks hebahan'); kotak.appendChild(ta);
+    var rw=el('div',null,'baris');
+    var tkSurat=new Date(); var iso=tkSurat.getFullYear()+'-'+('0'+(tkSurat.getMonth()+1)).slice(-2)+'-'+('0'+tkSurat.getDate()).slice(-2);
+    var xm=bahagianKL(m.tarikh_mula);
+    var d1=el('div'); d1.appendChild(el('label','Rujukan surat (untuk cetakan)')); var inR=document.createElement('input'); inR.maxLength=40; inR.value='SAI/'+xm.y+'/'+('0'+(+xm.iso.slice(5,7))).slice(-2)+'/01'; d1.appendChild(inR);
+    var d2=el('div'); d2.appendChild(el('label','Tarikh surat')); var inT=document.createElement('input'); inT.type='date'; inT.value=iso; d2.appendChild(inT);
+    rw.appendChild(d1); rw.appendChild(d2); kotak.appendChild(rw);
     var ak=el('div',null,'aksi');
     function b2(t,cls,fn){ var b=el('button',t,'sek '+(cls||'')); b.type='button'; b.addEventListener('click',fn); ak.appendChild(b); return b; }
     b2('Hantar notifikasi kepada AJK','',async function(){
@@ -238,7 +245,7 @@ textarea{resize:vertical}
     });
     b2('Hantar WhatsApp','utama',function(){ window.open('https://wa.me/?text='+encodeURIComponent(ta.value),'_blank','noopener'); });
     var bs=b2('Salin teks','',function(){ (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(function(){ bs.textContent='Disalin'; setTimeout(function(){ bs.textContent='Salin teks'; },2000); },function(){ ta.select(); bs.textContent='Tekan Cmd/Ctrl+C untuk salin'; }); });
-    b2('Cetak surat jemputan','',function(){ cetakNotis(m,ta.value); });
+    b2('Cetak surat jemputan','',function(){ cetakNotis(m,ta.value,inR.value.trim(),inT.value); });
     b2('Siar di laman utama','',async function(){
       if(!window.confirm('Siarkan hebahan ini di laman utama (boleh dilihat orang ramai)? Pastikan ia bukan mesyuarat tertutup.')) return;
       var x=bahagianKL(m.tarikh_mula);
@@ -248,17 +255,28 @@ textarea{resize:vertical}
     });
     kotak.appendChild(ak);
   }
-  function cetakNotis(m, teks){
-    var x=bahagianKL(m.tarikh_mula), c=$('cetak'); c.textContent='';
-    pasangKop(c);
-    c.appendChild(el('h1',m.jenis==='agung'?'SURAT JEMPUTAN MESYUARAT AGUNG':'SURAT JEMPUTAN MESYUARAT'));
-    c.appendChild(el('p',m.jenis==='agung'?'Assalamualaikum w.b.t. Dengan hormatnya, semua ahli kariah Surau Al-Insyirah dijemput hadir ke mesyuarat seperti berikut:':'Assalamualaikum w.b.t. Dengan hormatnya, ahli jawatankuasa Surau Al-Insyirah dijemput hadir ke mesyuarat seperti berikut:'));
-    var t=el('div',m.tajuk); t.style.cssText='text-align:center;font-weight:800;font-size:16pt;margin:6px 0 18px'; c.appendChild(t);
-    var tb=el('table'); tb.style.fontSize='14pt';
-    [['Hari / Tarikh',x.hari+', '+x.d+' '+x.b+' '+x.y],['Masa',masaMalay(x)],['Tempat',m.lokasi||'Surau Al-Insyirah']].forEach(function(r){ var tr=el('tr'); var h=el('td',r[0]); h.style.cssText='width:170px;font-weight:700;border-bottom:0;padding:8px'; var v=el('td',': '+r[1]); v.style.cssText='border-bottom:0;padding:8px'; tr.appendChild(h); tr.appendChild(v); tb.appendChild(tr); }); c.appendChild(tb);
-    if(m.agenda){ c.appendChild(el('h2','Agenda')); c.appendChild(el('div',m.agenda,'tp')); }
-    var n=el('p',m.jenis==='agung'?'Kehadiran semua ahli kariah amat dialu-alukan. Sekian, terima kasih.':'Kehadiran semua ahli jawatankuasa amat dituntut. Jika berhalangan, sila maklumkan kepada Setiausaha.'); n.style.marginTop='22px'; c.appendChild(n);
-    var sg=el('div','Setiausaha / Pengerusi'); sg.style.cssText='width:260px;margin-top:70px;border-top:1px solid #000;padding-top:4px;text-align:center'; c.appendChild(sg);
+  async function cetakNotis(m, teks, rujukan, tarikhSurat){
+    var x=bahagianKL(m.tarikh_mula), c=$('cetak'), agung=m.jenis==='agung', tajuk=String(m.tajuk||'').trim();
+    var setiausaha='';
+    try{ var rs=await klien.rpc('kehadiran_ajk_senarai',{p_mesyuarat:m.id}); var f=(rs.data||[]).filter(function(r){ return String(r.jawatan||'').trim().toLowerCase()==='setiausaha'; })[0]; if(f) setiausaha=f.nama||''; }catch(e){}
+    var ts=''; if(tarikhSurat){ var q=tarikhSurat.split('-'); ts=(+q[2])+' '+BLN[+q[1]-1]+' '+q[0]; }
+    c.textContent=''; pasangKop(c);
+    function p(txt,css){ var e=el('p',txt); e.style.cssText='margin:0 0 6px;'+(css||''); c.appendChild(e); return e; }
+    var rj=el('div'); rj.style.cssText='text-align:right;margin:4px 0 10px;line-height:1.5'; if(rujukan) rj.appendChild(el('div','Rujukan Kami : '+rujukan)); if(ts) rj.appendChild(el('div','Tarikh : '+ts)); c.appendChild(rj);
+    var ar=el('div','\u0627\u0644\u0633\u0651\u064E\u0644\u064E\u0627\u0645\u064F \u0639\u064E\u0644\u064E\u064A\u0652\u0643\u064F\u0645\u0652 \u0648\u064E\u0631\u064E\u062D\u0652\u0645\u064E\u0629\u064F \u0627\u0644\u0644\u0647\u0650 \u0648\u064E\u0628\u064E\u0631\u064E\u0643\u064E\u0627\u062A\u064F\u0647\u064F'); ar.style.cssText='font-size:17pt;direction:rtl;text-align:left;margin:0 0 10px'; c.appendChild(ar);
+    var kp=el('p'); kp.style.cssText='margin:0 0 6px'; (agung?['Kepada :','Semua Ahli Kariah','Surau Al-Insyirah,','Bandar Bukit Tinggi 2.']:['Kepada :','AJK','Surau Al-Insyirah,','Bandar Bukit Tinggi 2.']).forEach(function(l,i){ if(i) kp.appendChild(document.createElement('br')); kp.appendChild(document.createTextNode(l)); }); c.appendChild(kp);
+    p('Tuan/puan,','margin-top:12px');
+    var per=p('PER: JEMPUTAN '+tajuk.toUpperCase(),'margin-top:12px;margin-bottom:0;font-weight:800;text-decoration:underline');
+    p('Perkara diatas adalah dirujuk.');
+    p('Dengan segala hormatnya tuan/puan adalah dijemput untuk menghadiri '+tajuk+' sebagaimana butiran berikut.','margin-top:12px');
+    var tb=el('table'); tb.style.cssText='margin:10px 0 10px 40px;font-size:inherit;width:auto';
+    [['Tarikh',x.d+' '+x.b+' '+x.y+' ('+x.hari+')'],['Masa',masaSurat(x)],['Tempat',m.lokasi||'Surau Al-Insyirah']].forEach(function(r){ var tr=el('tr'); var h=el('td',r[0]); h.style.cssText='border:0;padding:1px 14px 1px 0;width:auto'; var v=el('td',': '+r[1]); v.style.cssText='border:0;padding:1px 0'; tr.appendChild(h); tr.appendChild(v); tb.appendChild(tr); }); c.appendChild(tb);
+    p(agung?'Kerjasama dan kehadiran tuan/puan amat dihargai bagi memastikan mesyuarat ini berjalan dengan lancar.':'Kerjasama dan keprihatinan tuan/puan untuk menghadiri mesyuarat ini adalah dalam usaha membantu pihak surau untuk memantapkan pentadbiran dan program-program surau.');
+    if(m.agenda){ var at=el('table'); at.style.cssText='margin:10px 0;font-size:inherit;width:auto'; String(m.agenda).split(/\r?\n/).filter(function(l){ return l.trim(); }).forEach(function(l,i){ var mm=l.trim().match(/^(\d+)[.)]\s*(.*)$/); var tr=el('tr'); var a1=el('td',i===0?'Agenda :':''); a1.style.cssText='border:0;padding:1px 12px 1px 0;vertical-align:top;white-space:nowrap'; var a2=el('td',mm?mm[1]+'.':''); a2.style.cssText='border:0;padding:1px 8px 1px 0;vertical-align:top'; var a3=el('td',mm?mm[2]:l.trim()); a3.style.cssText='border:0;padding:1px 0'; tr.appendChild(a1); tr.appendChild(a2); tr.appendChild(a3); at.appendChild(tr); }); c.appendChild(at); }
+    p(agung?'Kehadiran semua ahli kariah amat dialu-alukan.':'Semua AJK Surau Al-Insyirah dijemput hadir. Kehadiran akan direkodkan.','margin-top:8px');
+    p('Sekian, terima kasih.','margin-top:12px');
+    p('Yang Benar,','margin-top:12px;margin-bottom:46px');
+    var sg=el('p'); sg.style.cssText='margin:0;line-height:1.4'; ['..............................',(setiausaha||'(Nama Setiausaha)'),'Setiausaha,','Surau Al-Insyirah.'].forEach(function(l,i){ if(i) sg.appendChild(document.createElement('br')); sg.appendChild(document.createTextNode(l)); }); c.appendChild(sg);
     var bersih=function(){ c.textContent=''; window.removeEventListener('afterprint',bersih); }; window.addEventListener('afterprint',bersih);
     tungguGambar($('cetak')).then(function(){ window.print(); });
   }
