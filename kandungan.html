@@ -25,6 +25,7 @@ h1{font-size:1.25rem;color:var(--hijau)}h2{font-size:1.05rem;color:var(--hijau-t
 .tab button.aktif{background:var(--hijau);color:#fff;border-color:var(--hijau)}
 label{display:block;font-size:.82rem;font-weight:600;color:var(--lembut);margin:10px 0 4px}
 input,select,textarea{font:inherit;font-size:.92rem;width:100%;padding:9px 10px;border:1px solid var(--garis);border-radius:9px;background:#fff;color:var(--teks)}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;min-height:42px}
 textarea{min-height:90px}
 .baris{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px}
 .btn{font:inherit;font-size:.88rem;font-weight:600;padding:9px 16px;border-radius:9px;border:1px solid var(--garis);background:#fff;cursor:pointer;margin:12px 8px 0 0}
@@ -227,6 +228,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
             <div style="display:none"><label for="pTempat">Tempat</label><input id="pTempat" maxlength="120" placeholder="Surau Al-Insyirah"></div>
             <div><label for="pPapar">Papar di laman utama</label><select id="pPapar"><option value="1">Ya</option><option value="0">Tidak</option></select></div>
           </div>
+          <label id="wSelepas" for="pSelepas" style="display:flex;align-items:center;gap:8px;margin:14px 0 6px;cursor:pointer"><input type="checkbox" id="pSelepas" style="width:20px;height:20px;flex:none;margin:0"> Masih papar selepas tarikh berlalu</label>
           <label for="pIsi" id="lIsi">Butiran (pilihan)</label><textarea id="pIsi" maxlength="1000"></textarea>
           <div id="wGambar"><label for="pGambar">Gambar / poster (pilihan)</label>
           <input id="pGambar" type="file" accept="image/png,image/jpeg,image/webp">
@@ -238,7 +240,7 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
           <button class="btn sembunyi" type="button" id="btnPBatal">Batal edit</button>
         </form>
         <p class="lembut" id="notaDraf" style="margin-top:8px;display:none"><b>Draf dalaman:</b> hanya AJK yang boleh melihatnya dan tidak akan dipaparkan di laman utama. Gunakan butang PDF surat pada senarai untuk melihat, mengongsi atau mencetak surat di atas letterhead surau.</p>
-        <p class="lembut" style="margin-top:8px">Pengumuman sekali sahaja dengan tarikh akan hilang selepas tarikh itu berlalu. Yang berulang dipaparkan secara automatik: 3 tarikh seterusnya untuk bulanan, 2 untuk mingguan.</p>
+        <p class="lembut" style="margin-top:8px">Pengumuman sekali sahaja dengan tarikh akan hilang selepas tarikh itu berlalu, kecuali jika anda tandakan "Masih papar selepas tarikh berlalu". Yang berulang dipaparkan secara automatik: 3 tarikh seterusnya untuk bulanan, 2 untuk mingguan.</p>
       </div>
       <div class="kad"><h2>Senarai</h2><div id="senaraiP"><p class="lembut">Memuatkan...</p></div></div>
     </section>
@@ -713,7 +715,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
   var HARI_N = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'], MINGGU_N = ['','pertama','kedua','ketiga','keempat','kelima'];
   function paparUlang(){
     var u = $('pUlang').value;
-    $('wMinggu').classList.toggle('sembunyi', u!=='bulanan'); $('wHari').classList.toggle('sembunyi', u==='tiada'); $('wHingga').classList.toggle('sembunyi', u==='tiada');
+    $('wMinggu').classList.toggle('sembunyi', u!=='bulanan'); $('wHari').classList.toggle('sembunyi', u==='tiada'); $('wHingga').classList.toggle('sembunyi', u==='tiada'); $('wSelepas').style.display = u==='tiada' ? 'flex' : 'none';
     $('lTarikh').textContent = u==='tiada' ? 'Tarikh (kosong = tiada tarikh)' : 'Mula daripada tarikh (pilihan)';
   }
   $('pUlang').addEventListener('change', paparUlang);
@@ -729,7 +731,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
     var d = $('pJenis').value==='draf';
     ['pUlang','pMasa','pPenceramah','pPapar'].forEach(function(k){ $(k).parentNode.style.display = d ? 'none' : ''; });
     $('wGambar').style.display = d ? 'none' : ''; $('wSign').style.display = d ? '' : 'none'; $('notaDraf').style.display = d ? '' : 'none';
-    if(d){ $('wMinggu').classList.add('sembunyi'); $('wHari').classList.add('sembunyi'); $('wHingga').classList.add('sembunyi'); $('pUlang').value='tiada'; $('pPapar').value='0'; $('lTarikh').textContent='Tarikh surat (pilihan)'; $('lIsi').textContent='Isi surat / kenyataan'; $('pIsi').maxLength=8000; $('pIsi').rows=14; }
+    if(d){ $('wSelepas').style.display='none'; $('wMinggu').classList.add('sembunyi'); $('wHari').classList.add('sembunyi'); $('wHingga').classList.add('sembunyi'); $('pUlang').value='tiada'; $('pPapar').value='0'; $('lTarikh').textContent='Tarikh surat (pilihan)'; $('lIsi').textContent='Isi surat / kenyataan'; $('pIsi').maxLength=8000; $('pIsi').rows=14; }
     else { paparUlang(); $('lIsi').textContent='Butiran (pilihan)'; $('pIsi').maxLength=1000; $('pIsi').rows=4; }
   }
   $('pJenis').addEventListener('change', jenisDraf);
@@ -770,11 +772,11 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
       var d = el('div','item'), kiri = document.createElement('div');
       var h = el('b',null,x.tajuk+' '); h.appendChild(el('span','lencana',JENIS[x.jenis])); kiri.appendChild(h);
       var ulangTeks = x.ulang==='bulanan' ? 'Setiap '+HARI_N[x.ulang_hari]+' minggu '+MINGGU_N[x.ulang_minggu]+' setiap bulan' : (x.ulang==='mingguan' ? 'Setiap '+HARI_N[x.ulang_hari] : null);
-      kiri.appendChild(el('small',null,[ulangTeks || (x.tarikh?tarMY(x.tarikh):'Tiada tarikh'), x.masa, x.penceramah, pAdaGambar[x.id]?'Ada gambar':null, x.jenis==='draf'?'Dalaman · tidak dipaparkan':(x.papar?'Dipaparkan':'Tidak dipaparkan')].filter(Boolean).join(' · ')));
+      kiri.appendChild(el('small',null,[ulangTeks || (x.tarikh?tarMY(x.tarikh):'Tiada tarikh'), x.masa, x.penceramah, pAdaGambar[x.id]?'Ada gambar':null, x.jenis==='draf'?'Dalaman · tidak dipaparkan':(x.papar?'Dipaparkan':'Tidak dipaparkan'), (x.papar && x.papar_selepas && x.tarikh)?'Kekal selepas tarikh':null].filter(Boolean).join(' · ')));
       d.appendChild(kiri);
       var a = el('div','aks'), be = el('button',null,'Edit'), bp = el('button',null,'Padam'); be.type=bp.type='button';
       be.addEventListener('click', function(){
-        pEdit=x.id; $('pJenis').value=x.jenis; jenisDraf(); $('pTajukIn').value=x.tajuk; $('pTarikh').value=x.tarikh||''; $('pUlang').value=x.ulang||'tiada'; $('pHari').value=String(x.ulang_hari==null?6:x.ulang_hari); $('pMinggu').value=String(x.ulang_minggu||1); $('pHingga').value=x.ulang_hingga||''; paparUlang(); $('pMasa').value=x.masa||''; $('pPenceramah').value=x.penceramah||''; $('pTempat').value=x.tempat||''; $('pIsi').value=x.isi||''; $('pPapar').value=x.papar?'1':'0'; pGambarBaru=null; $('pGambar').value=''; $('pGambarPrev').style.display='none'; $('pBuangGambar').checked=false; $('pGambarInfo').textContent = pAdaGambar[x.id] ? 'Gambar sedia ada akan dikekalkan. Pilih fail baharu untuk menggantikannya.' : ''; $('wBuangGambar').classList.toggle('sembunyi', !pAdaGambar[x.id]);
+        pEdit=x.id; $('pJenis').value=x.jenis; jenisDraf(); $('pTajukIn').value=x.tajuk; $('pTarikh').value=x.tarikh||''; $('pUlang').value=x.ulang||'tiada'; $('pHari').value=String(x.ulang_hari==null?6:x.ulang_hari); $('pMinggu').value=String(x.ulang_minggu||1); $('pHingga').value=x.ulang_hingga||''; paparUlang(); $('pMasa').value=x.masa||''; $('pPenceramah').value=x.penceramah||''; $('pTempat').value=x.tempat||''; $('pIsi').value=x.isi||''; $('pPapar').value=x.papar?'1':'0'; $('pSelepas').checked=!!x.papar_selepas; pGambarBaru=null; $('pGambar').value=''; $('pGambarPrev').style.display='none'; $('pBuangGambar').checked=false; $('pGambarInfo').textContent = pAdaGambar[x.id] ? 'Gambar sedia ada akan dikekalkan. Pilih fail baharu untuk menggantikannya.' : ''; $('wBuangGambar').classList.toggle('sembunyi', !pAdaGambar[x.id]);
         if(x.jenis==='draf'){ var ps=(x.penandatangan||'').split('\n'); $('pSignNama').value=ps[0]||''; $('pSignJaw').value=ps[1]||''; $('pSignGuna').checked = ps[2]==='1'; $('pSignPilih').value=''; } jenisDraf(); $('pTajuk').textContent='Edit pengumuman'; $('btnPBatal').classList.remove('sembunyi'); window.scrollTo({top:0,behavior:'smooth'});
       });
       bp.addEventListener('click', async function(){
@@ -859,8 +861,8 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
   $('btnPBatal').addEventListener('click', resetP);
   $('fP').addEventListener('submit', async function(e){
     e.preventDefault();
-    var o = { jenis:$('pJenis').value, tajuk:$('pTajukIn').value.trim(), tarikh:$('pTarikh').value||null, ulang:$('pUlang').value, ulang_hari:$('pUlang').value==='tiada'?null:parseInt($('pHari').value,10), ulang_minggu:$('pUlang').value==='bulanan'?parseInt($('pMinggu').value,10):null, ulang_hingga:($('pUlang').value!=='tiada' && $('pHingga').value)?$('pHingga').value:null, masa:$('pMasa').value.trim()||null, penceramah:$('pPenceramah').value.trim()||null, tempat:$('pTempat').value.trim()||null, isi:$('pIsi').value.trim()||null, papar:$('pPapar').value==='1' };
-    if(o.jenis==='draf'){ o.papar=false; o.ulang='tiada'; o.ulang_hari=null; o.ulang_minggu=null; o.ulang_hingga=null; o.masa=null; o.penceramah=null; o.tempat=null; var sn=$('pSignNama').value.trim(), sj=$('pSignJaw').value.trim(); o.penandatangan = (sn||sj) ? (sn+'\n'+sj+($('pSignGuna').checked?'\n1':'')) : null; } else { o.penandatangan=null; }
+    var o = { jenis:$('pJenis').value, tajuk:$('pTajukIn').value.trim(), tarikh:$('pTarikh').value||null, ulang:$('pUlang').value, ulang_hari:$('pUlang').value==='tiada'?null:parseInt($('pHari').value,10), ulang_minggu:$('pUlang').value==='bulanan'?parseInt($('pMinggu').value,10):null, ulang_hingga:($('pUlang').value!=='tiada' && $('pHingga').value)?$('pHingga').value:null, masa:$('pMasa').value.trim()||null, penceramah:$('pPenceramah').value.trim()||null, tempat:$('pTempat').value.trim()||null, isi:$('pIsi').value.trim()||null, papar:$('pPapar').value==='1', papar_selepas:$('pUlang').value==='tiada' && $('pSelepas').checked };
+    if(o.jenis==='draf'){ o.papar=false; o.papar_selepas=false; o.ulang='tiada'; o.ulang_hari=null; o.ulang_minggu=null; o.ulang_hingga=null; o.masa=null; o.penceramah=null; o.tempat=null; var sn=$('pSignNama').value.trim(), sj=$('pSignJaw').value.trim(); o.penandatangan = (sn||sj) ? (sn+'\n'+sj+($('pSignGuna').checked?'\n1':'')) : null; } else { o.penandatangan=null; }
     if(o.tajuk.length<3){ mesej('ralat','Tajuk terlalu pendek.'); return; }
     $('btnP').disabled = true;
     var r = pEdit ? await klien.from('pengumuman').update(o).eq('id', pEdit).select('id').single() : await klien.from('pengumuman').insert(o).select('id').single();
