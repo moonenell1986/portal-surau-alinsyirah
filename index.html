@@ -175,6 +175,9 @@ section{padding:64px 0}
 .ik-h svg{width:18px;height:18px}
 .maklumat-baris b{display:block;color:var(--hijau-tua);font-size:.92rem}
 .maklumat-baris span{font-size:.9rem;color:var(--teks-lembut)}
+.item-pengumuman .butiran{white-space:pre-line;overflow-wrap:anywhere;margin-top:8px;line-height:1.55}
+.item-pengumuman .butiran strong{color:var(--teks)}
+.item-pengumuman .butiran a{color:var(--hijau);font-weight:600;text-decoration:underline}
 .item-pengumuman .tarikh-kotak{align-self:flex-start}
 .item-pengumuman .foto-p{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--hijau);box-shadow:0 3px 10px rgba(6,80,75,.2);margin-left:auto;align-self:center}
 .poster-kecil{display:block;max-width:100%;max-height:340px;margin-top:10px;border-radius:12px;border:1px solid var(--garis);box-shadow:0 4px 14px rgba(6,80,75,.15);cursor:zoom-in}
@@ -868,6 +871,24 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
         o.addEventListener('click', function(e){ if(e.target===o) tutup(); }); t.addEventListener('click', tutup); document.addEventListener('keydown', kd);
         o.appendChild(im); o.appendChild(t); o.appendChild(m); document.body.appendChild(o);
       }
+      // Papar teks ikut gaya WhatsApp: baris & ruang dikekalkan, *tebal*, nombor telefon boleh ditekan
+      function teksWA(bekas, teks){
+        function telefon(b, t){
+          var re=/\b0\d{1,2}[- ]?\d{3,4}[- ]?\d{4}\b/g, i=0, m;
+          while((m=re.exec(t))){
+            b.appendChild(document.createTextNode(t.slice(i,m.index)));
+            var a=document.createElement('a'); a.href='tel:'+m[0].replace(/\D/g,''); a.textContent=m[0]; b.appendChild(a); i=m.index+m[0].length;
+          }
+          b.appendChild(document.createTextNode(t.slice(i)));
+        }
+        var t=String(teks).replace(/\r\n?/g,'\n').replace(/^[ \t]+|[ \t]+$/gm,'').replace(/\n{3,}/g,'\n\n').trim();
+        var re=/\*([^\s*](?:[^*\n]*[^\s*])?)\*/g, i=0, m;
+        while((m=re.exec(t))){
+          telefon(bekas, t.slice(i,m.index));
+          var s=document.createElement('strong'); telefon(s, m[1]); bekas.appendChild(s); i=m.index+m[0].length;
+        }
+        telefon(bekas, t.slice(i));
+      }
       function lukis(id, arr, kosongMsg){
         var b = document.getElementById(id); b.textContent='';
         if(!arr.length){ var p=document.createElement('p'); p.className='nota-kecil'; p.textContent=kosongMsg; b.appendChild(p); return; }
@@ -879,7 +900,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
           var d=document.createElement('div'); var h=document.createElement('h4'); h.textContent=x.tajuk; d.appendChild(h);
           if(x.penceramah){ var pc=document.createElement('div'); pc.className='penceramah'; pc.textContent=x.penceramah; d.appendChild(pc); }
           if(x.masa){ var m=document.createElement('p'); m.textContent=x.masa; d.appendChild(m); }
-          if(x.isi){ var q=document.createElement('p'); q.textContent=x.isi; d.appendChild(q); }
+          if(x.isi){ var q=document.createElement('p'); q.className='butiran'; teksWA(q, x.isi); d.appendChild(q); }
           if(x.ada_gambar && x.id){
             var im=document.createElement('img'); im.className='poster-kecil'; im.alt='Poster '+x.tajuk; im.loading='lazy'; im.style.display='none'; d.appendChild(im);
             kl.rpc('pengumuman_gambar_awam',{p_id:x.id}).then(function(g){
