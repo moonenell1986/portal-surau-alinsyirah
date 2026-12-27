@@ -815,7 +815,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
     var pilih = waItem.filter(function(o){ return o.cb.checked; }).map(function(o){ return o.x; });
     if(!pilih.length){ $('waDraf').value=''; return; }
     var semuaCer = pilih.every(function(x){ return x.jenis==='ceramah'; });
-    var t = '*🌸السلام عليكم و رحمةالله و بركاته🌸*\n\n' + (semuaCer?'KULIAH MAGHRIB':'KULIAH & AKTIVITI') + '.. adalah seperti berikut :👇\n\n🕌 *SURAU AL-INSYIRAH*\n( bukit tinggi 2 )\n';
+    var t = '*🌸السلام عليكم و رحمةالله و بركاته🌸*\n\n' + (semuaCer?'KULIAH MAGHRIB':'KULIAH & AKTIVITI') + '..\n\n adalah seperti berikut :👇\n\n🕌 *SURAU AL-INSYIRAH*\n( bukit tinggi 2 )\n';
     pilih.forEach(function(x,i){
       var ul = x.ulang==='bulanan' ? 'SETIAP '+waHuruf(HARI_N[x.ulang_hari])+' MINGGU '+waHuruf(MINGGU_N[x.ulang_minggu])+'.' : (x.ulang==='mingguan' ? 'SETIAP '+waHuruf(HARI_N[x.ulang_hari])+'.' : '');
       var masa = waHuruf(x.masa).replace(/^SELEPAS (MAGHRIB|ISYAK|ISYA'|SUBUH|ZOHOR|ASAR)/,'SELEPAS SOLAT $1');
