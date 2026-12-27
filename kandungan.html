@@ -196,6 +196,17 @@ svg.carta{width:100%;height:auto;display:block}.carta text{font-family:inherit;f
         <p class="lembut" style="margin-top:8px">Tidak melibatkan pengumuman biasa. Hanya ceramah dan aktiviti.</p>
       </div>
       <div class="kad">
+        <h2>Kongsi kuliah / aktiviti ke WhatsApp</h2>
+        <p class="lembut">Pilih kuliah atau aktiviti akan datang (disusun mengikut tarikh). Draf mesej siap dijana dan boleh disunting sebelum dikongsi. Selepas tekan Kongsi, pilih group WhatsApp.</p>
+        <div id="waSenarai" style="margin:8px 0"></div>
+        <label for="waDraf">Draf mesej (boleh disunting)</label>
+        <textarea id="waDraf" rows="16" style="font-size:.92rem"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button type="button" class="btn utama" id="btnWa">Kongsi ke WhatsApp</button>
+          <button type="button" class="btn" id="btnWaSalin">Salin teks</button>
+        </div>
+      </div>
+      <div class="kad">
         <h2>Foto penceramah</h2>
         <p class="lembut">Foto kecil dipaparkan pada kad Ceramah &amp; Aktiviti di laman utama. Foto dipadankan dengan <b>nama penceramah</b>, jadi sekali muat naik terpakai untuk semua ceramah penceramah itu. Nama mesti sama seperti yang ditulis pada ceramah.</p>
         <form id="fFoto" autocomplete="off">
@@ -766,6 +777,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
     var b = $('senaraiP'); b.textContent='';
     if(r.error){ b.appendChild(el('p','lembut','Gagal membaca.'+butiran(r.error))); return; }
     pData = r.data||[];
+    muatWA();
     var rg = await klien.from('pengumuman_gambar').select('pengumuman_id'); pAdaGambar = {}; (rg.data||[]).forEach(function(g){ pAdaGambar[g.pengumuman_id]=1; });
     if(!pData.length){ b.appendChild(el('p','lembut','Belum ada pengumuman.')); return; }
     pData.forEach(function(x){
@@ -794,6 +806,54 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
     $('btnMod').disabled = false;
     if(r.error){ mesej('ralat','Gagal menyimpan.'+butiran(r.error)); return; }
     mesej('ok','Tetapan paparan disimpan: '+($('pMod').value==='semua'?'semua yang dijadualkan':'sebulan sahaja')+'.');
+  });
+  // ---- Kongsi WhatsApp ----
+  var waItem = [];
+  function waHuruf(s){ return String(s||'').replace(/\s+/g,' ').trim().toUpperCase(); }
+  function waTarikh(t){ return tarMY(t).split('/').map(function(v,i){return i<2?String(+v):v;}).join('/'); }
+  function waBina(){
+    var pilih = waItem.filter(function(o){ return o.cb.checked; }).map(function(o){ return o.x; });
+    if(!pilih.length){ $('waDraf').value=''; return; }
+    var semuaCer = pilih.every(function(x){ return x.jenis==='ceramah'; });
+    var t = '*🌸السلام عليكم و رحمةالله و بركاته🌸*\n\n' + (semuaCer?'KULIAH MAGHRIB':'KULIAH & AKTIVITI') + '.. adalah seperti berikut :👇\n\n🕌 *SURAU AL-INSYIRAH*\n( bukit tinggi 2 )\n';
+    pilih.forEach(function(x,i){
+      var ul = x.ulang==='bulanan' ? 'SETIAP '+waHuruf(HARI_N[x.ulang_hari])+' MINGGU '+waHuruf(MINGGU_N[x.ulang_minggu])+'.' : (x.ulang==='mingguan' ? 'SETIAP '+waHuruf(HARI_N[x.ulang_hari])+'.' : '');
+      var masa = waHuruf(x.masa).replace(/^SELEPAS (MAGHRIB|ISYAK|ISYA'|SUBUH|ZOHOR|ASAR)/,'SELEPAS SOLAT $1');
+      var tajuk = waHuruf(x.tajuk).replace(/^(KITAB|TAJUK)\s*:\s*/,'$1: ');
+      t += '\n' + (i? '〰️〰️〰️〰️〰️〰️〰️〰️\n\n':'');
+      if(x.penceramah) t += (x.jenis==='ceramah'?'👳🏻 *':'👤 *') + waHuruf(x.penceramah) + '*\n\n';
+      t += (x.jenis==='ceramah' ? ((/^(KITAB|TAJUK)/.test(tajuk)?'📖 *':'📖 *TAJUK: ') + tajuk + '*') : '📌 *' + tajuk + '*') + '\n\n';
+      t += '📆 *' + waTarikh(x.tarikhSeterusnya) + '* (' + HARI_N[new Date(x.tarikhSeterusnya+'T00:00:00').getDay()] + ')' + (ul?'\n'+ul:'') + '\n\n';
+      if(masa) t += '🕰 *' + masa + '*\n';
+      if(x.tempat && !/al-?insyirah/i.test(x.tempat)) t += '📍 ' + x.tempat + '\n';
+      if(x.isi) t += '\n' + String(x.isi).trim() + '\n';
+    });
+    t += '\n✍️ *SEMUA JEMAAH DIJEMPUT HADIR.*\n\n💐💐💐🌹🌹🌹🌺';
+    $('waDraf').value = t;
+  }
+  async function muatWA(){
+    var b = $('waSenarai'); if(!b) return; b.textContent=''; waItem=[];
+    var r = await klien.rpc('pengumuman_awam');
+    var peta = {}; (r.data||[]).forEach(function(a){ if(a.tarikh) peta[a.id]=a.tarikh; });
+    var senarai = pData.filter(function(x){ return (x.jenis==='ceramah'||x.jenis==='aktiviti') && peta[x.id]; })
+      .map(function(x){ var c=Object.assign({},x); c.tarikhSeterusnya=peta[x.id]; return c; })
+      .sort(function(a,c){ return a.tarikhSeterusnya<c.tarikhSeterusnya?-1:a.tarikhSeterusnya>c.tarikhSeterusnya?1:0; });
+    if(!senarai.length){ b.appendChild(el('p','lembut','Tiada kuliah atau aktiviti akan datang yang dipaparkan.')); $('waDraf').value=''; return; }
+    senarai.forEach(function(x){
+      var l = document.createElement('label'); l.style.cssText='display:flex;gap:8px;align-items:center;font-weight:400;margin:4px 0';
+      var cb = document.createElement('input'); cb.type='checkbox'; cb.checked = x.jenis==='ceramah'; cb.style.cssText='width:auto'; cb.addEventListener('change',waBina);
+      l.appendChild(cb); l.appendChild(document.createTextNode(waTarikh(x.tarikhSeterusnya)+' · '+x.tajuk+(x.penceramah?' · '+x.penceramah:'')+' ('+(x.jenis==='ceramah'?'ceramah':'aktiviti')+')'));
+      b.appendChild(l); waItem.push({x:x,cb:cb});
+    });
+    waBina();
+  }
+  $('btnWa').addEventListener('click', function(){
+    var t = $('waDraf').value.trim(); if(!t){ mesej('ralat','Pilih sekurang-kurangnya satu kuliah atau aktiviti.'); return; }
+    window.open('https://wa.me/?text='+encodeURIComponent(t), '_blank', 'noopener');
+  });
+  $('btnWaSalin').addEventListener('click', async function(){
+    var t = $('waDraf').value; if(!t) return;
+    try{ await navigator.clipboard.writeText(t); mesej('ok','Teks disalin. Tampal di WhatsApp.'); }catch(e){ $('waDraf').select(); mesej('ralat','Salin tidak berjaya. Teks telah dipilih, sila salin secara manual.'); }
   });
   async function muatMod(){
     var r = await klien.from('tetapan_surau').select('nilai').eq('kunci','paparan_ceramah').maybeSingle();
