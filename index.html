@@ -957,6 +957,7 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
       if(d.emel) document.getElementById('hbEmel').textContent = d.emel;
       if(d.waktu) document.getElementById('hbWaktu').textContent = d.waktu;
     });
+    try{ var hr=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kuala_Lumpur'}), baru=false; try{ if(localStorage.getItem('lw')!==hr){ localStorage.setItem('lw',hr); baru=true; } }catch(e){} kl.rpc('rekod_lawatan',{p_baru:baru}).then(function(){},function(){}); }catch(e){}
     kl.rpc('statistik_awam').then(function(r){
       var d = r.data; if(r.error || !d || d.ahli_aktif===undefined) return;
       document.getElementById('stAhli').textContent = d.ahli_aktif;

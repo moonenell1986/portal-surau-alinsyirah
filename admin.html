@@ -120,6 +120,12 @@ details.lipat>summary::-webkit-details-marker{display:none}details.lipat>.grid{m
       <a href="anak-yatim.html" id="kYatim" class="sembunyi"><b id="hnYatim">-</b><span>Anak yatim</span></a>
     </div>
 
+    <section class="item" id="kLawatan" style="margin-bottom:14px">
+      <h3><span>Lawatan laman awam (30 hari terakhir)</span></h3>
+      <p class="lembut" style="margin-top:4px">Jumlah = berapa kali laman utama dibuka. Pelawat unik = anggaran peranti berbeza setiap hari. Tiada maklumat peribadi direkod. Data bermula dari hari fungsi ini dipasang.</p>
+      <div id="lwRingkas" class="lembut" style="margin:8px 0"></div>
+      <div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:.88rem"><thead><tr><th style="text-align:left;padding:6px">Tarikh</th><th style="text-align:right;padding:6px">Jumlah</th><th style="text-align:right;padding:6px">Pelawat unik</th></tr></thead><tbody id="lwBadan"></tbody></table></div>
+    </section>
     <section class="kump"><h2>Keahlian</h2><div class="grid">
       <a href="#permohonan" data-k="semak_permohonan" id="lPermohonan"><i class="bdj sembunyi" id="bPermohonan"></i><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></div><b>Semakan Permohonan</b><span>Lulus / tolak pendaftaran dan permintaan ahli</span></a>
       <a href="rekod.html"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.5.2 4.5 2 4.5 5"/></svg></div><b>Rekod Ahli</b><span>Cari, lihat dan kemas kini maklumat</span></a>
@@ -225,6 +231,13 @@ details.lipat>summary::-webkit-details-marker{display:none}details.lipat>.grid{m
     if(per==='super_admin' || KB.invois===true || KB.kewangan_lihat===true || KB.kewangan_lulus===true){ $('lInvois').classList.remove('sembunyi'); }
     if(per==='super_admin' || KB.kewangan_lihat===true || KB.kewangan_rekod===true || KB.kewangan_lulus===true){ $('lKewangan').classList.remove('sembunyi'); }
     if(KB.kutipan===false && KB.dashboard_kutipan===true){ var tk=document.querySelector('[data-k=kutipan]'); if(tk) tk.classList.remove('sembunyi'); }
+    klien.rpc('lawatan_harian_ajk',{p_hari:30}).then(function(r){
+      var b=$('lwBadan'); b.textContent='';
+      if(r.error||!r.data||!r.data.length){ $('lwRingkas').textContent=r.error?'Gagal memuatkan data lawatan.':'Belum ada data lawatan.'; return; }
+      var j=0,u=0; r.data.forEach(function(x){ j+=x.jumlah; u+=x.unik;
+        var tr=document.createElement('tr'); [new Date(x.tarikh+'T00:00:00').toLocaleDateString('ms-MY',{weekday:'short',day:'numeric',month:'short',year:'numeric'}),x.jumlah,x.unik].forEach(function(v,i){ var td=document.createElement('td'); td.textContent=v; td.style.cssText='padding:6px;border-top:1px solid #e3e8e5;'+(i?'text-align:right':''); tr.appendChild(td); }); b.appendChild(tr); });
+      $('lwRingkas').textContent='Jumlah '+r.data.length+' hari: '+j+' lawatan, purata '+Math.round(j/r.data.length)+' sehari.';
+    });
     klien.rpc('mesyuarat_saya').then(function(r){
       var a = r.data && r.data.akan_datang && r.data.akan_datang[0]; if(!a) return;
       var d = new Date(a.tarikh_mula).toLocaleString('ms-MY',{timeZone:'Asia/Kuala_Lumpur',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
