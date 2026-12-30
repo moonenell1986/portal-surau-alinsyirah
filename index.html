@@ -423,6 +423,11 @@ footer a:hover{color:#fff}
         <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h2l8 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg></span> Pengumuman</h3>
         <div id="senaraiPengumuman"></div>
       </div>
+      <div class="panel" id="panelTahlil" style="margin-bottom:24px;display:none">
+        <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg></span><span id="tahlilTajuk">Borang Tahlil Ramadan</span></h3>
+        <p style="margin:0 0 12px">Sertakan nama arwah dalam bacaan tahlil Ramadan. Isi borang dalam talian atau muat turun borang untuk dicetak.</p>
+        <a class="btn" href="tahlil.html">Isi borang tahlil</a>
+      </div>
       <div class="panel" id="panelBuka" style="margin-bottom:24px;display:none">
         <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></span><span id="bukaTajuk">Jadual Berbuka Puasa &amp; Moreh</span></h3>
         <div style="overflow-x:auto"><table id="bukaJadual" style="width:100%;border-collapse:collapse;font-size:.92rem"></table></div>
@@ -931,6 +936,11 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
           });
         });
       }
+    });
+    kl.rpc('tahlil_awam').then(function(r){
+      var d=r.data; if(r.error||!d||!d.id) return;
+      document.getElementById('tahlilTajuk').textContent='Borang Tahlil Ramadan '+d.tahun_hijrah+'H / '+d.tahun_masihi+'M';
+      document.getElementById('panelTahlil').style.display='';
     });
     kl.rpc('buka_awam').then(function(r){
       var d=r.data; if(r.error||!d||!Array.isArray(d.baris)||!d.baris.length) return;

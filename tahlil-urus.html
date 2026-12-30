@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tahlil Ramadan | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Surau Al-Insyirah"><meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<style>
+:root{--hijau-tua:#06504b;--hijau:#00857b;--hijau-cair:#e6f5f3;--emas:#8dc63f;--emas-cair:#eaf5d6;--latar:#f4f9f8;--teks:#1b2b24;--lembut:#5a6b63;--garis:#d5e8e5;--merah:#a12a2a;--merah-cair:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+.jalur{background:var(--emas-cair);color:#4d6b14;font-size:.82rem;text-align:center;padding:8px 14px}
+header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
+.bar{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
+.bar a{color:#dcebe3;font-size:.88rem;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 56px}
+.kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:22px 18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
+h1{font-size:1.3rem;color:var(--hijau)}h2{font-size:1.1rem;color:var(--hijau);margin-bottom:4px}
+.lembut{color:var(--lembut);font-size:.9rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.penuh{grid-column:1/-1}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px;color:var(--hijau-tua)}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--garis);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--emas);border-color:var(--emas)}
+.btn{display:inline-block;margin-top:16px;padding:12px 20px;border:0;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.hijau{background:var(--hijau);color:#fff}.btn:disabled{opacity:.5;cursor:wait}
+.sek{font:inherit;font-size:.82rem;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid var(--garis);background:#fff;cursor:pointer}
+.sek.utama{background:var(--hijau);color:#fff;border-color:var(--hijau)}.sek.bahaya{color:var(--merah);border-color:#e6bcbc}
+.item{border:1px solid var(--garis);border-radius:12px;padding:14px 16px;margin-top:12px;background:#fff}
+.item h3{font-size:1rem;color:var(--hijau-tua);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.lencana{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.78rem;font-weight:700;background:var(--emas-cair);color:#4d6b14}
+.lencana.b{background:#d7f0ec;color:#00695f}.lencana.x{background:var(--merah-cair);color:var(--merah)}.lencana.s{background:#e3e8e5;color:#4a5a52}
+.aksi{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.qr{margin-top:14px;padding:16px;border:2px dashed var(--emas);border-radius:12px;text-align:center;background:#f9fdf0}
+.qr #qrkotak{display:inline-block;padding:10px;background:#fff;border-radius:8px}
+.qr .pautan{word-break:break-all;font-size:.75rem;color:var(--lembut);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;margin-top:8px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--garis)}th{background:var(--hijau-cair);color:var(--hijau-tua)}
+.mesej{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
+.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}.mesej.ok{display:block;background:#d7f0ec;color:#00695f}
+.sembunyi{display:none}
+textarea{resize:vertical}
+.panel-minit{margin-top:14px;border-top:2px dashed var(--garis);padding-top:12px}
+.panel-minit h4{color:var(--hijau);font-size:.98rem;margin:14px 0 6px}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.roster label{display:flex;gap:10px;align-items:center;margin:0;padding:9px 11px;border:1px solid var(--garis);border-radius:10px;font-weight:400;color:var(--teks);background:#fff;cursor:pointer}
+.roster label.ro{cursor:default}.roster label.hadir{background:var(--hijau-cair);border-color:#9fd2cb}
+.roster input{width:20px;height:20px;flex:none}.roster small{display:block;color:var(--lembut);font-size:.75rem}.roster b{font-size:.9rem}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{font:inherit;font-size:.85rem;font-weight:700;padding:7px 12px;border-radius:20px;border:1px solid var(--garis);background:#fff;cursor:pointer;color:var(--hijau-tua)}
+.chip.on{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.chip.siap{background:var(--emas-cair);border-color:var(--emas)}.chip.on.siap{background:var(--hijau)}
+.chip small{font-weight:400;opacity:.85;margin-left:4px}
+.bar-p{height:12px;background:#e3e8e5;border-radius:8px;overflow:hidden;margin:6px 0}.bar-p i{display:block;height:100%;background:var(--emas)}
+.tingkat{font-weight:700;color:var(--hijau-tua);margin:14px 0 6px;font-size:.9rem}
+.petak{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.rumah{display:flex;gap:9px;align-items:center;border:1px solid var(--garis);border-radius:10px;padding:9px 10px;background:#fff;cursor:pointer;min-height:54px}
+.rumah input{width:22px;height:22px;flex:none}
+.rumah b{font-size:.95rem}.rumah small{display:block;color:var(--lembut);font-size:.72rem;line-height:1.25}
+.rumah.siap{background:var(--hijau-cair);border-color:#9fd2cb}
+.rumah.sibuk{opacity:.5;pointer-events:none}
+
+.tp{border:1px solid var(--garis);border-radius:12px;padding:14px 16px;margin-top:12px;background:#fff}
+.tp.diterima{background:var(--hijau-cair);border-color:#9fd2cb}.tp.ditolak{background:var(--merah-cair);border-color:#e6bcbc}
+.tp h3{font-size:1rem;color:var(--hijau-tua);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tp ol{margin:6px 0 6px 22px;font-size:.92rem}
+.tgl{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--hijau-cair)}
+.tgl input{width:22px;height:22px;flex:none}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <b>Borang Tahlil Ramadan<small id="hPengguna">AJK dan Super Admin</small></b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="admin.html">Dashboard AJK</a><a href="index.html">Laman utama</a></div>
+  </div>
+</header>
+<main>
+  <div id="pMuat" class="kad"><p class="lembut">Memuatkan...</p></div>
+  <div id="pLog" class="kad sembunyi"><h1>Sila log masuk dahulu</h1><a class="btn" href="log-masuk.html">Log masuk</a></div>
+  <div id="pTolak" class="kad sembunyi"><h1>Akses dihadkan</h1><p class="lembut" style="margin-top:6px">Halaman ini untuk AJK yang diberi kebenaran sahaja.</p><a class="btn" href="index.html">Laman utama</a></div>
+  <div id="pAdmin" class="sembunyi">
+    <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
+    <div class="kad">
+      <h2>Tahun tahlil</h2>
+      <select id="sAcara" aria-label="Pilih tahun"></select>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button type="button" class="sek utama" id="btnBaru">+ Tahun baharu</button>
+        <button type="button" class="sek bahaya sembunyi" id="btnPadam">Padam tahun ini</button>
+      </div>
+      <form id="fBaru" class="sembunyi" novalidate style="margin-top:12px;border-top:2px dashed var(--garis);padding-top:6px">
+        <div class="grid"><div><label for="aMasihi">Tahun Masihi</label><input id="aMasihi" type="number" min="2000" max="2200"></div>
+        <div><label for="aHijrah">Tahun Hijrah</label><input id="aHijrah" type="number" min="1400" max="1600"></div></div>
+        <button class="btn hijau" type="submit">Cipta</button>
+      </form>
+    </div>
+    <div id="kUrus" class="sembunyi">
+      <div class="kad">
+        <h2 id="hAcara"></h2>
+        <label class="tgl" for="cPapar"><input type="checkbox" id="cPapar"><span><b>Papar kepada orang awam</b><br><small class="lembut" id="papNota"></small></span></label>
+        <h3 style="margin-top:16px;font-size:1rem;color:var(--hijau-tua)">Borang PDF</h3>
+        <p class="lembut" id="pdfNota"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <label class="sek utama" style="margin:0;cursor:pointer">Muat naik PDF borang<input type="file" id="fPdf" accept="application/pdf" style="display:none"></label>
+          <button type="button" class="sek" id="btnLihatPdf">Lihat PDF</button>
+          <button type="button" class="sek bahaya sembunyi" id="btnBuangPdf">Buang PDF</button>
+          <button type="button" class="sek" id="btnJana">Borang kosong janaan sistem</button>
+        </div>
+        <p class="lembut" style="margin-top:6px">Jika tiada PDF dimuat naik, orang awam memuat turun borang kosong janaan sistem mengikut tahun ini.</p>
+        <p class="lembut" style="margin-top:6px">Pautan borang untuk dikongsi: <b id="pautan"></b></p>
+      </div>
+      <div class="kad">
+        <h2>Permohonan</h2>
+        <div id="ringkas" style="font-weight:700;color:var(--hijau-tua)"></div>
+        <div class="chips" id="chips"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0">
+          <button type="button" class="sek" id="btnSenarai">PDF senarai nama arwah (diterima)</button>
+        </div>
+        <div id="senarai"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kop.js"></script>
+<script src="tahlil-borang.js"></script>
+<script>
+(function(){
+  var cfg = window.SURAU_CONFIG || {};
+  var $ = function(id){ return document.getElementById(id); };
+  var BHG = ['pMuat','pLog','pTolak','pAdmin'];
+  function paparan(id){ BHG.forEach(function(b){ $(b).classList.toggle('sembunyi', b !== id); }); }
+  function mesej(j,t){ var m=$('mesej'); m.className='mesej '+j; m.textContent=t; window.scrollTo({top:0,behavior:'smooth'}); }
+  function kosong(){ $('mesej').className='mesej'; }
+  function butiran(e){ return e ? '  [Butiran teknikal: ' + [e.status,e.code,(e.message||'').slice(0,160)].filter(Boolean).join(' | ') + ']' : ''; }
+  function el(tag,txt,cls){ var e=document.createElement(tag); if(txt!=null) e.textContent=txt; if(cls) e.className=cls; return e; }
+  if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
+  var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  var acara=[], idAcara=null, senarai=[], tapis='menunggu', adaPdf=false, saya={id:null,nama:''};
+  function masa(t){ try{ return new Date(t).toLocaleString('ms-MY',{timeZone:'Asia/Kuala_Lumpur',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}); }catch(e){ return ''; } }
+  function rm(n){ return n==null?'-':'RM '+Number(n).toFixed(2); }
+  function acaraSemasa(){ return acara.filter(function(a){return a.id===idAcara;})[0]; }
+
+  async function muat(){
+    var r0=await klien.auth.getSession(); var sesi=r0.data.session;
+    if(!sesi){ paparan('pLog'); return; }
+    var pf=await klien.from('profiles').select('peranan,nama_paparan').eq('id',sesi.user.id).maybeSingle();
+    if(pf.error){ $('pMuat').textContent='Gagal membaca profil.'+butiran(pf.error); paparan('pMuat'); return; }
+    var per=pf.data?pf.data.peranan:'pengguna';
+    if(per!=='ajk' && per!=='super_admin'){ paparan('pTolak'); return; }
+    var kb=await klien.rpc('kebenaran_saya');
+    if(per!=='super_admin' && !(kb.data && kb.data.tahlil===true)){ paparan('pTolak'); return; }
+    saya={id:sesi.user.id,nama:(pf.data&&pf.data.nama_paparan)||''};
+    $('hPengguna').textContent=(per==='super_admin'?'Super Admin':'AJK')+' · '+(sesi.user.email||'');
+    $('pautan').textContent=location.origin+location.pathname.replace(/[^\/]*$/,'')+'tahlil.html';
+    paparan('pAdmin'); await muatAcara();
+  }
+  async function muatAcara(pilih){
+    var r=await klien.from('tahlil_acara').select('id,tahun_hijrah,tahun_masihi,papar').order('tahun_masihi',{ascending:false});
+    if(r.error){ mesej('ralat','Gagal memuatkan.'+butiran(r.error)); return; }
+    acara=r.data||[]; var s=$('sAcara'); s.textContent='';
+    if(!acara.length){ var o=el('option','Belum ada tahun. Tekan "+ Tahun baharu".'); o.value=''; s.appendChild(o); idAcara=null; $('kUrus').classList.add('sembunyi'); $('btnPadam').classList.add('sembunyi'); return; }
+    acara.forEach(function(a){ var o=el('option',a.tahun_hijrah+'H / '+a.tahun_masihi+'M'+(a.papar?' (dipaparkan)':'')); o.value=a.id; s.appendChild(o); });
+    idAcara=(pilih&&acara.some(function(a){return a.id===pilih;}))?pilih:(acara.some(function(a){return a.id===idAcara;})?idAcara:acara[0].id);
+    s.value=idAcara; $('btnPadam').classList.remove('sembunyi'); await muatSemua();
+  }
+  async function muatSemua(){
+    var a=acaraSemasa(); $('kUrus').classList.remove('sembunyi');
+    $('hAcara').textContent='Tahlil Ramadan '+a.tahun_hijrah+'H / '+a.tahun_masihi+'M';
+    $('cPapar').checked=!!a.papar;
+    $('papNota').textContent=a.papar?'Borang dan muat turun PDF kini boleh dilihat dan diisi oleh orang awam.':'Tidak dipaparkan. Orang awam tidak boleh melihat atau mengisi borang.';
+    var rp=await klien.from('tahlil_acara').select('id').eq('id',idAcara).not('pdf_data','is',null);
+    adaPdf=!!(rp.data&&rp.data.length);
+    $('pdfNota').textContent=adaPdf?'PDF borang telah dimuat naik dan dipaparkan kepada orang awam.':'Tiada PDF dimuat naik.';
+    $('btnBuangPdf').classList.toggle('sembunyi',!adaPdf); $('btnLihatPdf').classList.toggle('sembunyi',!adaPdf);
+    await muatPermohonan();
+  }
+  async function muatPermohonan(){
+    var r=await klien.from('tahlil_permohonan').select('id,rujukan,nama,alamat,no_hp,arwah,sumbangan,status,nama_penerima,tarikh_terima,sumbangan_diterima,catatan_ajk,created_at').eq('acara_id',idAcara).order('created_at',{ascending:false}).limit(1000);
+    if(r.error){ mesej('ralat','Gagal memuatkan permohonan.'+butiran(r.error)); return; }
+    senarai=r.data||[]; lukis();
+  }
+  function kira(s){ return senarai.filter(function(x){return x.status===s;}).length; }
+  function lukis(){
+    var jum=0; senarai.forEach(function(x){ if(x.status==='diterima') jum+=Number(x.sumbangan_diterima||0); });
+    $('ringkas').textContent='Jumlah permohonan: '+senarai.length+' · Sumbangan diterima: '+rm(jum);
+    var c=$('chips'); c.textContent='';
+    [['menunggu','Menunggu'],['diterima','Diterima'],['ditolak','Ditolak'],['semua','Semua']].forEach(function(t){
+      var n=t[0]==='semua'?senarai.length:kira(t[0]); var b=el('button',null,'chip'+(tapis===t[0]?' on':'')); b.type='button'; b.appendChild(document.createTextNode(t[1])); b.appendChild(el('small',String(n)));
+      b.addEventListener('click',function(){ tapis=t[0]; lukis(); }); c.appendChild(b);
+    });
+    var k=$('senarai'); k.textContent='';
+    var ls=senarai.filter(function(x){ return tapis==='semua'||x.status===tapis; });
+    if(!ls.length){ k.appendChild(el('p','Tiada permohonan.','lembut')); return; }
+    ls.forEach(function(x){
+      var d=el('div',null,'tp '+x.status), h=el('h3'); h.appendChild(el('span',x.rujukan+' · '+x.nama)); h.appendChild(el('span',x.status==='menunggu'?'Menunggu':(x.status==='diterima'?'Diterima':'Ditolak'),'lencana '+(x.status==='diterima'?'b':(x.status==='ditolak'?'x':''))));
+      d.appendChild(h);
+      var p=el('p',null,'lembut'); p.appendChild(document.createTextNode('Telefon: ')); var a=document.createElement('a'); a.href='tel:'+x.no_hp; a.textContent=x.no_hp; p.appendChild(a); p.appendChild(document.createTextNode(' · Dihantar '+masa(x.created_at))); d.appendChild(p);
+      d.appendChild(el('p','Alamat: '+x.alamat,'lembut'));
+      var ol=document.createElement('ol'); x.arwah.forEach(function(n){ ol.appendChild(el('li',n)); }); d.appendChild(ol);
+      d.appendChild(el('p','Sumbangan dinyatakan: '+rm(x.sumbangan),'lembut'));
+      if(x.status==='diterima') d.appendChild(el('p','Diterima oleh '+(x.nama_penerima||'-')+' pada '+masa(x.tarikh_terima)+' · '+rm(x.sumbangan_diterima),'lembut'));
+      if(x.catatan_ajk) d.appendChild(el('p','Catatan: '+x.catatan_ajk,'lembut'));
+      var ak=el('div',null,'aksi');
+      function btn(t,cls,fn){ var b=el('button',t,'sek '+(cls||'')); b.type='button'; b.addEventListener('click',fn); ak.appendChild(b); }
+      if(x.status!=='diterima') btn('Tandakan diterima','utama',function(){ terima(x); });
+      if(x.status==='menunggu') btn('Tolak','bahaya',function(){ tolak(x); });
+      if(x.status!=='menunggu') btn('Kembali ke menunggu','',function(){ kemas(x,{status:'menunggu',nama_penerima:null,tarikh_terima:null,sumbangan_diterima:null},'Dikembalikan.'); });
+      btn('Padam','bahaya',async function(){
+        if(!window.confirm('Padam permohonan '+x.rujukan+' ('+x.nama+')? Tidak boleh dibatalkan.')) return;
+        var r=await klien.from('tahlil_permohonan').delete().eq('id',x.id).select('id');
+        if(r.error||!r.data||!r.data.length){ mesej('ralat','Tidak berjaya memadam.'+butiran(r.error)); return; }
+        await muatPermohonan(); mesej('ok','Dipadam.');
+      });
+      d.appendChild(ak); k.appendChild(d);
+    });
+  }
+  async function kemas(x,nilai,ok){
+    nilai.dikemas_oleh=saya.id;
+    var r=await klien.from('tahlil_permohonan').update(nilai).eq('id',x.id).select('id');
+    if(r.error||!r.data||!r.data.length){ mesej('ralat','Tidak berjaya.'+butiran(r.error)); return; }
+    await muatPermohonan(); mesej('ok',ok);
+  }
+  function terima(x){
+    var nm=window.prompt('Nama penerima (AJK yang menerima sumbangan):',x.nama_penerima||saya.nama||''); if(nm===null) return; nm=nm.trim();
+    if(nm.length<2){ mesej('ralat','Nama penerima diperlukan.'); return; }
+    var jum=window.prompt('Jumlah sumbangan diterima (RM). Biarkan 0 jika tiada:',x.sumbangan!=null?String(x.sumbangan):'0'); if(jum===null) return;
+    var n=Number(String(jum).replace(',','.')); if(!(n>=0&&n<=100000)){ mesej('ralat','Jumlah tidak sah.'); return; }
+    kemas(x,{status:'diterima',nama_penerima:nm,tarikh_terima:new Date().toISOString(),sumbangan_diterima:n},'Ditanda diterima. Tarikh dan masa terima direkodkan.');
+  }
+  function tolak(x){
+    var c=window.prompt('Sebab (pilihan). Contoh: sila hubungi AJK:',''); if(c===null) return;
+    kemas(x,{status:'ditolak',catatan_ajk:c.trim()||null},'Ditolak.');
+  }
+
+  $('sAcara').addEventListener('change',function(){ idAcara=this.value; if(idAcara) muatSemua(); });
+  $('cPapar').addEventListener('change',async function(){
+    var a=acaraSemasa(), nilai=this.checked;
+    if(nilai && !window.confirm('Buka borang tahlil ini kepada orang awam?')){ this.checked=false; return; }
+    var r=await klien.from('tahlil_acara').update({papar:nilai}).eq('id',idAcara).select('id');
+    if(r.error||!r.data||!r.data.length){ this.checked=!nilai; mesej('ralat','Tidak berjaya.'+butiran(r.error)); return; }
+    await muatAcara(idAcara); mesej('ok',nilai?'Borang kini dibuka kepada orang awam.':'Borang ditutup daripada orang awam.');
+  });
+  $('fPdf').addEventListener('change',function(){
+    var f=this.files[0]; this.value=''; if(!f) return;
+    if(f.type!=='application/pdf'){ mesej('ralat','Sila pilih fail PDF.'); return; }
+    if(f.size>1800000){ mesej('ralat','PDF terlalu besar (had 1.8 MB).'); return; }
+    var fr=new FileReader(); fr.onload=async function(){
+      var r=await klien.from('tahlil_acara').update({pdf_data:fr.result}).eq('id',idAcara).select('id');
+      if(r.error||!r.data||!r.data.length){ mesej('ralat','Tidak berjaya memuat naik.'+butiran(r.error)); return; }
+      await muatSemua(); mesej('ok','PDF borang dimuat naik.');
+    }; fr.readAsDataURL(f);
+  });
+  $('btnBuangPdf').addEventListener('click',async function(){
+    if(!window.confirm('Buang PDF yang dimuat naik? Orang awam akan guna borang janaan sistem.')) return;
+    var r=await klien.from('tahlil_acara').update({pdf_data:null}).eq('id',idAcara).select('id');
+    if(r.error){ mesej('ralat','Tidak berjaya.'+butiran(r.error)); return; }
+    await muatSemua(); mesej('ok','PDF dibuang.');
+  });
+  $('btnLihatPdf').addEventListener('click',async function(){
+    var r=await klien.from('tahlil_acara').select('pdf_data').eq('id',idAcara).maybeSingle();
+    var d=r.data&&r.data.pdf_data; if(!d){ mesej('ralat','Tiada PDF.'); return; }
+    var bin=atob(d.split(',')[1]), u=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([u],{type:'application/pdf'})); var w=window.open(url,'_blank'); if(!w) location.href=url;
+  });
+  $('btnJana').addEventListener('click',function(){ var a=acaraSemasa(); window.janaBorangTahlil(a.tahun_hijrah,a.tahun_masihi); });
+  $('btnSenarai').addEventListener('click',async function(){
+    var a=acaraSemasa(), ls=senarai.filter(function(x){return x.status==='diterima';}).slice().reverse();
+    if(!ls.length){ mesej('ralat','Belum ada permohonan yang diterima.'); return; }
+    var c=document.createElement('div'); pasangKop(c,true);
+    function e(t,css){ var x=document.createElement('div'); x.textContent=t; x.style.cssText=css||''; c.appendChild(x); return x; }
+    e('SENARAI NAMA ARWAH TAHLIL RAMADAN '+a.tahun_hijrah+'H/'+a.tahun_masihi+'M','font-weight:800;text-align:center;margin:6px 0 10px;font-size:1.05em');
+    var n=0;
+    ls.forEach(function(x){ var b=document.createElement('div'); b.style.cssText='margin-top:7px;break-inside:avoid'; var h=document.createElement('div'); h.style.fontWeight='700'; h.textContent=x.rujukan+' · '+x.nama; b.appendChild(h); x.arwah.forEach(function(w){ n++; var l=document.createElement('div'); l.style.paddingLeft='16px'; l.textContent=n+'. '+w; b.appendChild(l); }); c.appendChild(b); });
+    e('Jumlah nama arwah: '+n,'margin-top:10px;font-weight:700');
+    await window.sediakanPdf(c,{fontPt:10.5,lineHeight:1.3,muatSatu:true},'Senarai Nama Arwah Tahlil '+a.tahun_hijrah+'H '+a.tahun_masihi+'M');
+  });
+  $('btnBaru').addEventListener('click',function(){
+    $('fBaru').classList.toggle('sembunyi');
+    if(!$('aMasihi').value){ var y=new Date().getFullYear()+(new Date().getMonth()>=4?1:0); $('aMasihi').value=y; $('aHijrah').value=y-579; }
+  });
+  $('aMasihi').addEventListener('input',function(){ var v=+this.value; if(v>=2000) $('aHijrah').value=v-579; });
+  $('fBaru').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var m=+$('aMasihi').value, h=+$('aHijrah').value;
+    if(!(m>=2000&&m<=2200)||!(h>=1400&&h<=1600)){ mesej('ralat','Semak tahun.'); return; }
+    var r=await klien.rpc('tahlil_cipta_acara',{p_hijrah:h,p_masihi:m});
+    if(r.error){ mesej('ralat',(r.error.code==='23505'?'Tahun ini sudah ada.':'Tidak berjaya.')+butiran(r.error)); return; }
+    $('fBaru').classList.add('sembunyi'); $('aMasihi').value=''; await muatAcara(r.data); mesej('ok','Tahun dicipta.');
+  });
+  $('btnPadam').addEventListener('click',async function(){
+    var a=acaraSemasa(); if(!a) return;
+    if(!window.confirm('Padam tahun '+a.tahun_hijrah+'H / '+a.tahun_masihi+'M beserta SEMUA permohonan? Tidak boleh dibatalkan.')) return;
+    var r=await klien.rpc('tahlil_padam_acara',{p_acara:idAcara});
+    if(r.error){ mesej('ralat','Tidak berjaya.'+butiran(r.error)); return; }
+    idAcara=null; await muatAcara(); mesej('ok','Dipadam.');
+  });
+  muat();
+})();
+</script>
+</body>
+</html>
