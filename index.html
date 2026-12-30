@@ -426,7 +426,7 @@ footer a:hover{color:#fff}
       <div class="panel" id="panelTahlil" style="margin-bottom:24px;display:none">
         <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg></span><span id="tahlilTajuk">Borang Tahlil Ramadan</span></h3>
         <p style="margin:0 0 12px">Sertakan nama arwah dalam bacaan tahlil Ramadan. Isi borang dalam talian atau muat turun borang untuk dicetak.</p>
-        <a class="btn" href="tahlil.html">Isi borang tahlil</a>
+        <a class="btn" href="tahlil.html" style="display:block;text-align:center;background:var(--hijau);color:#fff;font-size:1.1rem;padding:16px 20px;border-radius:12px;box-shadow:0 6px 16px rgba(0,133,123,.3);text-decoration:none;font-weight:800">Isi borang tahlil sekarang</a>
       </div>
       <div class="panel" id="panelBuka" style="margin-bottom:24px;display:none">
         <h3><span class="ik-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></span><span id="bukaTajuk">Jadual Berbuka Puasa &amp; Moreh</span></h3>
@@ -945,25 +945,34 @@ var LATAR_CARTA = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACbEAAA20CAMAAAD
     kl.rpc('buka_awam').then(function(r){
       var d=r.data; if(r.error||!d||!Array.isArray(d.baris)||!d.baris.length) return;
 
+
   var HARI=['AHAD','ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU'], BLN=['JANUARI','FEBRUARI','MAC','APRIL','MEI','JUN','JULAI','OGOS','SEPTEMBER','OKTOBER','NOVEMBER','DISEMBER'];
   function tarikhPenuh(t){ var p=String(t).split('-'); var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])); return (+p[2])+' '+BLN[+p[1]-1]+' '+p[0]+' ( '+HARI[d.getUTCDay()]+' )'; }
   function labelBlok(b){ b=String(b||'').trim(); if(!b) return ''; return /^[A-P]( & [A-P])*$/.test(b) ? 'BLOK '+b : b; }
   async function janaPdfBuka(d){
     var c=document.createElement('div'); pasangKop(c,true);
-    function e(t,css,tag){ var x=document.createElement(tag||'div'); x.textContent=t; x.style.cssText=css||''; c.appendChild(x); return x; }
-    e('JADUAL PENYEDIAAN BERBUKA PUASA DAN MOREH SEPANJANG BULAN RAMADAN '+d.tahun_hijrah+'H/'+d.tahun_masihi+'M','font-weight:800;text-align:center;margin:6px 0 10px;font-size:1.05em');
-    var tb=document.createElement('table'); tb.style.cssText='width:100%;border-collapse:collapse;font-size:inherit';
-    var th=document.createElement('tr'); ['TARIKH / HARI','SENARAI BLOK','CATATAN'].forEach(function(t,i){ var x=document.createElement('th'); x.textContent=t; x.style.cssText='border:1px solid #000;background:#aaa8a8;padding:4px 6px;text-align:center;'+(i===0?'width:46%':(i===1?'width:24%':'')); th.appendChild(x); }); tb.appendChild(th);
-    (d.baris||[]).forEach(function(b){
-      var tr=document.createElement('tr');
-      var a=document.createElement('td'); a.style.cssText='border:1px solid #000;padding:3px 6px'; var s=document.createElement('b'); s.textContent=b.hari+' RAMADAN'; a.appendChild(s); a.appendChild(document.createTextNode(' \u00b7 '+tarikhPenuh(b.tarikh)));
-      var k=document.createElement('td'); k.style.cssText='border:1px solid #000;padding:3px 6px;text-align:center;font-weight:700'; k.textContent=labelBlok(b.blok);
-      var n=document.createElement('td'); n.style.cssText='border:1px solid #000;padding:3px 6px'; n.textContent=b.catatan||'';
-      tr.appendChild(a); tr.appendChild(k); tr.appendChild(n); tb.appendChild(tr);
-    });
-    c.appendChild(tb);
-    e('*Sebarang pertanyaan boleh berhubung terus dengan pegawai dan AJK Muslimah.','margin-top:8px;font-size:.85em;font-style:italic');
-    await window.sediakanPdf(c,{fontPt:10,lineHeight:1.25,muatSatu:true},'Jadual Berbuka Puasa dan Moreh '+d.tahun_hijrah+'H '+d.tahun_masihi+'M');
+    var rows=(d.baris||[]).map(function(b){ return {hari:b.hari!=null?b.hari:b.hari_ke,tarikh:b.tarikh,blok:b.blok,catatan:b.catatan}; });
+    var T='border:1px solid #000;padding:4px 6px;color:#000;';
+    function jadual(ls){
+      var tb=document.createElement('table'); tb.style.cssText='width:100%;border-collapse:collapse;font-size:inherit;table-layout:fixed;margin:0';
+      var tr=document.createElement('tr'); ['TARIKH / HARI','SENARAI BLOK','CATATAN'].forEach(function(x,i){ var th=document.createElement('th'); th.textContent=x; th.style.cssText=T+'background:#aaa8a8;text-align:center;font-weight:700;'+(i===0?'width:44%':(i===1?'width:28%':'width:28%')); tr.appendChild(th); }); tb.appendChild(tr);
+      ls.forEach(function(b){
+        var r=document.createElement('tr');
+        var a=document.createElement('td'); a.style.cssText=T+'text-align:center;line-height:1.3'; var s=document.createElement('div'); s.style.fontWeight='700'; s.textContent=b.hari+' RAMADAN'; var s2=document.createElement('div'); s2.textContent=tarikhPenuh(b.tarikh); a.appendChild(s); a.appendChild(s2);
+        var k=document.createElement('td'); k.style.cssText=T+'text-align:center;font-weight:700;vertical-align:top'; k.textContent=labelBlok(b.blok);
+        var n=document.createElement('td'); n.style.cssText=T; n.textContent=b.catatan||'';
+        r.appendChild(a); r.appendChild(k); r.appendChild(n); tb.appendChild(r);
+      });
+      return tb;
+    }
+    var judul=document.createElement('div'); judul.textContent='JADUAL PENYEDIAAN BERBUKA PUASA DAN MOREH SEPANJANG BULAN RAMADAN '+d.tahun_hijrah+'H/'+d.tahun_masihi+'M'; judul.style.cssText='font-weight:800;text-align:center;margin:4px 0 10px;font-size:.95em;color:#000';
+    var p1=document.createElement('div'); p1.style.cssText='height:297mm;box-sizing:border-box';
+    while(c.firstChild) p1.appendChild(c.firstChild);
+    p1.appendChild(judul); p1.appendChild(jadual(rows.slice(0,16)));
+    var p2=document.createElement('div'); p2.style.cssText='padding-top:14mm'; p2.appendChild(jadual(rows.slice(16)));
+    var nota=document.createElement('div'); nota.textContent='*Sebarang pertanyaan boleh berhubung terus dengan pegawai dan AJK Muslimah.'; nota.style.cssText='margin-top:8px;font-size:.85em;font-style:italic;color:#000'; p2.appendChild(nota);
+    c.appendChild(p1); if(rows.length>16) c.appendChild(p2);
+    await window.sediakanPdf(c,{fontPt:10.5,lineHeight:1.25},'Jadual Berbuka Puasa dan Moreh '+d.tahun_hijrah+'H '+d.tahun_masihi+'M');
   }
 
       document.getElementById('panelBuka').style.display='';

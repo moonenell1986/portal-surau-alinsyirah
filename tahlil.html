@@ -86,7 +86,7 @@ textarea{resize:vertical}
     <div class="kad">
       <h1 id="hTajuk">Borang Tahlil Ramadan</h1>
       <p class="lembut" style="margin-top:6px">Isi borang ini untuk menyertakan nama arwah dalam bacaan tahlil Ramadan di Surau Al-Insyirah. Anda juga boleh memuat turun borang kosong untuk dicetak dan diisi.</p>
-      <button type="button" class="sek utama" id="btnPdf" style="margin-top:12px">Lihat / muat turun borang (PDF)</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn hijau" href="#kIsi" style="margin-top:0;font-size:1.05rem">Isi borang di sini</a><button type="button" class="btn" id="btnPdf" style="margin-top:0">Muat turun borang (PDF)</button></div>
     </div>
     <div class="kad" id="kIsi">
       <h2>Isi borang dalam talian</h2>
@@ -97,7 +97,11 @@ textarea{resize:vertical}
         <label>Senarai nama arwah (sekurang-kurangnya satu, maksimum tujuh)</label>
         <div id="arwah"></div>
         <label for="tRm">Sumbangan ikhlas (RM, pilihan)</label><input id="tRm" type="number" min="0" max="100000" step="0.01" inputmode="decimal">
-        <p class="lembut" style="margin-top:4px">Sumbangan diserahkan kepada AJK surau. Status akan ditanda "Diterima" selepas AJK menerimanya.</p>
+        <p class="lembut" style="margin-top:4px">Sumbangan boleh diserahkan kepada AJK surau, atau dibayar dalam talian dan resit dimuat naik di bawah. Status akan ditanda "Diterima" selepas AJK menyemak.</p>
+        <label for="tResit">Muat naik resit bayaran (gambar atau PDF, pilihan)</label>
+        <input id="tResit" type="file" accept="image/*,application/pdf">
+        <div id="resitInfo" class="lembut" style="margin-top:6px"></div>
+        <img id="resitPrev" alt="Pratonton resit" style="display:none;max-width:200px;max-height:200px;border:1px solid var(--garis);border-radius:10px;margin-top:6px">
         <div class="hp-jebak" aria-hidden="true"><label for="tJebak">Jangan isi</label><input id="tJebak" tabindex="-1" autocomplete="off"></div>
         <div class="pdpa">Maklumat anda (nama, alamat, no. telefon dan nama arwah) hanya digunakan oleh AJK Surau Al-Insyirah untuk menguruskan bacaan tahlil dan menghubungi anda. Ia tidak dipaparkan kepada orang awam dan tidak dikongsi dengan pihak lain.</div>
         <label class="setuju" for="tSetuju"><input id="tSetuju" type="checkbox"><span>Saya bersetuju maklumat saya digunakan untuk tujuan di atas.</span></label>
@@ -129,7 +133,7 @@ textarea{resize:vertical}
   function el(tag,txt,cls){ var e=document.createElement(tag); if(txt!=null) e.textContent=txt; if(cls) e.className=cls; return e; }
   if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan tidak tersedia.'; return; }
   var kl = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {auth:{persistSession:false,autoRefreshToken:false}});
-  var acara=null, inputs=[];
+  var acara=null, inputs=[], resit=null;
   for(var i=1;i<=7;i++){ var w=el('div',null,'arw'); w.appendChild(el('span',i+'.')); var inp=document.createElement('input'); inp.maxLength=150; inp.setAttribute('aria-label','Nama arwah '+i); w.appendChild(inp); $('arwah').appendChild(w); inputs.push(inp); }
   function ralatMsg(e){ var m=(e&&e.message)||''; return /Terlalu banyak|tidak sah|Isi 1|terlalu panjang|tidak dibuka|Persetujuan/.test(m) ? m : 'Tidak berjaya menghantar. Sila cuba lagi.'; }
   async function muat(){
@@ -139,6 +143,27 @@ textarea{resize:vertical}
     acara=r.data; $('hTajuk').textContent='Borang Tahlil Ramadan '+acara.tahun_hijrah+'H / '+acara.tahun_masihi+'M';
     $('pBorang').classList.remove('sembunyi');
   }
+  function ubahSaizGambar(f){ return new Promise(function(ok,gagal){
+    var fr=new FileReader(); fr.onerror=function(){gagal();}; fr.onload=function(){
+      var im=new Image(); im.onerror=function(){gagal();}; im.onload=function(){
+        var s=Math.min(1,1400/Math.max(im.width,im.height)), cv=document.createElement('canvas'); cv.width=Math.max(1,Math.round(im.width*s)); cv.height=Math.max(1,Math.round(im.height*s));
+        var g=cv.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,cv.width,cv.height); g.drawImage(im,0,0,cv.width,cv.height);
+        var q=0.8, d=cv.toDataURL('image/jpeg',q); while(d.length>1200000 && q>0.4){ q-=0.1; d=cv.toDataURL('image/jpeg',q); } ok(d);
+      }; im.src=fr.result; }; fr.readAsDataURL(f); }); }
+  $('tResit').addEventListener('change',async function(){
+    var f=this.files[0]; resit=null; $('resitPrev').style.display='none'; $('resitInfo').textContent='';
+    if(!f) return;
+    try{
+      if(f.type==='application/pdf'){
+        if(f.size>900000){ this.value=''; mesej('ralat','PDF resit terlalu besar (had 900 KB). Sila muat naik gambar.'); return; }
+        resit=await new Promise(function(ok,gagal){ var fr=new FileReader(); fr.onload=function(){ok(fr.result);}; fr.onerror=gagal; fr.readAsDataURL(f); });
+        $('resitInfo').textContent='PDF resit sedia dihantar: '+f.name;
+      } else if(/^image\//.test(f.type)){
+        resit=await ubahSaizGambar(f); var p=$('resitPrev'); p.src=resit; p.style.display=''; $('resitInfo').textContent='Resit sedia dihantar.';
+      } else { this.value=''; mesej('ralat','Sila pilih gambar atau PDF.'); return; }
+      if(resit && resit.length>1450000){ resit=null; this.value=''; $('resitPrev').style.display='none'; $('resitInfo').textContent=''; mesej('ralat','Fail resit terlalu besar.'); }
+    }catch(e){ resit=null; this.value=''; mesej('ralat','Resit tidak dapat dibaca. Cuba gambar lain.'); }
+  });
   $('btnPdf').addEventListener('click',async function(){
     var b=this; b.disabled=true;
     try{
@@ -164,7 +189,7 @@ textarea{resize:vertical}
     var rm=$('tRm').value===''?null:Number($('tRm').value);
     if(rm!==null && !(rm>=0 && rm<=100000)){ mesej('ralat','Jumlah sumbangan tidak sah.'); return; }
     var b=$('btnH'); b.disabled=true;
-    var r=await kl.rpc('tahlil_hantar',{p_acara:acara.id,p_nama:nama,p_alamat:alamat,p_hp:hp,p_arwah:ar,p_sumbangan:rm,p_setuju:true,p_jebak:$('tJebak').value});
+    var r=await kl.rpc('tahlil_hantar',{p_acara:acara.id,p_nama:nama,p_alamat:alamat,p_hp:hp,p_arwah:ar,p_sumbangan:rm,p_setuju:true,p_jebak:$('tJebak').value,p_resit:resit});
     b.disabled=false;
     if(r.error){ mesej('ralat',ralatMsg(r.error)); return; }
     $('fT').classList.add('sembunyi'); var ok=$('ok'); ok.classList.remove('sembunyi'); ok.textContent='';

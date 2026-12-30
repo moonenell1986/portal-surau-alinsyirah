@@ -140,7 +140,7 @@ textarea{resize:vertical}
   function el(tag,txt,cls){ var e=document.createElement(tag); if(txt!=null) e.textContent=txt; if(cls) e.className=cls; return e; }
   if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
   var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
-  var acara=[], idAcara=null, senarai=[], tapis='menunggu', adaPdf=false, saya={id:null,nama:''};
+  var acara=[], idAcara=null, senarai=[], tapis='menunggu', adaPdf=false, saya={id:null,nama:''}, adaResit={};
   function masa(t){ try{ return new Date(t).toLocaleString('ms-MY',{timeZone:'Asia/Kuala_Lumpur',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}); }catch(e){ return ''; } }
   function rm(n){ return n==null?'-':'RM '+Number(n).toFixed(2); }
   function acaraSemasa(){ return acara.filter(function(a){return a.id===idAcara;})[0]; }
@@ -182,7 +182,9 @@ textarea{resize:vertical}
   async function muatPermohonan(){
     var r=await klien.from('tahlil_permohonan').select('id,rujukan,nama,alamat,no_hp,arwah,sumbangan,status,nama_penerima,tarikh_terima,sumbangan_diterima,catatan_ajk,created_at').eq('acara_id',idAcara).order('created_at',{ascending:false}).limit(1000);
     if(r.error){ mesej('ralat','Gagal memuatkan permohonan.'+butiran(r.error)); return; }
-    senarai=r.data||[]; lukis();
+    senarai=r.data||[];
+    var rs=await klien.from('tahlil_permohonan').select('id').eq('acara_id',idAcara).not('resit','is',null).limit(1000); adaResit={}; (rs.data||[]).forEach(function(x){ adaResit[x.id]=1; });
+    lukis();
   }
   function kira(s){ return senarai.filter(function(x){return x.status===s;}).length; }
   function lukis(){
@@ -202,11 +204,18 @@ textarea{resize:vertical}
       var p=el('p',null,'lembut'); p.appendChild(document.createTextNode('Telefon: ')); var a=document.createElement('a'); a.href='tel:'+x.no_hp; a.textContent=x.no_hp; p.appendChild(a); p.appendChild(document.createTextNode(' · Dihantar '+masa(x.created_at))); d.appendChild(p);
       d.appendChild(el('p','Alamat: '+x.alamat,'lembut'));
       var ol=document.createElement('ol'); x.arwah.forEach(function(n){ ol.appendChild(el('li',n)); }); d.appendChild(ol);
-      d.appendChild(el('p','Sumbangan dinyatakan: '+rm(x.sumbangan),'lembut'));
+      d.appendChild(el('p','Sumbangan dinyatakan: '+rm(x.sumbangan)+(adaResit[x.id]?' · Ada resit dimuat naik':''),'lembut'));
       if(x.status==='diterima') d.appendChild(el('p','Diterima oleh '+(x.nama_penerima||'-')+' pada '+masa(x.tarikh_terima)+' · '+rm(x.sumbangan_diterima),'lembut'));
       if(x.catatan_ajk) d.appendChild(el('p','Catatan: '+x.catatan_ajk,'lembut'));
       var ak=el('div',null,'aksi');
       function btn(t,cls,fn){ var b=el('button',t,'sek '+(cls||'')); b.type='button'; b.addEventListener('click',fn); ak.appendChild(b); }
+      if(adaResit[x.id]) btn('Lihat resit','',async function(){
+        var q=await klien.from('tahlil_permohonan').select('resit').eq('id',x.id).maybeSingle(); var dt=q.data&&q.data.resit;
+        if(!dt){ mesej('ralat','Resit tidak dapat dimuatkan.'); return; }
+        var m=dt.match(/^data:([a-z\/]+);base64,(.*)$/); if(!m){ return; }
+        var bin=atob(m[2]), uu=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) uu[i]=bin.charCodeAt(i);
+        var url=URL.createObjectURL(new Blob([uu],{type:m[1]})); var w=window.open(url,'_blank'); if(!w) location.href=url;
+      });
       if(x.status!=='diterima') btn('Tandakan diterima','utama',function(){ terima(x); });
       if(x.status==='menunggu') btn('Tolak','bahaya',function(){ tolak(x); });
       if(x.status!=='menunggu') btn('Kembali ke menunggu','',function(){ kemas(x,{status:'menunggu',nama_penerima:null,tarikh_terima:null,sumbangan_diterima:null},'Dikembalikan.'); });
