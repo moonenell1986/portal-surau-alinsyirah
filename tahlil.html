@@ -203,6 +203,7 @@ textarea{resize:vertical}
     if(r.error||!r.data){ o.textContent='Tiada rekod dijumpai. Semak no. rujukan dan no. telefon.'; return; }
     var s=r.data.status;
     var t=s==='diterima'?'Diterima oleh AJK'+(r.data.tarikh_terima?' pada '+new Date(r.data.tarikh_terima).toLocaleString('ms-MY',{timeZone:'Asia/Kuala_Lumpur',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}):'')+'.':(s==='ditolak'?'Tidak dapat diterima. Sila hubungi AJK surau.':'Menunggu semakan AJK.');
+    if(s==='diterima'&&r.data.tarikh_bacaan){ var pt=r.data.tarikh_bacaan.split('-'); t+=' Tarikh bacaan tahlil: '+new Date(Date.UTC(+pt[0],+pt[1]-1,+pt[2])).toLocaleDateString('ms-MY',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.'; }
     o.textContent='Status: '+t;
   });
   muat();
