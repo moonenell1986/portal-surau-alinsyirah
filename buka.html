@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berbuka Puasa &amp; Moreh | Surau Al-Insyirah</title>
+<meta name="theme-color" content="#06504b"><link rel="icon" type="image/png" href="favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Surau Al-Insyirah"><meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<style>
+:root{--hijau-tua:#06504b;--hijau:#00857b;--hijau-cair:#e6f5f3;--emas:#8dc63f;--emas-cair:#eaf5d6;--latar:#f4f9f8;--teks:#1b2b24;--lembut:#5a6b63;--garis:#d5e8e5;--merah:#a12a2a;--merah-cair:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+.jalur{background:var(--emas-cair);color:#4d6b14;font-size:.82rem;text-align:center;padding:8px 14px}
+header{background:var(--hijau-tua);color:#fff;border-bottom:3px solid var(--emas)}
+.bar{max-width:1000px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar b{font-size:1.05rem}.bar small{display:block;color:#cfe3d9;font-size:.74rem;font-weight:400}
+.bar a{color:#dcebe3;font-size:.88rem;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 56px}
+.kad{background:#fff;border:1px solid var(--garis);border-top:5px solid var(--emas);border-radius:14px;padding:22px 18px;box-shadow:0 6px 24px rgba(7,59,41,.08);margin-bottom:16px}
+h1{font-size:1.3rem;color:var(--hijau)}h2{font-size:1.1rem;color:var(--hijau);margin-bottom:4px}
+.lembut{color:var(--lembut);font-size:.9rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.penuh{grid-column:1/-1}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px;color:var(--hijau-tua)}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--garis);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--emas);border-color:var(--emas)}
+.btn{display:inline-block;margin-top:16px;padding:12px 20px;border:0;border-radius:10px;background:var(--emas);color:var(--hijau-tua);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.hijau{background:var(--hijau);color:#fff}.btn:disabled{opacity:.5;cursor:wait}
+.sek{font:inherit;font-size:.82rem;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid var(--garis);background:#fff;cursor:pointer}
+.sek.utama{background:var(--hijau);color:#fff;border-color:var(--hijau)}.sek.bahaya{color:var(--merah);border-color:#e6bcbc}
+.item{border:1px solid var(--garis);border-radius:12px;padding:14px 16px;margin-top:12px;background:#fff}
+.item h3{font-size:1rem;color:var(--hijau-tua);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.lencana{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.78rem;font-weight:700;background:var(--emas-cair);color:#4d6b14}
+.lencana.b{background:#d7f0ec;color:#00695f}.lencana.x{background:var(--merah-cair);color:var(--merah)}.lencana.s{background:#e3e8e5;color:#4a5a52}
+.aksi{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.qr{margin-top:14px;padding:16px;border:2px dashed var(--emas);border-radius:12px;text-align:center;background:#f9fdf0}
+.qr #qrkotak{display:inline-block;padding:10px;background:#fff;border-radius:8px}
+.qr .pautan{word-break:break-all;font-size:.75rem;color:var(--lembut);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem;margin-top:8px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--garis)}th{background:var(--hijau-cair);color:var(--hijau-tua)}
+.mesej{margin:0 0 14px;padding:10px 12px;border-radius:10px;font-size:.88rem;display:none}
+.mesej.ralat{display:block;background:var(--merah-cair);color:var(--merah)}.mesej.ok{display:block;background:#d7f0ec;color:#00695f}
+.sembunyi{display:none}
+textarea{resize:vertical}
+.panel-minit{margin-top:14px;border-top:2px dashed var(--garis);padding-top:12px}
+.panel-minit h4{color:var(--hijau);font-size:.98rem;margin:14px 0 6px}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.roster label{display:flex;gap:10px;align-items:center;margin:0;padding:9px 11px;border:1px solid var(--garis);border-radius:10px;font-weight:400;color:var(--teks);background:#fff;cursor:pointer}
+.roster label.ro{cursor:default}.roster label.hadir{background:var(--hijau-cair);border-color:#9fd2cb}
+.roster input{width:20px;height:20px;flex:none}.roster small{display:block;color:var(--lembut);font-size:.75rem}.roster b{font-size:.9rem}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{font:inherit;font-size:.85rem;font-weight:700;padding:7px 12px;border-radius:20px;border:1px solid var(--garis);background:#fff;cursor:pointer;color:var(--hijau-tua)}
+.chip.on{background:var(--hijau);color:#fff;border-color:var(--hijau)}
+.chip.siap{background:var(--emas-cair);border-color:var(--emas)}.chip.on.siap{background:var(--hijau)}
+.chip small{font-weight:400;opacity:.85;margin-left:4px}
+.bar-p{height:12px;background:#e3e8e5;border-radius:8px;overflow:hidden;margin:6px 0}.bar-p i{display:block;height:100%;background:var(--emas)}
+.tingkat{font-weight:700;color:var(--hijau-tua);margin:14px 0 6px;font-size:.9rem}
+.petak{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.rumah{display:flex;gap:9px;align-items:center;border:1px solid var(--garis);border-radius:10px;padding:9px 10px;background:#fff;cursor:pointer;min-height:54px}
+.rumah input{width:22px;height:22px;flex:none}
+.rumah b{font-size:.95rem}.rumah small{display:block;color:var(--lembut);font-size:.72rem;line-height:1.25}
+.rumah.siap{background:var(--hijau-cair);border-color:#9fd2cb}
+.rumah.sibuk{opacity:.5;pointer-events:none}
+
+table.jd{width:100%;border-collapse:collapse;font-size:.88rem}
+table.jd th{background:var(--hijau-cair);color:var(--hijau-tua);text-align:left;padding:7px 6px}
+table.jd td{padding:5px 4px;border-bottom:1px solid var(--garis);vertical-align:middle}
+table.jd input{padding:7px 8px;font-size:.88rem}
+.tgl{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--hijau-cair)}
+.tgl input{width:22px;height:22px;flex:none}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <b>Berbuka Puasa &amp; Moreh<small id="hPengguna">AJK dan Super Admin</small></b>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a href="admin.html">Dashboard AJK</a><a href="index.html">Laman utama</a></div>
+  </div>
+</header>
+<main>
+  <div id="pMuat" class="kad"><p class="lembut">Memuatkan...</p></div>
+  <div id="pLog" class="kad sembunyi"><h1>Sila log masuk dahulu</h1><a class="btn" href="log-masuk.html">Log masuk</a></div>
+  <div id="pTolak" class="kad sembunyi"><h1>Akses dihadkan</h1><p class="lembut" style="margin-top:6px">Halaman ini untuk AJK yang diberi kebenaran sahaja.</p><a class="btn" href="index.html">Laman utama</a></div>
+  <div id="pAdmin" class="sembunyi">
+    <div id="mesej" class="mesej" role="status" aria-live="polite"></div>
+    <div class="kad">
+      <h2>Jadual berbuka puasa &amp; moreh</h2>
+      <label for="sAcara">Pilih tahun</label>
+      <select id="sAcara"></select>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button type="button" class="sek utama" id="btnBaru">+ Tahun baharu</button>
+        <button type="button" class="sek bahaya sembunyi" id="btnPadam">Padam tahun ini</button>
+      </div>
+      <form id="fBaru" class="sembunyi" novalidate style="margin-top:12px;border-top:2px dashed var(--garis);padding-top:6px">
+        <div class="grid">
+          <div class="penuh"><label for="aTajuk">Tajuk</label><input id="aTajuk" maxlength="200" value="Jadual Penyediaan Berbuka Puasa dan Moreh"></div>
+          <div><label for="aMasihi">Tahun Masihi</label><input id="aMasihi" type="number" min="2000" max="2200"></div>
+          <div><label for="aHijrah">Tahun Hijrah</label><input id="aHijrah" type="number" min="1400" max="1600"></div>
+          <div><label for="aMula">Tarikh 1 Ramadan</label><input id="aMula" type="date"></div>
+          <div><label for="aArah">Susunan blok</label><select id="aArah"><option value="naik">Mula dari Blok A (A hingga P)</option><option value="turun">Mula dari Blok P (P hingga A)</option></select></div>
+        </div>
+        <p class="lembut" style="margin-top:6px">Jadual 29 hari dijana mengikut corak jadual sedia ada (16 hari satu blok, kemudian blok digandakan pada hujung bulan), ditambah baris Takbir Raya. Semua baris boleh disunting selepas ini.</p>
+        <button class="btn hijau" type="submit" id="btnSimpanA">Jana jadual</button>
+      </form>
+    </div>
+    <div id="kJadual" class="kad sembunyi">
+      <h2 id="hAcara"></h2>
+      <label class="tgl" for="cPapar"><input type="checkbox" id="cPapar"><span><b>Papar kepada orang awam</b><br><small class="lembut" id="papNota"></small></span></label>
+      <div class="grid" style="margin-top:6px">
+        <div><label for="eMula">Tarikh 1 Ramadan</label><input id="eMula" type="date"></div>
+        <div style="align-self:end"><button type="button" class="sek" id="btnMula" style="margin-bottom:2px">Kemas kini semua tarikh</button></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button type="button" class="btn hijau" id="btnPdf" style="margin-top:0">Lihat / cetak PDF</button></div>
+      <div style="overflow-x:auto"><table class="jd"><thead><tr><th>Hari</th><th>Tarikh</th><th>Blok</th><th>Catatan</th></tr></thead><tbody id="badan"></tbody></table></div>
+      <p class="lembut" style="margin-top:8px">Taip terus dalam ruang Blok atau Catatan. Perubahan disimpan secara automatik. Contoh blok: A, atau E &amp; F.</p>
+    </div>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="kop.js"></script>
+<script>
+(function(){
+  var cfg = window.SURAU_CONFIG || {};
+  var $ = function(id){ return document.getElementById(id); };
+  var BHG = ['pMuat','pLog','pTolak','pAdmin'];
+  function paparan(id){ BHG.forEach(function(b){ $(b).classList.toggle('sembunyi', b !== id); }); }
+  function mesej(j,t){ var m=$('mesej'); m.className='mesej '+j; m.textContent=t; window.scrollTo({top:0,behavior:'smooth'}); }
+  function kosong(){ $('mesej').className='mesej'; }
+  function butiran(e){ return e ? '  [Butiran teknikal: ' + [e.status,e.code,(e.message||'').slice(0,160)].filter(Boolean).join(' | ') + ']' : ''; }
+  function el(tag,txt,cls){ var e=document.createElement(tag); if(txt!=null) e.textContent=txt; if(cls) e.className=cls; return e; }
+  if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
+  var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  var acara=[], idAcara=null, baris=[];
+
+  var HARI=['AHAD','ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU'], BLN=['JANUARI','FEBRUARI','MAC','APRIL','MEI','JUN','JULAI','OGOS','SEPTEMBER','OKTOBER','NOVEMBER','DISEMBER'];
+  function tarikhPenuh(t){ var p=String(t).split('-'); var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])); return (+p[2])+' '+BLN[+p[1]-1]+' '+p[0]+' ( '+HARI[d.getUTCDay()]+' )'; }
+  function labelBlok(b){ b=String(b||'').trim(); if(!b) return ''; return /^[A-P]( & [A-P])*$/.test(b) ? 'BLOK '+b : b; }
+  async function janaPdf(d){
+    var c=document.createElement('div'); pasangKop(c,true);
+    function e(t,css,tag){ var x=document.createElement(tag||'div'); x.textContent=t; x.style.cssText=css||''; c.appendChild(x); return x; }
+    e('JADUAL PENYEDIAAN BERBUKA PUASA DAN MOREH SEPANJANG BULAN RAMADAN '+d.tahun_hijrah+'H/'+d.tahun_masihi+'M','font-weight:800;text-align:center;margin:6px 0 10px;font-size:1.05em');
+    var tb=document.createElement('table'); tb.style.cssText='width:100%;border-collapse:collapse;font-size:inherit';
+    var th=document.createElement('tr'); ['TARIKH / HARI','SENARAI BLOK','CATATAN'].forEach(function(t,i){ var x=document.createElement('th'); x.textContent=t; x.style.cssText='border:1px solid #000;background:#aaa8a8;padding:4px 6px;text-align:center;'+(i===0?'width:46%':(i===1?'width:24%':'')); th.appendChild(x); }); tb.appendChild(th);
+    (d.baris||[]).forEach(function(b){
+      var tr=document.createElement('tr');
+      var a=document.createElement('td'); a.style.cssText='border:1px solid #000;padding:3px 6px'; var s=document.createElement('b'); s.textContent=b.hari+' RAMADAN'; a.appendChild(s); a.appendChild(document.createTextNode(' \u00b7 '+tarikhPenuh(b.tarikh)));
+      var k=document.createElement('td'); k.style.cssText='border:1px solid #000;padding:3px 6px;text-align:center;font-weight:700'; k.textContent=labelBlok(b.blok);
+      var n=document.createElement('td'); n.style.cssText='border:1px solid #000;padding:3px 6px'; n.textContent=b.catatan||'';
+      tr.appendChild(a); tr.appendChild(k); tr.appendChild(n); tb.appendChild(tr);
+    });
+    c.appendChild(tb);
+    e('*Sebarang pertanyaan boleh berhubung terus dengan pegawai dan AJK Muslimah.','margin-top:8px;font-size:.85em;font-style:italic');
+    await window.sediakanPdf(c,{fontPt:10,lineHeight:1.25,muatSatu:true},'Jadual Berbuka Puasa dan Moreh '+d.tahun_hijrah+'H '+d.tahun_masihi+'M');
+  }
+
+  function acaraSemasa(){ return acara.filter(function(a){return a.id===idAcara;})[0]; }
+
+  async function muat(){
+    var r0=await klien.auth.getSession(); var sesi=r0.data.session;
+    if(!sesi){ paparan('pLog'); return; }
+    var pf=await klien.from('profiles').select('peranan').eq('id',sesi.user.id).maybeSingle();
+    if(pf.error){ $('pMuat').textContent='Gagal membaca profil.'+butiran(pf.error); paparan('pMuat'); return; }
+    var per=pf.data?pf.data.peranan:'pengguna';
+    if(per!=='ajk' && per!=='super_admin'){ paparan('pTolak'); return; }
+    var kb=await klien.rpc('kebenaran_saya');
+    if(per!=='super_admin' && !(kb.data && kb.data.buka_moreh===true)){ paparan('pTolak'); return; }
+    $('hPengguna').textContent=(per==='super_admin'?'Super Admin':'AJK')+' · '+(sesi.user.email||'');
+    paparan('pAdmin'); await muatAcara();
+  }
+  async function muatAcara(pilih){
+    var r=await klien.from('buka_acara').select('id,tajuk,tahun_hijrah,tahun_masihi,tarikh_mula,papar,created_at').order('tahun_masihi',{ascending:false}).order('created_at',{ascending:false});
+    if(r.error){ mesej('ralat','Gagal memuatkan.'+butiran(r.error)); return; }
+    acara=r.data||[];
+    var s=$('sAcara'); s.textContent='';
+    if(!acara.length){ var o=el('option','Belum ada jadual. Tekan "+ Tahun baharu".'); o.value=''; s.appendChild(o); idAcara=null; $('kJadual').classList.add('sembunyi'); $('btnPadam').classList.add('sembunyi'); return; }
+    acara.forEach(function(a){ var o=el('option',a.tahun_hijrah+'H / '+a.tahun_masihi+'M'+(a.papar?' (dipaparkan)':'')); o.value=a.id; s.appendChild(o); });
+    idAcara=(pilih&&acara.some(function(a){return a.id===pilih;}))?pilih:(acara.some(function(a){return a.id===idAcara;})?idAcara:acara[0].id);
+    s.value=idAcara; $('btnPadam').classList.remove('sembunyi');
+    await muatBaris();
+  }
+  function kemasPapar(){
+    var a=acaraSemasa(); $('cPapar').checked=!!a.papar;
+    $('papNota').textContent=a.papar?'Jadual ini kini boleh dilihat dan dimuat turun oleh orang awam di laman utama.':'Jadual ini tidak dipaparkan. Hanya AJK boleh melihatnya.';
+  }
+  async function muatBaris(){
+    var a=acaraSemasa();
+    var r=await klien.from('buka_jadual').select('id,hari_ke,tarikh,blok,catatan').eq('acara_id',idAcara).order('hari_ke');
+    if(r.error){ mesej('ralat','Gagal memuatkan jadual.'+butiran(r.error)); return; }
+    baris=r.data||[];
+    $('kJadual').classList.remove('sembunyi'); $('hAcara').textContent=a.tajuk+' · '+a.tahun_hijrah+'H / '+a.tahun_masihi+'M';
+    $('eMula').value=a.tarikh_mula; kemasPapar();
+    var b=$('badan'); b.textContent='';
+    baris.forEach(function(x){
+      var tr=document.createElement('tr');
+      var t1=el('td',x.hari_ke+' Ramadan'); t1.style.whiteSpace='nowrap'; t1.style.fontWeight='700';
+      var t2=el('td',tarikhPenuh(x.tarikh)); t2.style.whiteSpace='nowrap';
+      var t3=document.createElement('td'), i3=document.createElement('input'); i3.value=x.blok||''; i3.maxLength=60; i3.style.minWidth='110px'; t3.appendChild(i3);
+      var t4=document.createElement('td'), i4=document.createElement('input'); i4.value=x.catatan||''; i4.maxLength=200; i4.style.minWidth='150px'; t4.appendChild(i4);
+      function simpan(i){ return async function(){
+        var nilai={blok:i3.value.trim(),catatan:i4.value.trim()||null};
+        if(nilai.blok===(x.blok||'') && nilai.catatan===(x.catatan||null)) return;
+        var rr=await klien.from('buka_jadual').update(nilai).eq('id',x.id).select('id');
+        if(rr.error||!rr.data||!rr.data.length){ mesej('ralat','Tidak berjaya menyimpan hari ke-'+x.hari_ke+'.'+butiran(rr.error)); return; }
+        x.blok=nilai.blok; x.catatan=nilai.catatan; i.style.outline='2px solid #8dc63f'; setTimeout(function(){ i.style.outline=''; },900);
+      }; }
+      i3.addEventListener('change',simpan(i3)); i4.addEventListener('change',simpan(i4));
+      [t1,t2,t3,t4].forEach(function(t){ tr.appendChild(t); }); b.appendChild(tr);
+    });
+  }
+  $('sAcara').addEventListener('change',function(){ idAcara=this.value; if(idAcara) muatBaris(); });
+  $('cPapar').addEventListener('change',async function(){
+    var a=acaraSemasa(), nilai=this.checked;
+    if(nilai && !window.confirm('Paparkan jadual ini kepada orang awam di laman utama?')){ this.checked=false; return; }
+    var r=await klien.from('buka_acara').update({papar:nilai}).eq('id',idAcara).select('id');
+    if(r.error||!r.data||!r.data.length){ this.checked=!nilai; mesej('ralat','Tidak berjaya.'+butiran(r.error)); return; }
+    a.papar=nilai; kemasPapar(); await muatAcara(idAcara); mesej('ok',nilai?'Jadual kini dipaparkan kepada orang awam.':'Jadual tidak lagi dipaparkan kepada orang awam.');
+  });
+  $('btnMula').addEventListener('click',async function(){
+    var v=$('eMula').value; if(!v){ mesej('ralat','Pilih tarikh 1 Ramadan.'); return; }
+    if(!window.confirm('Semua tarikh dalam jadual akan dikira semula bermula '+tarikhPenuh(v)+'. Teruskan?')) return;
+    var r=await klien.rpc('buka_ubah_mula',{p_acara:idAcara,p_mula:v});
+    if(r.error){ mesej('ralat','Tidak berjaya.'+butiran(r.error)); return; }
+    await muatAcara(idAcara); mesej('ok','Semua tarikh telah dikemas kini.');
+  });
+  $('btnPdf').addEventListener('click',function(){ var a=acaraSemasa(); janaPdf({tahun_hijrah:a.tahun_hijrah,tahun_masihi:a.tahun_masihi,baris:baris}); });
+  $('btnBaru').addEventListener('click',function(){
+    var f=$('fBaru'); f.classList.toggle('sembunyi');
+    if(!f.classList.contains('sembunyi') && !$('aMasihi').value){ var y=new Date().getFullYear()+(new Date().getMonth()>=4?1:0); $('aMasihi').value=y; $('aHijrah').value=y-579; }
+  });
+  $('aMasihi').addEventListener('input',function(){ var v=+this.value; if(v>=2000) $('aHijrah').value=v-579; });
+  $('fBaru').addEventListener('submit',async function(e){
+    e.preventDefault(); kosong();
+    var t=$('aTajuk').value.trim(), m=+$('aMasihi').value, h=+$('aHijrah').value, d=$('aMula').value;
+    if(t.length<3){ mesej('ralat','Tajuk terlalu pendek.'); return; }
+    if(!(m>=2000&&m<=2200)||!(h>=1400&&h<=1600)){ mesej('ralat','Semak tahun Masihi dan Hijrah.'); return; }
+    if(!d){ mesej('ralat','Sila pilih tarikh 1 Ramadan.'); return; }
+    var b=$('btnSimpanA'); b.disabled=true;
+    var r=await klien.rpc('buka_cipta_acara',{p_tajuk:t,p_hijrah:h,p_masihi:m,p_mula:d,p_arah:$('aArah').value});
+    b.disabled=false;
+    if(r.error){ mesej('ralat','Tidak berjaya.'+butiran(r.error)); return; }
+    $('fBaru').classList.add('sembunyi'); $('aMasihi').value=''; $('aMula').value='';
+    await muatAcara(r.data); mesej('ok','Jadual dijana. Semak dan sunting jika perlu, kemudian hidupkan "Papar kepada orang awam".');
+  });
+  $('btnPadam').addEventListener('click',async function(){
+    var a=acaraSemasa(); if(!a) return;
+    if(!window.confirm('Padam jadual '+a.tahun_hijrah+'H / '+a.tahun_masihi+'M? Tindakan ini tidak boleh dibatalkan.')) return;
+    var r=await klien.rpc('buka_padam_acara',{p_acara:idAcara});
+    if(r.error){ mesej('ralat','Tidak berjaya memadam.'+butiran(r.error)); return; }
+    idAcara=null; await muatAcara(); mesej('ok','Jadual dipadam.');
+  });
+  muat();
+})();
+</script>
+</body>
+</html>
