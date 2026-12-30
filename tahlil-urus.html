@@ -48,6 +48,11 @@ textarea{resize:vertical}
 .roster label.ro{cursor:default}.roster label.hadir{background:var(--hijau-cair);border-color:#9fd2cb}
 .roster input{width:20px;height:20px;flex:none}.roster small{display:block;color:var(--lembut);font-size:.75rem}.roster b{font-size:.9rem}
 
+.ringkas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 14px}
+.ringkas .kot{border-radius:16px;padding:16px 14px;background:var(--hijau-tua);color:#fff;text-align:center}
+.ringkas .kot.emas{background:linear-gradient(135deg,#00857b,#06504b)}
+.ringkas .no{font-size:2rem;font-weight:800;line-height:1.1;letter-spacing:-.5px}
+.ringkas .lb{font-size:.82rem;opacity:.9;margin-top:4px;font-weight:600}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .chip{font:inherit;font-size:.85rem;font-weight:700;padding:7px 12px;border-radius:20px;border:1px solid var(--garis);background:#fff;cursor:pointer;color:var(--hijau-tua)}
 .chip.on{background:var(--hijau);color:#fff;border-color:var(--hijau)}
@@ -114,7 +119,7 @@ textarea{resize:vertical}
       </div>
       <div class="kad">
         <h2>Permohonan</h2>
-        <div id="ringkas" style="font-weight:700;color:var(--hijau-tua)"></div>
+        <div id="ringkas" class="ringkas"></div>
         <div class="chips" id="chips"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0">
           <button type="button" class="sek" id="btnSenarai">PDF senarai nama arwah (diterima)</button>
@@ -189,7 +194,13 @@ textarea{resize:vertical}
   function kira(s){ return senarai.filter(function(x){return x.status===s;}).length; }
   function lukis(){
     var jum=0; senarai.forEach(function(x){ if(x.status==='diterima') jum+=Number(x.sumbangan_diterima||0); });
-    $('ringkas').textContent='Jumlah permohonan: '+senarai.length+' · Sumbangan diterima: '+rm(jum);
+    var rg=$('ringkas'); rg.textContent='';
+    [[String(senarai.length),'Jumlah permohonan',''],[rm(jum),'Sumbangan diterima','emas']].forEach(function(a){
+      var d=document.createElement('div'); d.className='kot '+a[2];
+      var n=document.createElement('div'); n.className='no'; n.textContent=a[0];
+      var l=document.createElement('div'); l.className='lb'; l.textContent=a[1];
+      d.appendChild(n); d.appendChild(l); rg.appendChild(d);
+    });
     var c=$('chips'); c.textContent='';
     [['menunggu','Menunggu'],['diterima','Diterima'],['ditolak','Ditolak'],['semua','Semua']].forEach(function(t){
       var n=t[0]==='semua'?senarai.length:kira(t[0]); var b=el('button',null,'chip'+(tapis===t[0]?' on':'')); b.type='button'; b.appendChild(document.createTextNode(t[1])); b.appendChild(el('small',String(n)));
