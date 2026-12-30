@@ -111,11 +111,9 @@ textarea{resize:vertical}
     </div>
     <div class="kad">
       <h2>Semak status</h2>
-      <div class="grid">
-        <div><label for="sRuj">No. rujukan</label><input id="sRuj" maxlength="20" placeholder="contoh: TH2027-0001"></div>
-        <div><label for="sHp">No. telefon</label><input id="sHp" type="tel" inputmode="tel" maxlength="14"></div>
-      </div>
-      <button type="button" class="btn" id="btnS">Semak</button>
+      <label for="sKata">No. telefon, no. rujukan atau nama penuh</label>
+      <input id="sKata" maxlength="120" placeholder="contoh: 0123456789, TH2027-0001 atau nama penuh" autocomplete="off">
+      <button type="button" class="btn" id="btnS">Cari</button>
       <p id="sHasil" class="lembut" style="margin-top:10px"></p>
     </div>
   </div>
@@ -196,16 +194,28 @@ textarea{resize:vertical}
     ok.appendChild(el('h2','Borang diterima. Terima kasih.'));
     ok.appendChild(el('p','No. rujukan anda: '+r.data,'lembut')); ok.lastChild.style.fontSize='1.1rem'; ok.lastChild.style.fontWeight='700'; ok.lastChild.style.color='#06504b';
     ok.appendChild(el('p','Simpan nombor ini dan no. telefon anda untuk menyemak status. Serahkan sumbangan (jika ada) kepada AJK surau.','lembut'));
-    $('sRuj').value=r.data; $('sHp').value=hp;
+    $('sKata').value=r.data;
   });
-  $('btnS').addEventListener('click',async function(){
-    var r=await kl.rpc('tahlil_semak',{p_rujukan:$('sRuj').value,p_hp:$('sHp').value}); var o=$('sHasil');
-    if(r.error||!r.data){ o.textContent='Tiada rekod dijumpai. Semak no. rujukan dan no. telefon.'; return; }
-    var s=r.data.status;
-    var t=s==='diterima'?'Diterima oleh AJK'+(r.data.tarikh_terima?' pada '+new Date(r.data.tarikh_terima).toLocaleString('ms-MY',{timeZone:'Asia/Kuala_Lumpur',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}):'')+'.':(s==='ditolak'?'Tidak dapat diterima. Sila hubungi AJK surau.':'Menunggu semakan AJK.');
-    if(s==='diterima'&&r.data.tarikh_bacaan){ var pt=r.data.tarikh_bacaan.split('-'); t+=' Tarikh bacaan tahlil: '+new Date(Date.UTC(+pt[0],+pt[1]-1,+pt[2])).toLocaleDateString('ms-MY',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.'; }
-    o.textContent='Status: '+t;
-  });
+  function tkhBc(s){ var p=s.split('-'); return new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).toLocaleDateString('ms-MY',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}); }
+  async function cari(){
+    var o=$('sHasil'); o.textContent='';
+    var k=$('sKata').value.trim(); if(k.length<4){ o.textContent='Sila taip sekurang-kurangnya 4 aksara.'; return; }
+    var r=await kl.rpc('tahlil_cari',{p_kata:k});
+    if(r.error){ o.textContent='Carian tidak berjaya. Cuba lagi.'; return; }
+    var ls=r.data||[];
+    if(!ls.length){ o.textContent='Tiada rekod dijumpai. Cuba no. telefon, no. rujukan atau nama penuh seperti dalam borang.'; return; }
+    ls.forEach(function(x){
+      var s=x.status, d=document.createElement('div'); d.style.cssText='border:1px solid var(--garis);border-radius:14px;padding:12px 14px;margin-top:10px;background:#f4f9f8';
+      var h=document.createElement('div'); h.style.cssText='font-weight:800;color:#06504b'; h.textContent=x.rujukan+' · '+x.nama; d.appendChild(h);
+      var p=document.createElement('div'); p.style.marginTop='4px';
+      var t=s==='diterima'?'Diterima oleh AJK'+(x.tarikh_terima?' pada '+new Date(x.tarikh_terima).toLocaleString('ms-MY',{timeZone:'Asia/Kuala_Lumpur',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}):'')+'.':(s==='ditolak'?'Tidak dapat diterima. Sila hubungi AJK surau.':'Menunggu semakan AJK.');
+      p.textContent='Status: '+t; d.appendChild(p);
+      if(s==='diterima'){ var q=document.createElement('div'); q.style.cssText='margin-top:4px;font-weight:700'; q.textContent='Tarikh bacaan tahlil: '+(x.tarikh_bacaan?tkhBc(x.tarikh_bacaan):'Belum ditetapkan'); d.appendChild(q); }
+      o.appendChild(d);
+    });
+  }
+  $('btnS').addEventListener('click',cari);
+  $('sKata').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); cari(); } });
   muat();
 })();
 </script>
