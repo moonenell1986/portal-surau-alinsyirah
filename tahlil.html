@@ -224,20 +224,7 @@ textarea{resize:vertical}
     var x=r.data;
     if(x.ralat==='terlalu_banyak'){ window.alert('Terlalu banyak percubaan gagal. Sila cuba semula selepas 1 jam.'); return; }
     if(x.ralat){ window.alert('No. telefon tidak sepadan dengan rekod.'); return; }
-    function ms(s){ return new Date(s).toLocaleString('ms-MY',{timeZone:'Asia/Kuala_Lumpur',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}); }
-    function rmm(n){ return n==null?'-':'RM '+Number(n).toFixed(2); }
-    var c=document.createElement('div'); pasangKop(c,true);
-    function e(tx,css){ var d=document.createElement('div'); d.textContent=tx; d.style.cssText=css||''; c.appendChild(d); return d; }
-    e('BORANG TAHLIL RAMADAN '+x.hijrah+'H / '+x.masihi+'M','font-weight:800;text-align:center;margin:6px 0 4px;font-size:1.1em');
-    e('No. rujukan: '+x.rujukan,'text-align:center;font-weight:700;margin-bottom:10px');
-    function baris(k,v){ var rw=document.createElement('div'); rw.style.cssText='display:flex;margin:4px 0;border-bottom:1px solid #ccc;padding-bottom:3px'; var a1=document.createElement('div'); a1.style.cssText='width:34%;font-weight:700'; a1.textContent=k; var a2=document.createElement('div'); a2.style.cssText='width:66%'; a2.textContent=': '+v; rw.appendChild(a1); rw.appendChild(a2); c.appendChild(rw); }
-    baris('Nama pemohon',x.nama); baris('No. telefon',x.no_hp); baris('Alamat',x.alamat); baris('Tarikh dihantar',ms(x.dihantar));
-    e('Nama arwah / arwah yang dihadiahkan bacaan:','font-weight:700;margin-top:10px');
-    x.arwah.forEach(function(n,i){ e((i+1)+'. '+n,'padding-left:14px;margin:3px 0'); });
-    baris('Sumbangan',rmm(x.sumbangan));
-    baris('Status',x.status==='diterima'?'Diterima':(x.status==='ditolak'?'Tidak dapat diterima':'Menunggu semakan AJK'));
-    if(x.status==='diterima'){ baris('Diterima oleh',(x.nama_penerima||'-')+' ('+ms(x.tarikh_terima)+')'); baris('Tarikh bacaan tahlil',x.tarikh_bacaan?tkhBc(x.tarikh_bacaan):'Belum ditetapkan'); }
-    await window.sediakanPdf(c,{fontPt:11,lineHeight:1.35,muatSatu:true},'Borang Tahlil '+x.rujukan);
+    await window.janaBorangTahlil(x.hijrah,x.masihi,x);
   }
   $('btnS').addEventListener('click',cari);
   $('sKata').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); cari(); } });
