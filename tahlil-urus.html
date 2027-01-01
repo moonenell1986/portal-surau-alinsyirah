@@ -119,6 +119,29 @@ textarea{resize:vertical}
         <p class="lembut" style="margin-top:6px">Pautan borang untuk dikongsi: <b id="pautan"></b></p>
       </div>
       <div class="kad">
+        <h2>Isi borang bagi pihak pemohon</h2>
+        <p class="lembut">Untuk ahli kariah yang mengisi borang secara manual. Lampirkan gambar atau PDF borang sebagai salinan.</p>
+        <button type="button" class="sek utama" id="btnBukaM">+ Isi borang baharu</button>
+        <form id="fM" class="sembunyi" novalidate style="margin-top:12px;border-top:2px dashed var(--garis);padding-top:8px">
+          <label for="mSalinan">Salinan borang manual (gambar atau PDF, pilihan)</label>
+          <input id="mSalinan" type="file" accept="image/*,application/pdf">
+          <p class="lembut" id="mInfo"></p>
+          <label for="mNama">Nama pemohon</label><input id="mNama" maxlength="150">
+          <label for="mAlamat">Alamat</label><input id="mAlamat" maxlength="300">
+          <label for="mHp">No. telefon</label><input id="mHp" type="tel" inputmode="tel" maxlength="14">
+          <label>Nama arwah (1 hingga 7)</label>
+          <div id="mArwah"></div>
+          <label for="mSum">Sumbangan dinyatakan (RM, pilihan)</label><input id="mSum" type="number" min="0" step="0.01" inputmode="decimal">
+          <label for="mBacaan">Tarikh bacaan tahlil (pilihan)</label><input id="mBacaan" type="date">
+          <label class="tgl" for="mTerima" style="margin-top:10px"><input type="checkbox" id="mTerima"><span><b>Terus tandakan diterima</b><br><small class="lembut">Sumbangan diterima sekarang oleh AJK.</small></span></label>
+          <div id="mTerimaKotak" class="sembunyi">
+            <label for="mPenerima">Nama penerima</label><input id="mPenerima" maxlength="120">
+            <label for="mSumT">Jumlah diterima (RM)</label><input id="mSumT" type="number" min="0" step="0.01" inputmode="decimal" value="0">
+          </div>
+          <button class="btn hijau" type="submit" style="margin-top:12px">Simpan permohonan</button>
+        </form>
+      </div>
+      <div class="kad">
         <h2>Permohonan</h2>
         <div id="ringkas" class="ringkas"></div>
         <div class="chips" id="chips"></div>
@@ -147,7 +170,7 @@ textarea{resize:vertical}
   function el(tag,txt,cls){ var e=document.createElement(tag); if(txt!=null) e.textContent=txt; if(cls) e.className=cls; return e; }
   if(!cfg.SUPABASE_URL || !window.supabase){ $('pMuat').textContent='Sambungan Supabase tidak tersedia.'; return; }
   var klien = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
-  var acara=[], idAcara=null, senarai=[], tapis='menunggu', adaPdf=false, saya={id:null,nama:''}, adaResit={};
+  var acara=[], idAcara=null, senarai=[], tapis='menunggu', adaPdf=false, saya={id:null,nama:''}, adaResit={}, adaSalinan={};
   function masa(t){ try{ return new Date(t).toLocaleString('ms-MY',{timeZone:'Asia/Kuala_Lumpur',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}); }catch(e){ return ''; } }
   function rm(n){ return n==null?'-':'RM '+Number(n).toFixed(2); }
   function acaraSemasa(){ return acara.filter(function(a){return a.id===idAcara;})[0]; }
@@ -191,6 +214,7 @@ textarea{resize:vertical}
     if(r.error){ mesej('ralat','Gagal memuatkan permohonan.'+butiran(r.error)); return; }
     senarai=r.data||[];
     var rs=await klien.from('tahlil_permohonan').select('id').eq('acara_id',idAcara).not('resit','is',null).limit(1000); adaResit={}; (rs.data||[]).forEach(function(x){ adaResit[x.id]=1; });
+    var ss=await klien.from('tahlil_permohonan').select('id').eq('acara_id',idAcara).not('salinan','is',null).limit(1000); adaSalinan={}; (ss.data||[]).forEach(function(x){ adaSalinan[x.id]=1; });
     lukis();
   }
   function kira(s){ return senarai.filter(function(x){return x.status===s;}).length; }
@@ -231,6 +255,7 @@ textarea{resize:vertical}
       }
       var ak=el('div',null,'aksi');
       function btn(t,cls,fn){ var b=el('button',t,'sek '+(cls||'')); b.type='button'; b.addEventListener('click',fn); ak.appendChild(b); }
+      if(adaSalinan[x.id]) btn('Lihat salinan borang','',function(){ bukaData(x.id,'salinan'); });
       if(adaResit[x.id]) btn('Lihat resit','',async function(){
         var q=await klien.from('tahlil_permohonan').select('resit').eq('id',x.id).maybeSingle(); var dt=q.data&&q.data.resit;
         if(!dt){ mesej('ralat','Resit tidak dapat dimuatkan.'); return; }
@@ -318,6 +343,46 @@ textarea{resize:vertical}
     baris('Tarikh bacaan tahlil',tkh(x.tarikh_bacaan));
     await window.sediakanPdf(c,{fontPt:11,lineHeight:1.35,muatSatu:true},'Borang Tahlil '+x.rujukan);
   }
+
+  var salinanM=null;
+  async function bukaData(id,lajur){
+    var q=await klien.from('tahlil_permohonan').select(lajur).eq('id',id).maybeSingle(); var dt=q.data&&q.data[lajur];
+    if(!dt){ mesej('ralat','Tidak dapat dimuatkan.'); return; }
+    var m=dt.match(/^data:([a-z\/]+);base64,(.*)$/); if(!m) return;
+    var bin=atob(m[2]), uu=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) uu[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([uu],{type:m[1]})); var w=window.open(url,'_blank'); if(!w) location.href=url;
+  }
+  function ubahSaizGambar(f){ return new Promise(function(ok,gagal){
+    var fr=new FileReader(); fr.onerror=function(){gagal();}; fr.onload=function(){
+      var im=new Image(); im.onerror=function(){gagal();}; im.onload=function(){
+        var s=Math.min(1,1600/Math.max(im.width,im.height)), cv=document.createElement('canvas'); cv.width=Math.max(1,Math.round(im.width*s)); cv.height=Math.max(1,Math.round(im.height*s));
+        var g=cv.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,cv.width,cv.height); g.drawImage(im,0,0,cv.width,cv.height);
+        var q=0.8, d=cv.toDataURL('image/jpeg',q); while(d.length>1200000 && q>0.4){ q-=0.1; d=cv.toDataURL('image/jpeg',q); } ok(d);
+      }; im.src=fr.result; }; fr.readAsDataURL(f); }); }
+  (function(){ var k=$('mArwah'); for(var i=1;i<=7;i++){ var d=document.createElement('div'); d.style.cssText='display:flex;gap:8px;align-items:center;margin:4px 0'; var s=document.createElement('span'); s.textContent=i+'.'; var inp=document.createElement('input'); inp.className='mA'; inp.maxLength=150; d.appendChild(s); d.appendChild(inp); k.appendChild(d); } })();
+  $('btnBukaM').addEventListener('click',function(){ $('fM').classList.toggle('sembunyi'); });
+  $('mTerima').addEventListener('change',function(){ $('mTerimaKotak').classList.toggle('sembunyi',!this.checked); if(this.checked&&!$('mPenerima').value) $('mPenerima').value=(saya&&saya.nama)||''; });
+  $('mSalinan').addEventListener('change',async function(){
+    var f=this.files[0]; salinanM=null; $('mInfo').textContent=''; if(!f) return;
+    try{
+      if(f.type==='application/pdf'){
+        if(f.size>900000){ this.value=''; mesej('ralat','PDF terlalu besar (had 900 KB). Gunakan gambar.'); return; }
+        salinanM=await new Promise(function(ok,gagal){ var fr=new FileReader(); fr.onload=function(){ok(fr.result);}; fr.onerror=gagal; fr.readAsDataURL(f); });
+      } else if(/^image\//.test(f.type)){ salinanM=await ubahSaizGambar(f); }
+      else { this.value=''; mesej('ralat','Hanya gambar atau PDF.'); return; }
+      $('mInfo').textContent='Salinan sedia disimpan: '+f.name;
+    }catch(e){ this.value=''; mesej('ralat','Fail tidak dapat dibaca.'); }
+  });
+  $('fM').addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    var ar=[].slice.call(document.querySelectorAll('.mA')).map(function(i){return i.value.trim();}).filter(Boolean);
+    var terima=$('mTerima').checked, sum=$('mSum').value===''?null:Number($('mSum').value), sumT=Number($('mSumT').value||0);
+    var r=await klien.rpc('tahlil_ajk_tambah',{p_acara:idAcara,p_nama:$('mNama').value,p_alamat:$('mAlamat').value,p_hp:$('mHp').value,p_arwah:ar,p_sumbangan:sum,
+      p_terima:terima,p_nama_penerima:terima?$('mPenerima').value:null,p_sumbangan_diterima:terima?sumT:null,p_tarikh_bacaan:$('mBacaan').value||null,p_salinan:salinanM});
+    if(r.error){ mesej('ralat',(r.error.message||'Tidak berjaya.')); return; }
+    this.reset(); salinanM=null; $('mInfo').textContent=''; $('mTerimaKotak').classList.add('sembunyi'); $('fM').classList.add('sembunyi');
+    await muatPermohonan(); mesej('ok','Permohonan disimpan. No. rujukan: '+r.data);
+  });
   $('btnGiliran').addEventListener('click',async function(){
     var a=acaraSemasa(), ls=senarai.filter(function(x){return x.status==='diterima';});
     if(!ls.length){ mesej('ralat','Belum ada permohonan yang diterima.'); return; }
