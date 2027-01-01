@@ -328,6 +328,45 @@ textarea{resize:vertical}
 
   function tkh(s){ if(!s) return 'Belum ditetapkan'; var p=s.split('-'); return new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).toLocaleDateString('ms-MY',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}); }
   async function lihatBorang(x){ var a=acaraSemasa(); await window.janaBorangTahlil(a.tahun_hijrah,a.tahun_masihi,x); }
+  var salinanM=null;
+  async function bukaData(id,lajur){
+    var q=await klien.from('tahlil_permohonan').select(lajur).eq('id',id).maybeSingle(); var dt=q.data&&q.data[lajur];
+    if(!dt){ mesej('ralat','Tidak dapat dimuatkan.'); return; }
+    var m=dt.match(/^data:([a-z\/]+);base64,(.*)$/); if(!m) return;
+    var bin=atob(m[2]), uu=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) uu[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([uu],{type:m[1]})); var w=window.open(url,'_blank'); if(!w) location.href=url;
+  }
+  function ubahSaizGambar(f){ return new Promise(function(ok,gagal){
+    var fr=new FileReader(); fr.onerror=function(){gagal();}; fr.onload=function(){
+      var im=new Image(); im.onerror=function(){gagal();}; im.onload=function(){
+        var s=Math.min(1,1600/Math.max(im.width,im.height)), cv=document.createElement('canvas'); cv.width=Math.max(1,Math.round(im.width*s)); cv.height=Math.max(1,Math.round(im.height*s));
+        var g=cv.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,cv.width,cv.height); g.drawImage(im,0,0,cv.width,cv.height);
+        var q=0.8, d=cv.toDataURL('image/jpeg',q); while(d.length>1200000 && q>0.4){ q-=0.1; d=cv.toDataURL('image/jpeg',q); } ok(d);
+      }; im.src=fr.result; }; fr.readAsDataURL(f); }); }
+  (function(){ var k=$('mArwah'); for(var i=1;i<=7;i++){ var d=document.createElement('div'); d.style.cssText='display:flex;gap:8px;align-items:center;margin:4px 0'; var s=document.createElement('span'); s.textContent=i+'.'; var inp=document.createElement('input'); inp.className='mA'; inp.maxLength=150; d.appendChild(s); d.appendChild(inp); k.appendChild(d); } })();
+  $('btnBukaM').addEventListener('click',function(){ $('fM').classList.toggle('sembunyi'); });
+  $('mTerima').addEventListener('change',function(){ $('mTerimaKotak').classList.toggle('sembunyi',!this.checked); if(this.checked&&!$('mPenerima').value) $('mPenerima').value=(saya&&saya.nama)||''; });
+  $('mSalinan').addEventListener('change',async function(){
+    var f=this.files[0]; salinanM=null; $('mInfo').textContent=''; if(!f) return;
+    try{
+      if(f.type==='application/pdf'){
+        if(f.size>900000){ this.value=''; mesej('ralat','PDF terlalu besar (had 900 KB). Gunakan gambar.'); return; }
+        salinanM=await new Promise(function(ok,gagal){ var fr=new FileReader(); fr.onload=function(){ok(fr.result);}; fr.onerror=gagal; fr.readAsDataURL(f); });
+      } else if(/^image\//.test(f.type)){ salinanM=await ubahSaizGambar(f); }
+      else { this.value=''; mesej('ralat','Hanya gambar atau PDF.'); return; }
+      $('mInfo').textContent='Salinan sedia disimpan: '+f.name;
+    }catch(e){ this.value=''; mesej('ralat','Fail tidak dapat dibaca.'); }
+  });
+  $('fM').addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    var ar=[].slice.call(document.querySelectorAll('.mA')).map(function(i){return i.value.trim();}).filter(Boolean);
+    var terima=$('mTerima').checked, sum=$('mSum').value===''?null:Number($('mSum').value), sumT=Number($('mSumT').value||0);
+    var r=await klien.rpc('tahlil_ajk_tambah',{p_acara:idAcara,p_nama:$('mNama').value,p_alamat:$('mAlamat').value,p_hp:$('mHp').value,p_arwah:ar,p_sumbangan:sum,
+      p_terima:terima,p_nama_penerima:terima?$('mPenerima').value:null,p_sumbangan_diterima:terima?sumT:null,p_tarikh_bacaan:$('mBacaan').value||null,p_salinan:salinanM});
+    if(r.error){ mesej('ralat',(r.error.message||'Tidak berjaya.')); return; }
+    this.reset(); salinanM=null; $('mInfo').textContent=''; $('mTerimaKotak').classList.add('sembunyi'); $('fM').classList.add('sembunyi');
+    await muatPermohonan(); mesej('ok','Permohonan disimpan. No. rujukan: '+r.data);
+  });
   $('btnGiliran').addEventListener('click',async function(){
     var a=acaraSemasa(), ls=senarai.filter(function(x){return x.status==='diterima';});
     if(!ls.length){ mesej('ralat','Belum ada permohonan yang diterima.'); return; }
